@@ -1,0 +1,17 @@
+name: Database migrations
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  database:
+    runs-on: ubuntu-latest
+    env:
+      DB_PASSWORD: local-ci-only
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker compose up -d db
+      - run: docker compose run --rm migrate
+      - run: docker compose exec -T db psql -U mechtruth -d mechtruth -v ON_ERROR_STOP=1 < database/tests/smoke.sql
+      - run: docker compose run --rm migrate
+      - if: always()
+        run: docker compose down -v
