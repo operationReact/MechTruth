@@ -1,6 +1,6 @@
 \set ON_ERROR_STOP on
 DO $$ BEGIN
- IF (SELECT count(*) FROM catalogue.component_category) <> 22 THEN RAISE EXCEPTION 'Missing taxonomy'; END IF;
+ IF (SELECT count(*) FROM catalogue.component_category WHERE parent_id IS NULL) <> 22 THEN RAISE EXCEPTION 'Missing taxonomy'; END IF;
  IF EXISTS(SELECT 1 FROM catalogue.verified_fitment_candidates) THEN RAISE EXCEPTION 'Unexpected verified seed data'; END IF;
 END $$;
 BEGIN;
