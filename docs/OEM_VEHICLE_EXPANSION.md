@@ -1,0 +1,2 @@
+# Independent vehicle discovery V10
+Adds 40 model families and 45 market observations, including seven new manufacturer brands. Sources are official public OEM announcements and dated corporate histories, separate from the private workbook. Market identity is not a confirmed vehicle configuration. Launch observations can represent relaunches and special editions; no start/end dates or fitments are inferred. Client identity hints automatically recompute against the expanded model master; no reviewer decisions are fabricated. The full market denominator remains unknown.
