@@ -12,6 +12,8 @@ jobs:
       - run: docker compose up -d db
       - run: docker compose run --rm migrate
       - run: docker compose exec -T db psql -U mechtruth -d mechtruth -v ON_ERROR_STOP=1 < database/tests/smoke.sql
+      - run: docker compose exec -T db psql -U mechtruth -d mechtruth -v ON_ERROR_STOP=1 < database/tests/market_discovery.sql
       - run: docker compose run --rm migrate
+      - run: docker compose exec -T db psql -U mechtruth -d mechtruth -v ON_ERROR_STOP=1 < database/tests/market_discovery.sql
       - if: always()
         run: docker compose down -v
