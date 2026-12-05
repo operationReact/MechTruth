@@ -18,6 +18,7 @@ jobs:
       - run: docker compose exec -T db psql -U mechtruth -d mechtruth -v ON_ERROR_STOP=1 < database/tests/oem_intake.sql
       - run: docker compose exec -T db psql -U mechtruth -d mechtruth -v ON_ERROR_STOP=1 < database/tests/client_intake.sql
       - run: docker compose exec -T db psql -U mechtruth -d mechtruth -v ON_ERROR_STOP=1 < database/tests/client_review.sql
+      - run: docker compose exec -T db psql -U mechtruth -d mechtruth -v ON_ERROR_STOP=1 < database/tests/oem_expansion.sql
       - run: docker compose run --rm migrate
       - run: docker compose exec -T db psql -U mechtruth -d mechtruth -v ON_ERROR_STOP=1 < database/tests/market_discovery.sql
       - run: docker compose exec -T db psql -U mechtruth -d mechtruth -v ON_ERROR_STOP=1 < database/tests/india_expansion.sql
@@ -25,6 +26,7 @@ jobs:
       - run: docker compose exec -T db psql -U mechtruth -d mechtruth -v ON_ERROR_STOP=1 < database/tests/oem_intake.sql
       - run: docker compose exec -T db psql -U mechtruth -d mechtruth -v ON_ERROR_STOP=1 < database/tests/client_intake.sql
       - run: docker compose exec -T db psql -U mechtruth -d mechtruth -v ON_ERROR_STOP=1 < database/tests/client_review.sql
+      - run: docker compose exec -T db psql -U mechtruth -d mechtruth -v ON_ERROR_STOP=1 < database/tests/oem_expansion.sql
       - run: python3 -m unittest discover -s ingestion -p 'test_client_import.py'
       - if: always()
         run: docker compose down -v
