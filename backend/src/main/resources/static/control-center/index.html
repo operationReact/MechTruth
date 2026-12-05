@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MechTruth | Automotive Data Control Center</title><link rel="stylesheet" href="/control-center/dashboard.css"><script src="/control-center/dashboard.js" defer></script></head>
+<body>
+<header class="top"><a class="brand" href="/control-center/index.html">Mech<span>Truth</span></a><span class="internal">Internal catalogue workspace</span></header>
+<main>
+<section class="intro"><div><p class="eyebrow">AUTOMOTIVE INTELLIGENCE / INDIA</p><h1>Data Control Center</h1><p class="muted">Explore catalogue evidence, identify gaps and inspect component references.</p></div><button id="refresh" type="button">Refresh data</button></section>
+<div id="notice" role="status" aria-live="polite">Connecting to catalogue…</div>
+<section class="metrics" id="metrics" aria-label="Catalogue metrics"></section>
+<section class="panel"><h2>Coverage and verification</h2><p class="muted">Market observations are not exact model-year availability. No coverage percentage is calculated without an independent denominator.</p><div id="gaps" class="gaps"></div></section>
+<div class="columns">
+<section class="panel"><h2>Historical evidence</h2><p class="muted">Distinct model families observed per calendar year</p><div id="years"></div></section>
+<section class="panel"><h2>Manufacturer discovery</h2><p class="muted">Observed model families by manufacturer</p><div id="makers"></div><div class="pager"><button id="maker-prev" type="button">Previous</button><span id="maker-page"></span><button id="maker-next" type="button">Next</button></div></section>
+</div>
+<section class="panel"><h2>Catalogue explorer</h2><nav class="tabs" aria-label="Catalogue types"><button type="button" data-tab="models" aria-pressed="true">Vehicles</button><button type="button" data-tab="components" aria-pressed="false">Components</button><button type="button" data-tab="oem-references" aria-pressed="false">OEM references</button></nav>
+<form id="search"><label>Search<input id="query" maxlength="120" placeholder="Model name"></label><label id="maker-field">Manufacturer<select id="maker-filter"><option value="">All manufacturers</option></select></label><label id="year-field">Evidence year<select id="year-filter"><option value="">All years</option></select></label><label id="system-field" hidden>System<select id="system-filter"><option value="">All systems</option></select></label><button type="submit">Search</button></form>
+<p id="explorer-note" class="muted"></p><div id="results" aria-live="polite"></div><div class="pager"><button id="previous" type="button">Previous</button><span id="page"></span><button id="next" type="button">Next</button></div><section id="details" hidden aria-live="polite"></section>
+</section>
+<footer>MechTruth · Reference intelligence, not repair authorization. Do not order a part from discovery data alone.</footer>
+</main></body></html>

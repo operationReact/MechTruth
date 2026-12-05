@@ -4,7 +4,7 @@ permissions:
   contents: read
 jobs:
   catalogue-api:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     env:
       DB_PASSWORD: local-ci-only
       DATABASE_JDBC_URL: jdbc:postgresql://127.0.0.1:5433/mechtruth
@@ -29,6 +29,11 @@ jobs:
           docker compose exec -T -e PGPASSWORD=ci-db-password db psql -h 127.0.0.1 -U ci_catalogue -d mechtruth -v ON_ERROR_STOP=1 -c "SELECT count(*) FROM catalogue.vehicle_model;"
           if docker compose exec -T -e PGPASSWORD=ci-db-password db psql -h 127.0.0.1 -U ci_catalogue -d mechtruth -v ON_ERROR_STOP=1 -c "DELETE FROM catalogue.vehicle_model WHERE false;"; then echo "Reader can write"; exit 1; fi
           if docker compose exec -T -e PGPASSWORD=ci-db-password db psql -h 127.0.0.1 -U ci_catalogue -d mechtruth -v ON_ERROR_STOP=1 -c "SELECT payload FROM catalogue.source_record LIMIT 1;"; then echo "Reader can read raw payload"; exit 1; fi
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install playwright==1.51.0
+      - run: python -m playwright install --with-deps chromium
       - run: mvn -B -f backend/pom.xml clean package
       - name: Test running HTTP service
         run: |
@@ -36,5 +41,6 @@ jobs:
           pid=$!
           trap 'kill "$pid" 2>/dev/null || true; cat /tmp/mechtruth-api.log' EXIT
           python3 backend/tests/http_integration.py
+          python3 backend/tests/dashboard_browser.py
       - if: always()
         run: docker compose down -v
