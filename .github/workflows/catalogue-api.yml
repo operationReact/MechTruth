@@ -4,7 +4,7 @@ permissions:
   contents: read
 jobs:
   catalogue-api:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     env:
       DB_PASSWORD: local-ci-only
       DATABASE_JDBC_URL: jdbc:postgresql://127.0.0.1:5433/mechtruth
