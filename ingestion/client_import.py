@@ -50,7 +50,7 @@ def main():
         print(json.dumps(result));return
     import psycopg
     from psycopg.types.json import Jsonb
-    with psycopg.connect(os.environ["DATABASE_URL"]) as conn,conn.cursor() as cur:
+    with psycopg.connect(os.environ.get("DATABASE_URL", "")) as conn,conn.cursor() as cur:
         cur.execute("INSERT INTO client_intake.import_batch(source_sha256,extract_sha256,source_filename,source_sheet,raw_object_key,row_count) VALUES(%s,%s,%s,%s,%s,%s) ON CONFLICT(source_sha256) DO NOTHING RETURNING id",(a.source_sha256,a.extract_sha256,a.source_filename,"Master_Car_Database",a.raw_object_key,len(rows)))
         b=cur.fetchone()
         if b:
