@@ -11,3 +11,5 @@ GRANT SELECT ON catalogue.manufacturer,catalogue.vehicle_model,catalogue.vehicle
  catalogue.variant_observation,catalogue.component_category,catalogue.component_master,catalogue.component_alias,
  catalogue.component_browse,catalogue.oem_reference_discovery,catalogue.verified_fitment_candidates,
  catalogue.india_observation_year_coverage TO mechtruth_catalogue_reader;
+
+GRANT SELECT ON catalogue.client_review_summary TO mechtruth_catalogue_reader;

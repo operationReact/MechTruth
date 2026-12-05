@@ -131,6 +131,15 @@ class CatalogueController {
             ORDER BY manufacturer_name,part_number,id
             """,params("q",filter(q),"component",filter(component)),limit,offset);
     }
+    @GetMapping("/api/v1/catalogue/client-imports")
+    Page clientImports(@RequestParam(defaultValue="20") int limit,@RequestParam(defaultValue="0") int offset) {
+        return page("""
+            SELECT batch_id,received_at,staged_rows,staged_brands,in_scope_rows,in_scope_brands,out_of_scope_rows,
+                exact_matches,grouped_review,unmatched_review,publication_status,identity_candidates,
+                existing_identity_hints,pending_candidates,reviewed_candidates,audit_events
+            FROM catalogue.client_review_summary ORDER BY batch_id DESC
+            """,params(),limit,offset);
+    }
     @GetMapping("/api/v1/catalogue/coverage")
     List<Map<String,Object>> coverage() {
         return db.queryForList("SELECT *, 'EVIDENCE_ONLY'::text AS status FROM catalogue.india_observation_year_coverage ORDER BY year",Map.of());
