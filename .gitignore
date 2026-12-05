@@ -8,3 +8,5 @@ backend/target/
 data/
 *.pem
 *.key
+
+backend/target/

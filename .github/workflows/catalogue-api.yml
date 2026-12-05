@@ -1,0 +1,40 @@
+name: Catalogue API integration
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  catalogue-api:
+    runs-on: ubuntu-latest
+    env:
+      DB_PASSWORD: local-ci-only
+      DATABASE_JDBC_URL: jdbc:postgresql://127.0.0.1:5433/mechtruth
+      DATABASE_USER: ci_catalogue
+      DATABASE_PASSWORD: ci-db-password
+      CATALOGUE_API_USER: ci-reader
+      CATALOGUE_API_PASSWORD: ci-api-password
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+          cache-dependency-path: backend/pom.xml
+      - run: docker compose up -d db
+      - run: docker compose run --rm migrate
+      - name: Configure least privilege CI database identity
+        run: |
+          docker compose exec -T db psql -U mechtruth -d mechtruth -v ON_ERROR_STOP=1 < database/roles/catalogue_reader.sql
+          docker compose exec -T db psql -U mechtruth -d mechtruth -v ON_ERROR_STOP=1 -c "CREATE ROLE ci_catalogue LOGIN PASSWORD 'ci-db-password'; GRANT mechtruth_catalogue_reader TO ci_catalogue;"
+          docker compose exec -T -e PGPASSWORD=ci-db-password db psql -h 127.0.0.1 -U ci_catalogue -d mechtruth -v ON_ERROR_STOP=1 -c "SELECT count(*) FROM catalogue.vehicle_model;"
+          if docker compose exec -T -e PGPASSWORD=ci-db-password db psql -h 127.0.0.1 -U ci_catalogue -d mechtruth -v ON_ERROR_STOP=1 -c "DELETE FROM catalogue.vehicle_model WHERE false;"; then echo "Reader can write"; exit 1; fi
+          if docker compose exec -T -e PGPASSWORD=ci-db-password db psql -h 127.0.0.1 -U ci_catalogue -d mechtruth -v ON_ERROR_STOP=1 -c "SELECT payload FROM catalogue.source_record LIMIT 1;"; then echo "Reader can read raw payload"; exit 1; fi
+      - run: mvn -B -f backend/pom.xml clean package
+      - name: Test running HTTP service
+        run: |
+          java -jar backend/target/catalogue-api-0.1.0-SNAPSHOT.jar > /tmp/mechtruth-api.log 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true; cat /tmp/mechtruth-api.log' EXIT
+          python3 backend/tests/http_integration.py
+      - if: always()
+        run: docker compose down -v
