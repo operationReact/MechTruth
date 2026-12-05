@@ -24,6 +24,8 @@ with sync_playwright() as p:
     expect(page.get_by_role("heading",name="Data Control Center")).to_be_visible()
     expect(page.locator("#notice")).to_contain_text("Catalogue data loaded")
     expect(page.locator("#client-imports")).to_contain_text("No client imports staged")
+    expect(page.locator("#evidence-audit")).to_contain_text("Needs review")
+    expect(page.locator("#evidence-audit")).to_contain_text("191")
     expect(page.locator("#metrics .metric")).to_have_count(8)
     expect(page.locator("#metrics")).to_contain_text("478")
     expect(page.locator("#years .barrow")).to_have_count(15)
