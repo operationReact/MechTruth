@@ -140,6 +140,10 @@ class CatalogueController {
             FROM catalogue.client_review_summary ORDER BY batch_id DESC
             """,params(),limit,offset);
     }
+    @GetMapping("/api/v1/catalogue/evidence-audit")
+    Map<String,Object> evidenceAudit() {
+        return db.queryForMap("SELECT * FROM catalogue.market_evidence_audit_summary",Map.of());
+    }
     @GetMapping("/api/v1/catalogue/coverage")
     List<Map<String,Object>> coverage() {
         return db.queryForList("SELECT *, 'EVIDENCE_ONLY'::text AS status FROM catalogue.india_observation_year_coverage ORDER BY year",Map.of());

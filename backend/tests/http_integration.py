@@ -56,6 +56,9 @@ refs=get(p+"/oem-references?q=16510M86J00")["items"]
 assert len(refs)==1 and refs[0]["fitment_status"]=="REFERENCE_ONLY"
 assert get(p+"/client-imports")["items"] == []
 get(p+"/client-imports",401,auth=False)
+audit=get(p+"/evidence-audit")
+assert audit["total_observations"]==191 and audit["needs_review"]==191 and audit["supported"]==0
+get(p+"/evidence-audit",401,auth=False)
 years=get(p+"/coverage")
 assert len(years)==15 and all(x["evidence_records"]>0 and x["status"]=="EVIDENCE_ONLY" for x in years)
 print("PASS: live HTTP catalogue, auth, write denial, pagination, filters, aliases, evidence labels, and coverage")
