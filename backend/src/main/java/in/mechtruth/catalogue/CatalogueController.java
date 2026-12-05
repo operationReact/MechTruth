@@ -87,9 +87,10 @@ class CatalogueController {
     Page observations(@PathVariable long id,@RequestParam(defaultValue="50") int limit,@RequestParam(defaultValue="0") int offset) {
         requireModel(id);
         return page("""
-            SELECT id,observed_year,evidence_kind,source_url,market,
+            SELECT o.id,o.observed_year,o.evidence_kind,o.source_url,o.market,w.audit_status,
               'NOT_PRODUCTION_MODEL_YEAR'::text AS status
-            FROM catalogue.vehicle_market_observation WHERE model_id=:id ORDER BY observed_year,evidence_kind,id
+            FROM catalogue.vehicle_market_observation o JOIN catalogue.market_evidence_worklist w ON w.observation_id=o.id
+            WHERE o.model_id=:id ORDER BY o.observed_year,o.evidence_kind,o.id
             """,params("id",id),limit,offset);
     }
     @GetMapping("/api/v1/catalogue/models/{id}/variants")
@@ -100,6 +101,14 @@ class CatalogueController {
               'OBSERVATION_ONLY'::text AS status
             FROM catalogue.variant_observation v JOIN catalogue.vehicle_market_observation o ON o.id=v.market_observation_id
             WHERE o.model_id=:id ORDER BY o.observed_year,v.trim_name,v.fuel_label,v.transmission_label,v.id
+            """,params("id",id),limit,offset);
+    }
+    @GetMapping("/api/v1/catalogue/models/{id}/powertrains")
+    Page powertrains(@PathVariable long id,@RequestParam(defaultValue="50") int limit,@RequestParam(defaultValue="0") int offset) {
+        requireModel(id);
+        return page("""
+            SELECT id,observed_year,engine_code,engine_label,fuel,transmission_label,source_url,audit_status,status
+            FROM catalogue.powertrain_discovery WHERE model_id=:id ORDER BY observed_year,engine_code,transmission_label,id
             """,params("id",id),limit,offset);
     }
     @GetMapping("/api/v1/catalogue/systems")

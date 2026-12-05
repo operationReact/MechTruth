@@ -57,8 +57,15 @@ assert len(refs)==1 and refs[0]["fitment_status"]=="REFERENCE_ONLY"
 assert get(p+"/client-imports")["items"] == []
 get(p+"/client-imports",401,auth=False)
 audit=get(p+"/evidence-audit")
-assert audit["total_observations"]==191 and audit["needs_review"]==191 and audit["supported"]==0
+assert audit["total_observations"]==191 and audit["needs_review"]==168 and audit["supported"]==23
 get(p+"/evidence-audit",401,auth=False)
+nissan=get(p+"/models?q=Magnite")["items"]
+assert len(nissan)==1
+nid=str(nissan[0]["id"])
+pairs=get(p+"/models/"+nid+"/powertrains")["items"]
+assert len(pairs)==4 and {x["engine_code"] for x in pairs}=={"B4D","HRA0"}
+assert all(x["audit_status"]=="SUPPORTED" and x["status"]=="OBSERVATION_ONLY" for x in pairs)
+assert get(p+"/models/"+nid+"/observations")["items"][0]["audit_status"]=="SUPPORTED"
 years=get(p+"/coverage")
 assert len(years)==15 and all(x["evidence_records"]>0 and x["status"]=="EVIDENCE_ONLY" for x in years)
 print("PASS: live HTTP catalogue, auth, write denial, pagination, filters, aliases, evidence labels, and coverage")
