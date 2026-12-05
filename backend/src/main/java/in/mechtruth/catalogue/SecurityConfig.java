@@ -1,5 +1,6 @@
 package in.mechtruth.catalogue;
 
+import jakarta.servlet.DispatcherType;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
@@ -14,6 +15,7 @@ class SecurityConfig {
     SecurityFilterChain catalogueSecurity(HttpSecurity http) throws Exception {
         return http
             .authorizeHttpRequests(a -> a
+                .dispatcherTypeMatchers(DispatcherType.ERROR).permitAll()
                 .requestMatchers(HttpMethod.GET, "/health").permitAll()
                 .requestMatchers(HttpMethod.GET, "/api/v1/catalogue/**").hasRole("CATALOGUE_READER")
                 .anyRequest().denyAll())

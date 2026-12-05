@@ -29,8 +29,8 @@ else:
 
 p = "/api/v1/catalogue"
 get(p+"/summary",401,auth=False)
-get(p+"/summary",403,method="POST")
 s = get(p+"/summary")
+get(p+"/summary",403,method="POST")
 assert s["manufacturers"] >= 10 and s["model_families"] >= 87
 assert s["generic_components"] == 478 and s["oem_references"] == 16
 assert s["verified_fitment_candidates"] == 0 and s["years_with_evidence"] == 15
