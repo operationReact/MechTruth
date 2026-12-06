@@ -83,6 +83,22 @@ class CatalogueController {
             ORDER BY m.name,v.name,v.id
             """,params("maker",manufacturerId,"q",filter(q),"year",observedYear),limit,offset);
     }
+    @GetMapping("/api/v1/catalogue/models/{id}/profile")
+    Map<String,Object> profile(@PathVariable long id) {
+        requireModel(id);
+        return db.queryForMap("""
+            SELECT v.id,v.name,m.name AS manufacturer,
+              (SELECT count(*) FROM catalogue.market_evidence_worklist w WHERE w.observation_id IN
+                  (SELECT o.id FROM catalogue.vehicle_market_observation o WHERE o.model_id=v.id)) AS market_observations,
+              (SELECT count(*) FROM catalogue.market_evidence_worklist w WHERE w.audit_status='SUPPORTED'
+                  AND w.observation_id IN (SELECT o.id FROM catalogue.vehicle_market_observation o WHERE o.model_id=v.id)) AS supported_market_observations,
+              (SELECT count(*) FROM catalogue.variant_observation t JOIN catalogue.vehicle_market_observation o ON o.id=t.market_observation_id WHERE o.model_id=v.id) AS variant_observations,
+              (SELECT count(*) FROM catalogue.powertrain_discovery p WHERE p.model_id=v.id) AS powertrain_observations,
+              'DISCOVERY_ONLY'::text AS applicability
+            FROM catalogue.vehicle_model v JOIN catalogue.manufacturer m ON m.id=v.manufacturer_id
+            WHERE v.id=:id
+            """,params("id",id));
+    }
     @GetMapping("/api/v1/catalogue/models/{id}/observations")
     Page observations(@PathVariable long id,@RequestParam(defaultValue="50") int limit,@RequestParam(defaultValue="0") int offset) {
         requireModel(id);
@@ -97,9 +113,10 @@ class CatalogueController {
     Page variants(@PathVariable long id,@RequestParam(defaultValue="50") int limit,@RequestParam(defaultValue="0") int offset) {
         requireModel(id);
         return page("""
-            SELECT v.id,v.generation_label,v.trim_name,v.fuel_label,v.engine_label,v.transmission_label,o.observed_year,o.source_url,
+            SELECT v.id,v.generation_label,v.trim_name,v.fuel_label,v.engine_label,v.transmission_label,o.observed_year,o.source_url,w.audit_status,
               'OBSERVATION_ONLY'::text AS status
             FROM catalogue.variant_observation v JOIN catalogue.vehicle_market_observation o ON o.id=v.market_observation_id
+            JOIN catalogue.market_evidence_worklist w ON w.observation_id=o.id
             WHERE o.model_id=:id ORDER BY o.observed_year,v.trim_name,v.fuel_label,v.transmission_label,v.id
             """,params("id",id),limit,offset);
     }

@@ -43,5 +43,15 @@ jobs:
           trap 'kill "$pid" 2>/dev/null || true; cat /tmp/mechtruth-api.log' EXIT
           python3 backend/tests/http_integration.py
           python3 backend/tests/dashboard_browser.py
+          python3 backend/tests/explorer_browser.py
+      - name: Upload tested demonstration application
+        uses: actions/upload-artifact@v4
+        with:
+          name: mechtruth-catalogue-demo
+          path: |
+            backend/target/catalogue-api-0.1.0-SNAPSHOT.jar
+            docs/CLIENT_DEMONSTRATION.md
+            database/roles/catalogue_reader.sql
+          if-no-files-found: error
       - if: always()
         run: docker compose down -v

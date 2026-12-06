@@ -62,6 +62,10 @@ get(p+"/evidence-audit",401,auth=False)
 nissan=get(p+"/models?q=Magnite")["items"]
 assert len(nissan)==1
 nid=str(nissan[0]["id"])
+profile=get(p+"/models/"+nid+"/profile")
+assert profile["name"]=="Magnite" and profile["powertrain_observations"]==4 and profile["applicability"]=="DISCOVERY_ONLY"
+get(p+"/models/"+nid+"/profile",401,auth=False)
+get(p+"/models/9999999/profile",404)
 pairs=get(p+"/models/"+nid+"/powertrains")["items"]
 assert len(pairs)==4 and {x["engine_code"] for x in pairs}=={"B4D","HRA0"}
 assert all(x["audit_status"]=="SUPPORTED" and x["status"]=="OBSERVATION_ONLY" for x in pairs)

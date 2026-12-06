@@ -17,7 +17,7 @@ class SecurityConfig {
             .authorizeHttpRequests(a -> a
                 .dispatcherTypeMatchers(DispatcherType.ERROR).permitAll()
                 .requestMatchers(HttpMethod.GET, "/health").permitAll()
-                .requestMatchers(HttpMethod.GET, "/api/v1/catalogue/**", "/control-center/index.html", "/control-center/dashboard.css", "/control-center/dashboard.js").hasRole("CATALOGUE_READER")
+                .requestMatchers(HttpMethod.GET, "/api/v1/catalogue/**", "/control-center/index.html", "/control-center/dashboard.css", "/control-center/dashboard.js", "/vehicle-explorer/index.html", "/vehicle-explorer/explorer.css", "/vehicle-explorer/explorer.js").hasRole("CATALOGUE_READER")
                 .anyRequest().denyAll())
             .httpBasic(Customizer.withDefaults())
             .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
