@@ -29,7 +29,7 @@ class OperationsSecurity {
         if(users.isEmpty()) throw new IllegalArgumentException("Operations accounts required");
         return new InMemoryUserDetailsManager(users);
     }
-    @Bean SecurityFilterChain operationsSecurity(HttpSecurity http) throws Exception {
+    @Bean SecurityFilterChain operationsFilterChain(HttpSecurity http) throws Exception {
         return http.authorizeHttpRequests(a->a
            .dispatcherTypeMatchers(DispatcherType.ERROR).permitAll()
            .requestMatchers(HttpMethod.GET,"/health").permitAll()

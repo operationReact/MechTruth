@@ -56,8 +56,9 @@ jobs:
           SPRING_PROFILES_ACTIVE: operations
           DATABASE_USER: ci_ops
           DATABASE_PASSWORD: ci-ops-db-password
-          OPS_USERS: 'ci-owner|CUSTOMER|{bcrypt}$2y$10$a4PLm/Gnepfsb2HEi1T.nepP4u6uPRYMEga0eeYbq6tybPkPlFam.;ci-other|CUSTOMER|{bcrypt}$2y$10$a4PLm/Gnepfsb2HEi1T.nepP4u6uPRYMEga0eeYbq6tybPkPlFam.;ci-tech|TECHNICIAN|{bcrypt}$2y$10$a4PLm/Gnepfsb2HEi1T.nepP4u6uPRYMEga0eeYbq6tybPkPlFam.;ci-othertech|TECHNICIAN|{bcrypt}$2y$10$a4PLm/Gnepfsb2HEi1T.nepP4u6uPRYMEga0eeYbq6tybPkPlFam.;ci-dispatch|DISPATCHER|{bcrypt}$2y$10$a4PLm/Gnepfsb2HEi1T.nepP4u6uPRYMEga0eeYbq6tybPkPlFam.'
         run: |
+          hash=$(htpasswd -nbB -C 10 ci ci-ops-password | cut -d: -f2)
+          export OPS_USERS="ci-owner|CUSTOMER|{bcrypt}$hash;ci-other|CUSTOMER|{bcrypt}$hash;ci-tech|TECHNICIAN|{bcrypt}$hash;ci-othertech|TECHNICIAN|{bcrypt}$hash;ci-dispatch|DISPATCHER|{bcrypt}$hash"
           java -jar backend/target/catalogue-api-0.1.0-SNAPSHOT.jar > /tmp/mechtruth-ops.log 2>&1 &
           pid=$!
           trap 'kill "$pid" 2>/dev/null || true; cat /tmp/mechtruth-ops.log' EXIT
