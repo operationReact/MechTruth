@@ -8,6 +8,7 @@ import org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
 
+@org.springframework.context.annotation.Profile("!operations")
 @RestController
 class CatalogueController {
     private final NamedParameterJdbcTemplate db;

@@ -44,6 +44,24 @@ jobs:
           python3 backend/tests/http_integration.py
           python3 backend/tests/dashboard_browser.py
           python3 backend/tests/explorer_browser.py
+      - name: Configure isolated operations CI identity
+        run: |
+          docker compose exec -T db psql -U mechtruth -d mechtruth -v ON_ERROR_STOP=1 < database/roles/operations_api.sql
+          docker compose exec -T db psql -U mechtruth -d mechtruth -v ON_ERROR_STOP=1 < backend/tests/operations_fixture.sql
+          docker compose exec -T db psql -U mechtruth -d mechtruth -v ON_ERROR_STOP=1 -c "CREATE ROLE ci_ops LOGIN PASSWORD 'ci-ops-db-password'; GRANT mechtruth_operations_api TO ci_ops;"
+          if docker compose exec -T -e PGPASSWORD=ci-ops-db-password db psql -h 127.0.0.1 -U ci_ops -d mechtruth -v ON_ERROR_STOP=1 -c "SELECT * FROM service_ops.customer;"; then echo "Operations runtime can read private tables directly"; exit 1; fi
+          if docker compose exec -T -e PGPASSWORD=ci-ops-db-password db psql -h 127.0.0.1 -U ci_ops -d mechtruth -v ON_ERROR_STOP=1 -c "SELECT raw_cells FROM client_intake.vehicle_row LIMIT 1;"; then echo "Operations runtime can read private workbook"; exit 1; fi
+      - name: Test authenticated operations service
+        env:
+          SPRING_PROFILES_ACTIVE: operations
+          DATABASE_USER: ci_ops
+          DATABASE_PASSWORD: ci-ops-db-password
+          OPS_USERS: 'ci-owner|CUSTOMER|{bcrypt}$2y$10$a4PLm/Gnepfsb2HEi1T.nepP4u6uPRYMEga0eeYbq6tybPkPlFam.;ci-other|CUSTOMER|{bcrypt}$2y$10$a4PLm/Gnepfsb2HEi1T.nepP4u6uPRYMEga0eeYbq6tybPkPlFam.;ci-tech|TECHNICIAN|{bcrypt}$2y$10$a4PLm/Gnepfsb2HEi1T.nepP4u6uPRYMEga0eeYbq6tybPkPlFam.;ci-othertech|TECHNICIAN|{bcrypt}$2y$10$a4PLm/Gnepfsb2HEi1T.nepP4u6uPRYMEga0eeYbq6tybPkPlFam.;ci-dispatch|DISPATCHER|{bcrypt}$2y$10$a4PLm/Gnepfsb2HEi1T.nepP4u6uPRYMEga0eeYbq6tybPkPlFam.'
+        run: |
+          java -jar backend/target/catalogue-api-0.1.0-SNAPSHOT.jar > /tmp/mechtruth-ops.log 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true; cat /tmp/mechtruth-ops.log' EXIT
+          python3 backend/tests/operations_http.py
       - name: Upload tested demonstration application
         uses: actions/upload-artifact@v4
         with:

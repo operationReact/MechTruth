@@ -1,0 +1,3 @@
+DO $$ BEGIN IF NOT EXISTS(SELECT 1 FROM pg_roles WHERE rolname='mechtruth_operations_api') THEN CREATE ROLE mechtruth_operations_api NOLOGIN; END IF; END $$;
+GRANT USAGE ON SCHEMA service_api TO mechtruth_operations_api;
+GRANT EXECUTE ON FUNCTION service_api.list_vehicles(text),service_api.add_vehicle(text,bigint,text,smallint),service_api.request_booking(text,bigint,uuid,text,text,timestamptz),service_api.list_bookings(text,text,integer,integer),service_api.list_technicians(text),service_api.booking_events(text,text,bigint),service_api.advance_booking(text,text,bigint,integer,text,bigint,text) TO mechtruth_operations_api;
