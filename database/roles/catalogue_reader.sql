@@ -15,3 +15,5 @@ GRANT SELECT ON catalogue.manufacturer,catalogue.vehicle_model,catalogue.vehicle
 GRANT SELECT ON catalogue.client_review_summary TO mechtruth_catalogue_reader;
 
 GRANT SELECT ON catalogue.market_evidence_audit_summary TO mechtruth_catalogue_reader;
+
+GRANT SELECT ON catalogue.market_evidence_worklist,catalogue.powertrain_discovery TO mechtruth_catalogue_reader;
