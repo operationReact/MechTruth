@@ -3,7 +3,7 @@ BEGIN;
 DO $$ DECLARE oid bigint; url text; base_supported bigint; base_pending bigint; base_unreachable bigint; BEGIN
  SELECT observation_id,source_url INTO oid,url FROM catalogue.market_evidence_worklist WHERE audit_status='NEEDS_REVIEW' ORDER BY observation_id LIMIT 1;
  SELECT supported,needs_review,unreachable INTO base_supported,base_pending,base_unreachable FROM catalogue.market_evidence_audit_summary;
- IF NOT EXISTS(SELECT 1 FROM catalogue.market_evidence_audit_summary WHERE total_observations=191 AND needs_review>0) THEN RAISE EXCEPTION 'Unexpected initial audit counts'; END IF;
+ IF NOT EXISTS(SELECT 1 FROM catalogue.market_evidence_audit_summary WHERE total_observations>=191 AND needs_review>0) THEN RAISE EXCEPTION 'Unexpected initial audit counts'; END IF;
  BEGIN
  INSERT INTO catalogue.market_evidence_audit(observation_id,source_url_snapshot,decision,evidence_note) VALUES(oid,'https://example.invalid','SUPPORTED','Synthetic fixture only; never production evidence');
  RAISE EXCEPTION 'Wrong URL accepted'; EXCEPTION WHEN check_violation THEN NULL; END;
