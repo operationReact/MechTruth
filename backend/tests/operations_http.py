@@ -59,3 +59,39 @@ try:
     raise AssertionError("Operations account accessed catalogue")
 except HTTPError as e: assert e.code==403
 print("PASS: authenticated operations, CSRF, ownership, assignment, version checks, role and service isolation")
+
+# Complete a synthetic booking through actual HTTP calls, preserving all authorization boundaries.
+from datetime import datetime,timedelta,timezone
+expiry=(datetime.now(timezone.utc)+timedelta(days=1)).isoformat()
+p=f"/bookings/{b}"
+other.call(p+"/detail",status=403)
+i=tech.call(p+"/inspection",{"expectedVersion":3,"odometerKm":100,"findings":"Synthetic inspection"})["id"]
+quote={"expectedVersion":4,"inspectionId":i,"workshopLabel":"Fixture workshop","expiresAt":expiry,"linesJson":json.dumps([{"description":"Fixture part","kind":"PART","workshop_amount_paise":300000,"offered_amount_paise":250000}])}
+q=tech.call(p+"/quotation",quote)["id"]
+d=owner.call(p+"/detail")
+assert d["quotations"][0]["offered_total_paise"]==250000
+tech.call(p+"/repair-start",{"expectedVersion":5,"quotationId":q},400)
+other.call(p+"/quotation-decision",{"expectedVersion":5,"targetId":q,"decision":"APPROVED","amountPaise":250000},403)
+owner.call(p+"/quotation-decision",{"expectedVersion":5,"targetId":q,"decision":"APPROVED","amountPaise":250000})
+tech.call(p+"/repair-start",{"expectedVersion":6,"quotationId":q})
+change=tech.call(p+"/change-order",{"expectedVersion":7,"description":"Synthetic additional work","amountPaise":10000,"expiresAt":expiry})["id"]
+tech.call(p+"/repair-completion",{"expectedVersion":8,"note":"Unapproved additional work"},400)
+owner.call(p+"/change-decision",{"expectedVersion":8,"targetId":change,"decision":"APPROVED","amountPaise":10000})
+r=tech.call(p+"/repair-completion",{"expectedVersion":9,"note":"Synthetic repair completed"})["id"]
+wrong.call(p+"/quality-check",{"expectedVersion":10,"completionId":r,"result":"PASS","findings":"Not assigned"},403)
+inspector=next(x["id"] for x in dispatch.call("/technicians") if x["display_name"]=="CI Other Technician")
+dispatch.call(p+"/quality-assignment",{"expectedVersion":10,"inspectorId":inspector})
+assert wrong.call("/quality-queue")[0]["booking_id"]==b
+assert wrong.call(p+"/detail")["status"]=="QUALITY_PENDING"
+wrong.call(p+"/quality-check",{"expectedVersion":11,"completionId":r,"result":"PASS","findings":"Synthetic check passed"})
+assert wrong.call("/quality-queue")==[]
+wrong.call(p+"/detail",status=403)
+tech.call(p+"/final-charge",{"expectedVersion":12,"finalAmountPaise":260001},400)
+tech.call(p+"/final-charge",{"expectedVersion":12,"finalAmountPaise":260000})
+tech.call(p+"/return",{"expectedVersion":13,"odometerKm":102,"note":"Synthetic vehicle returned"})
+other.call(p+"/return-ack",{"expectedVersion":14},403)
+owner.call(p+"/return-ack",{"expectedVersion":14})
+d=owner.call(p+"/detail")
+assert d["status"]=="COMPLETED" and d["version"]==15 and d["final_charge"]["final_amount_paise"]==260000
+assert len(owner.call(p+"/events"))==16
+print("PASS: full authenticated booking-to-return flow, quotation and change approval, assigned quality review, charge cap and owner closure")
