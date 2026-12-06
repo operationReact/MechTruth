@@ -1,0 +1,37 @@
+\set ON_ERROR_STOP on
+BEGIN;
+DO $$ DECLARE c bigint;t bigint;v bigint;b bigint;i bigint;q bigint;ch1 bigint;ch2 bigint;r bigint;inv bigint;ev bigint;h text:=repeat('a',64); k text;lines jsonb:='[{"description":"Fixture part","kind":"PART","workshop_amount_paise":300000,"offered_amount_paise":250000}]'; BEGIN
+ INSERT INTO service_ops.customer(auth_subject,display_name) VALUES('fixture/change-owner','Synthetic owner') RETURNING id INTO c;
+ INSERT INTO service_ops.technician(auth_subject,display_name) VALUES('fixture/change-tech','Synthetic technician') RETURNING id INTO t;
+ INSERT INTO service_ops.technician(auth_subject,display_name) VALUES('fixture/change-qc','Synthetic inspector');
+ INSERT INTO service_ops.vehicle(customer_id,reported_vehicle) VALUES(c,'Synthetic vehicle') RETURNING id INTO v;
+ b=service_ops.request_booking('fixture/change-owner',v,'40000000-0000-4000-8000-000000000001','SERVICING','Synthetic repair',NULL);
+ PERFORM service_ops.advance_booking(b,0,'fixture/dispatch','DISPATCHER','ASSIGNED',t,'Assigned');
+ k='service-evidence/'||b||'/40000000-0000-4000-8000-000000000002/'||h;
+ BEGIN PERFORM service_ops.register_evidence(b,1,'fixture/other','PICKUP',k,h,'image/jpeg',10,'Fixture metadata'); RAISE EXCEPTION 'Unauthorized evidence'; EXCEPTION WHEN insufficient_privilege THEN NULL; END;
+ BEGIN PERFORM service_ops.register_evidence(b,1,'fixture/change-tech','PICKUP','service-evidence/0/40000000-0000-4000-8000-000000000002/'||h,h,'image/jpeg',10,'Fixture metadata'); RAISE EXCEPTION 'Other booking key'; EXCEPTION WHEN check_violation THEN NULL; END;
+ BEGIN PERFORM service_ops.register_evidence(b,1,'fixture/change-tech','AFTER_REPAIR',k,h,'image/jpeg',10,'Fixture metadata'); RAISE EXCEPTION 'Wrong phase'; EXCEPTION WHEN check_violation THEN NULL; END;
+ ev=service_ops.register_evidence(b,1,'fixture/change-tech','PICKUP',k,h,'image/jpeg',10,'Fixture metadata');
+ IF NOT EXISTS(SELECT 1 FROM service_ops.evidence_record WHERE id=ev AND storage_status='UNVERIFIED') THEN RAISE EXCEPTION 'False evidence verification'; END IF;
+ PERFORM service_ops.advance_booking(b,1,'fixture/change-tech','TECHNICIAN','PICKED_UP',NULL,'Collected');
+ PERFORM service_ops.advance_booking(b,2,'fixture/change-tech','TECHNICIAN','INSPECTING',NULL,'Inspecting');
+ i=service_ops.record_inspection(b,3,'fixture/change-tech',100,'Synthetic inspection');
+ q=service_ops.submit_quotation(b,4,'fixture/change-tech',i,'Fixture workshop',now()+interval '1 day',lines);
+ PERFORM service_ops.decide_quotation(b,5,'fixture/change-owner',q,'APPROVED',250000);
+ PERFORM service_ops.start_repair(b,6,'fixture/change-tech',q);
+ ch1=service_ops.propose_change(b,7,'fixture/change-tech','Declined extra work',90000,now()+interval '1 day');
+ BEGIN PERFORM service_ops.complete_repair(b,8,'fixture/change-tech','Blocked completion'); RAISE EXCEPTION 'Pending change bypassed'; EXCEPTION WHEN check_violation THEN NULL; END;
+ PERFORM service_ops.decide_change(b,8,'fixture/change-owner',ch1,'DECLINED',90000);
+ ch2=service_ops.propose_change(b,9,'fixture/change-tech','Approved extra work',50000,now()+interval '1 day');
+ BEGIN PERFORM service_ops.decide_change(b,10,'fixture/other',ch2,'APPROVED',50000); RAISE EXCEPTION 'Wrong customer'; EXCEPTION WHEN insufficient_privilege THEN NULL; END;
+ BEGIN PERFORM service_ops.decide_change(b,10,'fixture/change-owner',ch1,'APPROVED',90000); RAISE EXCEPTION 'Old change accepted'; EXCEPTION WHEN check_violation THEN NULL; END;
+ BEGIN PERFORM service_ops.decide_change(b,10,'fixture/change-owner',ch2,'APPROVED',1); RAISE EXCEPTION 'Wrong amount accepted'; EXCEPTION WHEN check_violation THEN NULL; END;
+ PERFORM service_ops.decide_change(b,10,'fixture/change-owner',ch2,'APPROVED',50000);
+ r=service_ops.complete_repair(b,11,'fixture/change-tech','Synthetic completion');
+ PERFORM service_ops.check_quality(b,12,'fixture/change-qc',r,'PASS','Synthetic quality check');
+ BEGIN PERFORM service_ops.issue_final_invoice(b,13,'fixture/change-tech',300001); RAISE EXCEPTION 'Unapproved overcharge'; EXCEPTION WHEN check_violation THEN NULL; END;
+ inv=service_ops.issue_final_invoice(b,13,'fixture/change-tech',300000);
+ IF NOT EXISTS(SELECT 1 FROM service_ops.final_invoice WHERE id=inv AND approved_amount_paise=300000 AND final_amount_paise=300000) THEN RAISE EXCEPTION 'Approved cap mismatch'; END IF;
+ BEGIN UPDATE service_ops.evidence_record SET note='changed' WHERE id=ev; RAISE EXCEPTION 'Mutable evidence'; EXCEPTION WHEN check_violation THEN NULL; END;
+END $$;
+ROLLBACK;
