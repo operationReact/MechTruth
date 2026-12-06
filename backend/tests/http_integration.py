@@ -57,7 +57,7 @@ assert len(refs)==1 and refs[0]["fitment_status"]=="REFERENCE_ONLY"
 assert get(p+"/client-imports")["items"] == []
 get(p+"/client-imports",401,auth=False)
 audit=get(p+"/evidence-audit")
-assert audit["total_observations"]==195 and audit["needs_review"]==168 and audit["supported"]==27
+assert audit["total_observations"]==195 and audit["needs_review"]==146 and audit["supported"]==42 and audit["partial"]==1 and audit["unreachable"]==6
 get(p+"/evidence-audit",401,auth=False)
 nissan=get(p+"/models?q=Magnite")["items"]
 assert len(nissan)==1
@@ -70,6 +70,10 @@ xuv=get(p+"/models?q=XUV%203XO")["items"]
 assert len(xuv)==1
 xp=get(p+"/models/"+str(xuv[0]["id"])+"/powertrains")["items"]
 assert len(xp)==6 and all(x["engine_code"] is None and x["audit_status"]=="SUPPORTED" for x in xp)
+kodiaq=get(p+"/models?q=Kodiaq")["items"]
+assert len(kodiaq)==1
+kt=get(p+"/models/"+str(kodiaq[0]["id"])+"/variants")["items"]
+assert len(kt)==2 and {x["trim_name"] for x in kt}=={"Sportline","Selection L&K"}
 years=get(p+"/coverage")
 assert len(years)==15 and all(x["evidence_records"]>0 and x["status"]=="EVIDENCE_ONLY" for x in years)
 print("PASS: live HTTP catalogue, auth, write denial, pagination, filters, aliases, evidence labels, and coverage")

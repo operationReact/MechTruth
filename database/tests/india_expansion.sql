@@ -2,7 +2,7 @@
 DO $$ BEGIN
  IF (SELECT count(*) FROM catalogue.manufacturer) < 10 THEN RAISE EXCEPTION 'Missing manufacturers'; END IF;
  IF (SELECT count(*) FROM catalogue.vehicle_market_observation) < 146 THEN RAISE EXCEPTION 'Missing historical observations'; END IF;
- IF (SELECT count(*) FROM catalogue.variant_observation) <> 19 THEN RAISE EXCEPTION 'Missing trim/fuel combinations'; END IF;
+ IF (SELECT count(*) FROM catalogue.variant_observation) < 19 THEN RAISE EXCEPTION 'Missing trim/fuel combinations'; END IF;
  IF (SELECT count(*) FROM catalogue.india_observation_year_coverage) <> 15 THEN RAISE EXCEPTION 'Missing coverage years'; END IF;
  IF EXISTS (SELECT 1 FROM catalogue.india_observation_year_coverage WHERE evidence_records=0) THEN RAISE EXCEPTION 'No evidence for one or more years'; END IF;
  IF EXISTS (SELECT 1 FROM catalogue.verified_fitment_candidates) THEN RAISE EXCEPTION 'Unverified fitment promoted'; END IF;

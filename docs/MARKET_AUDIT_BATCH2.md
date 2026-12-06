@@ -1,0 +1,2 @@
+# V14: Second market audit batch
+Reviewed remaining 22 V10 observation sources: 15 supported, one partial, six inaccessible to retrieval. Inaccessible is not disproven. Four additional engine/transmission observations and 17 offered trim combinations from dated Skoda Kodiaq and MG Hector announcements. Hector generation not stated; retain "Not specified". These records are not repair-ready configurations. No automatic fitment.
