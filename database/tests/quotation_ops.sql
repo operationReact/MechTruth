@@ -1,0 +1,30 @@
+\set ON_ERROR_STOP on
+BEGIN;
+DO $$ DECLARE c bigint;t bigint;v bigint;b bigint;i bigint;q1 bigint;q2 bigint; lines jsonb:='[{"description":"Synthetic part","kind":"PART","workshop_amount_paise":200000,"offered_amount_paise":160000},{"description":"Synthetic labour","kind":"LABOUR","workshop_amount_paise":100000,"offered_amount_paise":90000}]'; BEGIN
+ INSERT INTO service_ops.customer(auth_subject,display_name) VALUES('fixture/quote-customer','Synthetic customer') RETURNING id INTO c;
+ INSERT INTO service_ops.technician(auth_subject,display_name) VALUES('fixture/quote-tech','Synthetic tech') RETURNING id INTO t;
+ INSERT INTO service_ops.vehicle(customer_id,reported_vehicle) VALUES(c,'Synthetic vehicle') RETURNING id INTO v;
+ b=service_ops.request_booking('fixture/quote-customer',v,'20000000-0000-4000-8000-000000000001','SERVICING','Synthetic servicing',NULL);
+ PERFORM service_ops.advance_booking(b,0,'fixture/dispatch','DISPATCHER','ASSIGNED',t,'Assigned');
+ PERFORM service_ops.advance_booking(b,1,'fixture/quote-tech','TECHNICIAN','PICKED_UP',NULL,'Collected');
+ PERFORM service_ops.advance_booking(b,2,'fixture/quote-tech','TECHNICIAN','INSPECTING',NULL,'Inspecting');
+ BEGIN PERFORM service_ops.record_inspection(b,3,'fixture/wrong',100,'Synthetic findings'); RAISE EXCEPTION 'Wrong technician accepted'; EXCEPTION WHEN insufficient_privilege THEN NULL; END;
+ i=service_ops.record_inspection(b,3,'fixture/quote-tech',100,'Synthetic findings only');
+ BEGIN PERFORM service_ops.submit_quotation(b,4,'fixture/quote-tech',i,'Fixture workshop',now()+interval '1 day','[]'); RAISE EXCEPTION 'Empty quote accepted'; EXCEPTION WHEN check_violation THEN NULL; END;
+ BEGIN PERFORM service_ops.submit_quotation(b,4,'fixture/quote-tech',i,'Fixture workshop',now()+interval '1 day','[{"description":"Bad","kind":"PART","workshop_amount_paise":100,"offered_amount_paise":101}]'); RAISE EXCEPTION 'Invalid amount accepted'; EXCEPTION WHEN check_violation THEN NULL; END;
+ q1=service_ops.submit_quotation(b,4,'fixture/quote-tech',i,'Fixture workshop',now()+interval '1 day',lines);
+ IF NOT EXISTS(SELECT 1 FROM service_ops.quotation_totals WHERE id=q1 AND workshop_total_paise=300000 AND offered_total_paise=250000 AND negotiated_savings_paise=50000) THEN RAISE EXCEPTION 'Incorrect quote totals'; END IF;
+ BEGIN PERFORM service_ops.start_repair(b,5,'fixture/quote-tech',q1); RAISE EXCEPTION 'Unapproved repair accepted'; EXCEPTION WHEN check_violation THEN NULL; END;
+ BEGIN PERFORM service_ops.decide_quotation(b,5,'fixture/wrong',q1,'APPROVED',250000); RAISE EXCEPTION 'Wrong customer accepted'; EXCEPTION WHEN insufficient_privilege THEN NULL; END;
+ BEGIN PERFORM service_ops.decide_quotation(b,5,'fixture/quote-customer',q1,'APPROVED',1); RAISE EXCEPTION 'Wrong amount accepted'; EXCEPTION WHEN check_violation THEN NULL; END;
+ PERFORM service_ops.decide_quotation(b,5,'fixture/quote-customer',q1,'DECLINED',250000);
+ q2=service_ops.submit_quotation(b,6,'fixture/quote-tech',i,'Fixture workshop',now()+interval '1 day',lines);
+ BEGIN PERFORM service_ops.decide_quotation(b,7,'fixture/quote-customer',q1,'APPROVED',250000); RAISE EXCEPTION 'Old revision accepted'; EXCEPTION WHEN check_violation THEN NULL; END;
+ PERFORM service_ops.decide_quotation(b,7,'fixture/quote-customer',q2,'APPROVED',250000);
+ BEGIN PERFORM service_ops.submit_quotation(b,8,'fixture/quote-tech',i,'Fixture workshop',now()+interval '1 day',lines); RAISE EXCEPTION 'Approved quote replaced'; EXCEPTION WHEN check_violation THEN NULL; END;
+ BEGIN UPDATE service_ops.quotation_line SET offered_amount_paise=1 WHERE quotation_id=q2; RAISE EXCEPTION 'Approved line mutable'; EXCEPTION WHEN check_violation THEN NULL; END;
+ BEGIN PERFORM service_ops.start_repair(b,8,'fixture/quote-tech',q1); RAISE EXCEPTION 'Old quote repair accepted'; EXCEPTION WHEN check_violation THEN NULL; END;
+ PERFORM service_ops.start_repair(b,8,'fixture/quote-tech',q2);
+ IF NOT EXISTS(SELECT 1 FROM service_ops.booking WHERE id=b AND status='REPAIRING' AND version=9) OR (SELECT count(*) FROM service_ops.booking_event WHERE booking_id=b)<>10 THEN RAISE EXCEPTION 'History mismatch'; END IF;
+END $$;
+ROLLBACK;
