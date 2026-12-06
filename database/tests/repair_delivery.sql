@@ -1,0 +1,33 @@
+\set ON_ERROR_STOP on
+BEGIN;
+DO $$ DECLARE c bigint;t bigint;inspector bigint;v bigint;b bigint;i bigint;q bigint;r1 bigint;r2 bigint;inv bigint; lines jsonb:='[{"description":"Synthetic part","kind":"PART","workshop_amount_paise":300000,"offered_amount_paise":250000}]'; BEGIN
+ INSERT INTO service_ops.customer(auth_subject,display_name) VALUES('fixture/return-owner','Synthetic owner') RETURNING id INTO c;
+ INSERT INTO service_ops.technician(auth_subject,display_name) VALUES('fixture/return-tech','Synthetic technician') RETURNING id INTO t;
+ INSERT INTO service_ops.technician(auth_subject,display_name) VALUES('fixture/quality-tech','Synthetic inspector') RETURNING id INTO inspector;
+ INSERT INTO service_ops.vehicle(customer_id,reported_vehicle) VALUES(c,'Synthetic vehicle') RETURNING id INTO v;
+ b=service_ops.request_booking('fixture/return-owner',v,'30000000-0000-4000-8000-000000000001','SERVICING','Synthetic repair',NULL);
+ PERFORM service_ops.advance_booking(b,0,'fixture/dispatch','DISPATCHER','ASSIGNED',t,'Assigned');
+ PERFORM service_ops.advance_booking(b,1,'fixture/return-tech','TECHNICIAN','PICKED_UP',NULL,'Collected');
+ PERFORM service_ops.advance_booking(b,2,'fixture/return-tech','TECHNICIAN','INSPECTING',NULL,'Inspecting');
+ i=service_ops.record_inspection(b,3,'fixture/return-tech',100,'Synthetic inspection');
+ q=service_ops.submit_quotation(b,4,'fixture/return-tech',i,'Fixture workshop',now()+interval '1 day',lines);
+ PERFORM service_ops.decide_quotation(b,5,'fixture/return-owner',q,'APPROVED',250000);
+ PERFORM service_ops.start_repair(b,6,'fixture/return-tech',q);
+ BEGIN PERFORM service_ops.issue_final_invoice(b,7,'fixture/return-tech',250000); RAISE EXCEPTION 'Invoice without QC'; EXCEPTION WHEN check_violation THEN NULL; END;
+ r1=service_ops.complete_repair(b,7,'fixture/return-tech','Synthetic completion');
+ BEGIN PERFORM service_ops.check_quality(b,8,'fixture/return-tech',r1,'PASS','Self inspection'); RAISE EXCEPTION 'Self inspection accepted'; EXCEPTION WHEN insufficient_privilege THEN NULL; END;
+ PERFORM service_ops.check_quality(b,8,'fixture/quality-tech',r1,'FAIL','Synthetic rework needed');
+ r2=service_ops.complete_repair(b,9,'fixture/return-tech','Synthetic rework complete');
+ BEGIN PERFORM service_ops.check_quality(b,10,'fixture/quality-tech',r1,'PASS','Old completion'); RAISE EXCEPTION 'Old completion accepted'; EXCEPTION WHEN check_violation THEN NULL; END;
+ PERFORM service_ops.check_quality(b,10,'fixture/quality-tech',r2,'PASS','Synthetic inspection passed');
+ BEGIN PERFORM service_ops.issue_final_invoice(b,11,'fixture/return-tech',250001); RAISE EXCEPTION 'Overcharge accepted'; EXCEPTION WHEN check_violation THEN NULL; END;
+ inv=service_ops.issue_final_invoice(b,11,'fixture/return-tech',240000);
+ IF NOT EXISTS(SELECT 1 FROM service_ops.final_invoice WHERE id=inv AND approved_amount_paise=250000 AND final_amount_paise=240000) THEN RAISE EXCEPTION 'Final price mismatch'; END IF;
+ BEGIN PERFORM service_ops.acknowledge_return(b,12,'fixture/return-owner'); RAISE EXCEPTION 'Early acknowledgement accepted'; EXCEPTION WHEN check_violation THEN NULL; END;
+ PERFORM service_ops.record_return(b,12,'fixture/return-tech',102,'Synthetic return');
+ BEGIN PERFORM service_ops.acknowledge_return(b,13,'fixture/other-owner'); RAISE EXCEPTION 'Wrong owner accepted'; EXCEPTION WHEN insufficient_privilege THEN NULL; END;
+ PERFORM service_ops.acknowledge_return(b,13,'fixture/return-owner');
+ IF NOT EXISTS(SELECT 1 FROM service_ops.booking WHERE id=b AND version=14 AND status='COMPLETED') OR (SELECT count(*) FROM service_ops.booking_event WHERE booking_id=b)<>15 THEN RAISE EXCEPTION 'Completion history mismatch'; END IF;
+ BEGIN UPDATE service_ops.final_invoice SET final_amount_paise=1 WHERE id=inv; RAISE EXCEPTION 'Mutable final price'; EXCEPTION WHEN check_violation THEN NULL; END;
+END $$;
+ROLLBACK;
