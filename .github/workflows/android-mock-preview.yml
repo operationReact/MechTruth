@@ -2,10 +2,10 @@ name: Android mock preview
 on:
   push:
     branches: [feat/mock-web-ui]
-    paths: ['android-preview/**', '.github/workflows/android-mock-preview.yml']
+    paths: ['android-preview/**', 'web/**', '.github/workflows/android-mock-preview.yml']
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
 jobs:
   preview:
     runs-on: ubuntu-24.04
@@ -26,6 +26,9 @@ jobs:
           distribution: temurin
           java-version: '17'
       - uses: android-actions/setup-android@v3
+        with:
+          packages: 'platform-tools platforms;android-35 build-tools;35.0.0'
+          log-accepted-android-sdk-licenses: 'false'
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
@@ -52,3 +55,10 @@ jobs:
           path: dist/
           if-no-files-found: error
           retention-days: 30
+      - name: Publish verified APK as preview-only prerelease
+        if: github.ref == 'refs/heads/feat/mock-web-ui'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="mock-preview-${GITHUB_SHA:0:12}"
+          gh release create "$tag" dist/MechTruth-Mock-Preview.apk dist/SHA256SUMS.txt --target "$GITHUB_SHA" --prerelease --title "MechTruth offline mock UI preview" --notes "Debug-signed offline web UI preview, all data synthetic. Not final React Native or production release."
