@@ -1,7 +1,7 @@
 import {test,expect} from "@playwright/test";
 import {implemented,inventory,pathsFor} from "../lib/screens";
 test("planned inventory and implemented public/customer paths",async({page})=>{
- expect(inventory.length).toBe(96);expect(implemented.length).toBe(96);
+ expect(inventory.length).toBe(98);expect(implemented.length).toBe(98);
  const external:string[]=[];page.on("request",r=>{if(!r.url().startsWith("http://127.0.0.1:4173")&&!r.url().startsWith("data:"))external.push(r.url())});
  for(const s of implemented.filter(x=>["C","W"].includes(x.id[0]))){await page.goto(pathsFor(s)[0]);await expect(page.locator("main h1")).toBeVisible();await expect(page.getByText("Demo data",{exact:true})).toBeVisible();}
  expect(external).toEqual([]);
@@ -18,9 +18,8 @@ test("synthetic fault booking and OTP resume",async({page})=>{
  await page.goto("/app/");await page.getByRole("link",{name:/Diagnose a car problem/}).click();
  await page.getByRole("button",{name:"AC not cooling"}).click();
  await page.getByRole("button",{name:"Continue"}).click();
- await page.getByLabel("Demo mobile identifier").fill("DEMO-OWNER");
- await page.getByRole("button",{name:"Simulate OTP"}).click();
- await page.getByLabel("Demo OTP").fill("123456");await page.getByRole("button",{name:"Verify demo code"}).click();
+ await page.getByLabel("Mobile number").fill("any-value");
+ await page.getByRole("button",{name:"Continue to customer"}).click();
  await page.getByRole("button",{name:"Use sample location"}).click();
  await page.getByRole("button",{name:"Choose slot"}).click();
  await page.getByRole("button",{name:/12:30 PM/}).click();

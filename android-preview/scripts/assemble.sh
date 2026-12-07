@@ -18,7 +18,7 @@ root.find('application').set('{'+ns+'}debuggable','true')
 t.write(sys.argv[2],encoding='utf-8',xml_declaration=True)
 PY
 "$BT/aapt2" compile --dir "$APP/res" -o "$work/res.zip"
-"$BT/aapt2" link -I "$JAR" --manifest "$work/AndroidManifest.xml" --min-sdk-version 26 --target-sdk-version 34 --version-code 2 --version-name 0.1.1-mock -A "$APP/assets" -R "$work/res.zip" --auto-add-overlay -o "$work/unsigned.apk"
+"$BT/aapt2" link -I "$JAR" --manifest "$work/AndroidManifest.xml" --min-sdk-version 26 --target-sdk-version 34 --version-code 3 --version-name 0.1.2-mock -A "$APP/assets" -R "$work/res.zip" --auto-add-overlay -o "$work/unsigned.apk"
 mapfile -d '' javafiles < <(find "$APP/java" -name '*.java' -print0)
 javac -source 8 -target 8 -classpath "$JAR" -d "$work/classes" "${javafiles[@]}"
 mapfile -d '' classfiles < <(find "$work/classes" -name '*.class' -print0)

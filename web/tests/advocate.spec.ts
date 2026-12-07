@@ -1,7 +1,7 @@
 import {test,expect} from "@playwright/test";
 import {implemented,pathsFor,url} from "../lib/screens";
 async function signIn(page:import("@playwright/test").Page){
- await page.goto(url("A01"));await page.getByRole("checkbox").check();await page.getByRole("button",{name:"Enter advocate workspace"}).click();await expect(page.getByRole("heading",{name:"Today’s workspace"})).toBeVisible();
+ await page.goto(url("A01"));await page.getByRole("button",{name:"Enter advocate workspace"}).click();await expect(page.getByRole("heading",{name:"Today’s workspace"})).toBeVisible();
 }
 test("advocate access and all 25 templates in two themes",async({page})=>{
  test.setTimeout(120000);

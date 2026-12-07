@@ -1,6 +1,6 @@
 import {test,expect,Page} from "@playwright/test";
 import {implemented,pathsFor,url} from "../lib/screens";
-async function signIn(page:Page,org="fleet-a"){await page.goto(url("F01"));await page.getByLabel("Demo organization").selectOption(org);await page.getByRole("checkbox").check();await page.getByRole("button",{name:"Enter fleet workspace"}).click();await expect(page.getByRole("heading",{name:"Fleet overview"})).toBeVisible();}
+async function signIn(page:Page,org="fleet-a"){await page.goto("/fleet/login/");await page.getByLabel("Demo organization").selectOption(org);await page.getByRole("button",{name:"Enter fleet workspace"}).click();await expect(page.getByRole("heading",{name:"Fleet overview"})).toBeVisible();}
 test("all eight fleet templates across themes and viewports",async({page})=>{
  test.setTimeout(120000);await signIn(page);
  const external:string[]=[];page.on("request",r=>{if(!r.url().startsWith("http://127.0.0.1:4173")&&!r.url().startsWith("data:"))external.push(r.url())});

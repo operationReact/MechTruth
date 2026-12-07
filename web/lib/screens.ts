@@ -575,10 +575,13 @@ export const inventory = [
     "title": "Contact/help",
     "pattern": "/contact"
   }
+,
+  {"id":"E01","phase":"P1","title":"Application welcome","pattern":"/welcome"},
+  {"id":"E02","phase":"P8","title":"Corporate login","pattern":"/fleet/login"}
 ] as const;
 export type Screen = typeof inventory[number];
 const samples: Record<string,string[]> = {vehicleId:["car-01","car-02","car-03"],bookingId:["MT-2401","MT-2402","MT-2403","MT-DEMO"],reportId:["report-01","ppi-01","report-02","report-demo"],findingId:["finding-01","finding-02"],quoteId:["quote-01"],documentId:["doc-01"],advisorId:["advisor-01","advisor-02"],auditId:["audit-01","audit-02","audit-03","audit-04"],track:["fault","audit","ppi"],document:["privacy","terms"]};
-export const implemented = inventory.filter(s=>["C","W","A","D","F"].includes(s.id[0]));
+export const implemented = inventory.filter(s=>["C","W","A","D","F","E"].includes(s.id[0]));
 export function pathsFor(s:Screen):string[] {
   let paths=[s.pattern as string];
   for(const name of [...s.pattern.matchAll(/:([A-Za-z]+)/g)].map(m=>m[1])) paths=paths.flatMap(p=>((s.id==="F03"&&name==="vehicleId"?["fleet-car-01","fleet-car-02","fleet-car-03"]:samples[name])??["demo"]).map(v=>p.replace(":"+name,v)));

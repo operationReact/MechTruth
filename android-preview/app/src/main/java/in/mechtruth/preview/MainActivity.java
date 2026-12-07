@@ -57,7 +57,7 @@ public class MainActivity extends Activity {
     w.evaluateJavascript("(function(){var h=document.querySelector('.topbar');return !h || getComputedStyle(h).display==='flex'})()",value->{if("false".equals(value))failure("Preview styling failed to load. This package cannot be used for UI review.");});
    }
   });
-  if(state==null||web.restoreState(state)==null)web.loadUrl("https://"+HOST+"/app/");
+  if(state==null||web.restoreState(state)==null)web.loadUrl("https://"+HOST+"/welcome/");
  }
  private void failure(String message){TextView t=new TextView(this);t.setPadding(32,48,32,32);t.setTextSize(18);t.setTextColor(Color.rgb(16,42,41));t.setText(message);setContentView(t);}
  private boolean local(Uri u){return "https".equals(u.getScheme())&&HOST.equals(u.getHost())&&(u.getPort()==-1||u.getPort()==443);}
