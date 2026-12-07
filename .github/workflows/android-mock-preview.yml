@@ -1,0 +1,52 @@
+name: Android mock preview
+on:
+  push:
+    branches: [feat/mock-web-ui]
+    paths: ['android-preview/**', '.github/workflows/android-mock-preview.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Build bundled web
+        working-directory: web
+        run: |
+          npm install --no-audit --no-fund
+          npm run build
+          npm run typecheck
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+      - name: Build offline Android preview
+        run: |
+          sdkmanager "platforms;android-35" "build-tools;35.0.0"
+          mkdir -p android-preview/app/src/main/assets/site
+          cp -a web/out/. android-preview/app/src/main/assets/site/
+          cd android-preview
+          gradle --no-daemon :app:assembleDebug
+      - name: Verify signed package and permission boundary
+        run: |
+          mkdir -p dist
+          cp android-preview/app/build/outputs/apk/debug/app-debug.apk dist/MechTruth-Mock-Preview.apk
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose dist/MechTruth-Mock-Preview.apk
+          "$ANDROID_HOME/build-tools/35.0.0/aapt" dump permissions dist/MechTruth-Mock-Preview.apk > dist/permissions.txt
+          ! grep -E 'android.permission.(INTERNET|CAMERA|ACCESS_FINE_LOCATION|ACCESS_COARSE_LOCATION|BLUETOOTH)' dist/permissions.txt
+          unzip -l dist/MechTruth-Mock-Preview.apk | grep 'assets/site/app/index.html'
+          (cd dist && sha256sum MechTruth-Mock-Preview.apk > SHA256SUMS.txt)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MechTruth-Mock-Preview-APK
+          path: dist/
+          if-no-files-found: error
+          retention-days: 30

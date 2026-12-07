@@ -1,0 +1,14 @@
+plugins { id 'com.android.application' }
+android {
+ namespace 'in.mechtruth.preview'
+ compileSdk 35
+ defaultConfig {
+  applicationId 'in.mechtruth.preview'
+  minSdk 26
+  targetSdk 34
+  versionCode 1
+  versionName '0.1.0-mock'
+ }
+ buildTypes { debug { minifyEnabled false } }
+ compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}

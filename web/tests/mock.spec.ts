@@ -8,11 +8,11 @@ test("planned inventory and implemented public/customer paths",async({page})=>{
 });
 test("theme persists across pages and reload, mobile no overflow",async({page})=>{
  await page.setViewportSize({width:390,height:844});await page.goto("/app/");
- await page.getByLabel("Appearance").selectOption("dark");await expect(page.locator("html")).toHaveAttribute("data-theme","dark");
+ await page.getByRole("banner").getByLabel("Appearance").selectOption("dark");await expect(page.locator("html")).toHaveAttribute("data-theme","dark");
  await page.getByRole("link",{name:"My Garage",exact:true}).click();await expect(page.locator("html")).toHaveAttribute("data-theme","dark");
  await page.reload();await expect(page.locator("html")).toHaveAttribute("data-theme","dark");
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBeTruthy();
- await page.getByLabel("Appearance").selectOption("light");await expect(page.locator("html")).toHaveAttribute("data-theme","light");
+ await page.getByRole("banner").getByLabel("Appearance").selectOption("light");await expect(page.locator("html")).toHaveAttribute("data-theme","light");
 });
 test("synthetic fault booking and OTP resume",async({page})=>{
  await page.goto("/app/");await page.getByRole("link",{name:/Diagnose a car problem/}).click();
@@ -34,7 +34,7 @@ test("capture all customer and public screens in both themes",async({page})=>{
  for(const [width,height,label] of [[1440,900,"desktop"],[390,844,"mobile"]] as const){
   await page.setViewportSize({width,height});
   for(const theme of ["light","dark"]){for(const id of implemented.filter(x=>["C","W"].includes(x.id[0])).map(x=>x.id)){
-   const screen=implemented.find(x=>x.id===id)!;await page.goto(pathsFor(screen)[0]);await page.getByLabel("Appearance").selectOption(theme);await expect(page.locator("html")).toHaveAttribute("data-theme",theme);
+   const screen=implemented.find(x=>x.id===id)!;await page.goto(pathsFor(screen)[0]);await page.getByRole("banner").getByLabel("Appearance").selectOption(theme);await expect(page.locator("html")).toHaveAttribute("data-theme",theme);
    expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBeTruthy();
    await page.screenshot({path:"test-results/frames/"+id+"-"+theme+"-"+label+".png",fullPage:true});
   }}
