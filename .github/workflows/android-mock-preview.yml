@@ -29,21 +29,16 @@ jobs:
         with:
           packages: 'platform-tools platforms;android-35 build-tools;35.0.0'
           log-accepted-android-sdk-licenses: 'false'
-      - uses: gradle/actions/setup-gradle@v4
-        with:
-          gradle-version: '8.9'
       - name: Build offline Android preview
         run: |
           sdkmanager "platforms;android-35" "build-tools;35.0.0"
           test -f "$ANDROID_HOME/platforms/android-35/android.jar"
           python -m pip install pillow websocket-client
           python android-preview/scripts/bundle.py
-          cd android-preview
-          gradle --no-daemon :app:assembleDebug
+          bash android-preview/scripts/assemble.sh
       - name: Verify signed package and permission boundary
         run: |
           mkdir -p dist
-          cp android-preview/app/build/outputs/apk/debug/app-debug.apk dist/MechTruth-Mock-Preview.apk
           "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose dist/MechTruth-Mock-Preview.apk
           "$ANDROID_HOME/build-tools/35.0.0/aapt" dump permissions dist/MechTruth-Mock-Preview.apk > dist/permissions.txt
           ! grep -E 'android.permission.(INTERNET|CAMERA|ACCESS_FINE_LOCATION|ACCESS_COARSE_LOCATION|BLUETOOTH)' dist/permissions.txt
