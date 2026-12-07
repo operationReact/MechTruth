@@ -44,6 +44,13 @@ jobs:
           ! grep -E 'android.permission.(INTERNET|CAMERA|ACCESS_FINE_LOCATION|ACCESS_COARSE_LOCATION|BLUETOOTH)' dist/permissions.txt
           python android-preview/scripts/bundle.py verify
           (cd dist && sha256sum MechTruth-Mock-Preview.apk > SHA256SUMS.txt)
+      - name: Save assembled package for diagnosis only
+        uses: actions/upload-artifact@v4
+        with:
+          name: unverified-android-candidate
+          path: dist/
+          if-no-files-found: error
+          retention-days: 7
       - name: Enable Android emulator acceleration
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
@@ -64,6 +71,15 @@ jobs:
           path: dist/
           if-no-files-found: error
           retention-days: 30
+      - name: Save emulator failure diagnostics
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-emulator-failure
+          path: |
+            dist/android-*.png
+            dist/android-logcat.txt
+          if-no-files-found: warn
       - name: Publish verified APK as preview-only prerelease
         if: github.ref == 'refs/heads/feat/mock-web-ui'
         env:
