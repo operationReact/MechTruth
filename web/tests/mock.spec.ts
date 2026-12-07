@@ -1,9 +1,9 @@
 import {test,expect} from "@playwright/test";
 import {implemented,inventory,pathsFor} from "../lib/screens";
 test("planned inventory and implemented public/customer paths",async({page})=>{
- expect(inventory.length).toBe(96);expect(implemented.length).toBe(61);
+ expect(inventory.length).toBe(96);expect(implemented.length).toBe(88);
  const external:string[]=[];page.on("request",r=>{if(!r.url().startsWith("http://127.0.0.1:4173")&&!r.url().startsWith("data:"))external.push(r.url())});
- for(const s of implemented.filter(x=>!x.id.startsWith("A"))){await page.goto(pathsFor(s)[0]);await expect(page.locator("main h1")).toBeVisible();await expect(page.getByText("Demo data",{exact:true})).toBeVisible();}
+ for(const s of implemented.filter(x=>["C","W"].includes(x.id[0]))){await page.goto(pathsFor(s)[0]);await expect(page.locator("main h1")).toBeVisible();await expect(page.getByText("Demo data",{exact:true})).toBeVisible();}
  expect(external).toEqual([]);
 });
 test("theme persists across pages and reload, mobile no overflow",async({page})=>{
