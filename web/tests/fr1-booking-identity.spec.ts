@@ -6,7 +6,9 @@ async function faultToPayment(page:Page,symptom="AC not cooling"){
  await page.getByRole("link",{name:/Diagnose a car problem/}).click();
  await page.getByRole("button",{name:symptom,exact:true}).click();
  await page.getByRole("button",{name:"Continue"}).click();
- if(await page.getByRole("button",{name:"Continue to customer"}).isVisible())await page.getByRole("button",{name:"Continue to customer"}).click();
+ const login=page.getByRole("button",{name:"Continue to customer"}),location=page.getByRole("button",{name:"Use sample location"});
+ await expect(login.or(location).first()).toBeVisible();
+ if(await login.isVisible())await login.click();
  await page.getByRole("button",{name:"Use sample location"}).click();
  await page.getByRole("button",{name:"Choose slot"}).click();
  await page.getByRole("button",{name:/12:30 PM/}).click();
@@ -14,6 +16,8 @@ async function faultToPayment(page:Page,symptom="AC not cooling"){
  await page.getByRole("checkbox").check();
  await page.getByRole("button",{name:"Continue"}).click();
  await expect(page.getByRole("heading",{name:"Confirm service fee"})).toBeVisible();
+ await expect(page.getByRole("button",{name:"Simulate fee payment"})).toBeEnabled();
+ await expect.poll(async()=>{const s=await stored(page);return !!s.draft.bookingId&&s.draft.consent&&s.draft.issue===symptom}).toBe(true);
 }
 test("FR-1-AC06-N: failure, pending, cancellation and retries never duplicate bookings",async({page})=>{
  await page.goto(url("C13"));
