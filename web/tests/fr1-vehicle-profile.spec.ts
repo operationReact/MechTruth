@@ -55,7 +55,7 @@ test("FR-1-AC04-P/N: manual draft survives timeout and reload; new profile reach
  await page.getByRole("button",{name:"Simulate fee payment"}).click();
  await expect(page.getByRole("heading",{name:"Booking received"})).toBeVisible();
  await page.goto(url("C03"));
- await page.getByText("Demo Classic",{exact:true}).locator("..").getByRole("link",{name:"View profile"}).click();
+ await page.locator(".card").filter({has:page.getByRole("heading",{name:"Demo Classic",exact:true})}).getByRole("link",{name:"View profile"}).click();
  await expect(page.getByRole("heading",{level:1,name:"Demo Classic"})).toBeVisible();
  await page.reload();
  await expect(page.getByRole("heading",{level:1,name:"Demo Classic"})).toBeVisible();

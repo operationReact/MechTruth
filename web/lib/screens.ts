@@ -593,7 +593,7 @@ export function url(id:string, overrides:Record<string,string>={}):string {
   // Runtime booking IDs use a pre-exported shell, including in the Android preview.
   const runtimeBooking=s.pattern.includes(":bookingId")&&overrides.bookingId&&!samples.bookingId.includes(overrides.bookingId)?overrides.bookingId:undefined;
   const runtimeVehicle=s.id!=="F03"&&s.pattern.includes(":vehicleId")&&overrides.vehicleId&&!samples.vehicleId.includes(overrides.vehicleId)?overrides.vehicleId:undefined;
-  const params={...overrides,...(runtimeBooking?{bookingId:"MT-DEMO"}:{}),...(runtimeVehicle?{vehicleId:"car-runtime"}:{})};
+  const params:Record<string,string>={...overrides,...(runtimeBooking?{bookingId:"MT-DEMO"}:{}),...(runtimeVehicle?{vehicleId:"car-runtime"}:{})};
   const path=s.pattern.replace(/:([A-Za-z]+)/g,(_,k)=>params[k]??(s.id==="F03"&&k==="vehicleId"?"fleet-car-01":samples[k]?.[0])??"demo").replace(/\/$/,"")+"/";
   const query=[runtimeBooking?"bookingId="+encodeURIComponent(runtimeBooking):"",runtimeVehicle?"vehicleId="+encodeURIComponent(runtimeVehicle):""].filter(Boolean).join("&");
   return query?path+"?"+query:path;

@@ -51,8 +51,8 @@
         {
           "id": "X03",
           "title": "Quote document selection, preview and retry",
-          "status": "PLANNED",
-          "delivery": "ROUTE_OR_SUBVIEW_TBD"
+          "status": "MOCK_IMPLEMENTED_UNVERIFIED",
+          "delivery": "SUBVIEW:C07,C11,C16,A14,D04"
         },
         {
           "id": "X04",
@@ -4686,8 +4686,8 @@
     {
       "id": "X03",
       "title": "Quote document selection, preview and retry",
-      "status": "PLANNED",
-      "delivery": "ROUTE_OR_SUBVIEW_TBD",
+      "status": "MOCK_IMPLEMENTED_UNVERIFIED",
+      "delivery": "SUBVIEW:C07,C11,C16,A14,D04",
       "requirements": [
         "FR-1"
       ],
