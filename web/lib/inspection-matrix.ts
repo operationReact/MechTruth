@@ -67,7 +67,7 @@ export function architectureChange(flags:Record<string,string>,bookingId:string,
  for(const [k,value] of Object.entries(flags)){
   if(!k.startsWith(prefix))continue;
   const field=k.slice(prefix.length);
-  if(/^(matrix:|check\d+$|reason\d+$|ppi\d+$|analog|snapshot|device$|evidence|severity$|finding|report$|reviewNote$|baseline$)/.test(field)){archived[field]=value;delete next[k]}
+  if(/^(matrix:|ecu:|check\d+$|reason\d+$|ppi\d+$|analog|snapshot|device$|evidence|severity$|finding|report$|reviewNote$|baseline$)/.test(field)){archived[field]=value;delete next[k]}
  }
  next[prefix+"era"]=to;
  let history:unknown[]=[];try{const old=JSON.parse(flags[prefix+"architectureHistory"]||"[]");if(Array.isArray(old))history=old}catch{}

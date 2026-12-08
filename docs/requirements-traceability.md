@@ -394,3 +394,5 @@ A mock acceptance record needs exact commit, test ID, run link, screenshots or l
 ### FR-2 diagnostic increment (ticket #26)
 
 - X06: six architecture-specific mock matrices organized by the PRD's six subsystems, stable architecture/item identifiers, distinct observation/limitation states, explanation gates and archive-on-architecture-change. A22 requires matrix completion for fault and PPI cases. Old positional checklist results are not reused. Review-pending/approved reports lock architecture and matrix editing. No OEM capability, measurements, active commands or actual safety clearance. Acceptance remains unverified.
+
+- X07: mock ECU module discovery in A09, gated by A08 sample adapter state and inspection architecture. Explicit readable/unavailable/not-tested statuses, synthetic DTC and freeze-frame records with units, source and timestamp, duplicate-save prevention, historical records and architecture-change archive. No actual module support, OEM permission, telemetry or diagnostic evidence. X08/X09 remain outstanding.

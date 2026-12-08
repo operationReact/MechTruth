@@ -1,5 +1,6 @@
 import {test,expect,Page} from "@playwright/test";
 import {implemented,pathsFor,url} from "../lib/screens";
+import {inspectionItems} from "../lib/inspection-matrix";
 async function signIn(page:Page,role="Administrator"){await page.goto(url("D01"));await page.getByLabel("Demo staff role").selectOption(role);await page.getByRole("button",{name:"Enter operations workspace"}).click();await expect(page.getByRole("heading",{name:"Operations overview"})).toBeVisible();}
 test("all 27 operations templates in both themes and viewports",async({page})=>{
  test.setTimeout(180000);await signIn(page);const external:string[]=[];page.on("request",r=>{if(!r.url().startsWith("http://127.0.0.1:4173")&&!r.url().startsWith("data:"))external.push(r.url())});
@@ -13,7 +14,7 @@ test("role restrictions and qualified dispatch",async({page})=>{
 test("independent reviewer receives advocate draft",async({page})=>{
  await page.goto(url("A01"));await page.getByRole("button",{name:"Enter advocate workspace"}).click();
  await page.goto(url("A13"));await page.getByLabel("Severity").selectOption("UNKNOWN");await page.getByLabel("Plain-language explanation").fill("Sample unavailable measurement");await page.getByRole("button",{name:"Save finding for review"}).click();
- await page.goto(url("A07"));for(const name of ["Visual and identity","Accessible ECU modules","Engine / fuel","Brakes and steering","HVAC / thermal"])await page.getByLabel(name,{exact:true}).selectOption("OBSERVED");
+ await page.goto(url("A07"));for(const item of inspectionItems("ICE"))await page.getByRole("combobox",{name:item.label,exact:true}).selectOption("OBSERVED");
  await page.goto(url("A22"));await page.getByRole("button",{name:"Submit sample report"}).click();
  await signIn(page,"Reviewer");await page.goto(url("D13"));await page.getByRole("link",{name:/MT-2401/}).click();
  await page.getByLabel("Independent review rationale").fill("Reviewed synthetic limitation");await page.getByRole("button",{name:"Approve sample report"}).click();await expect(page.getByText("Sample report approved for future publication; not published.")).toBeVisible();

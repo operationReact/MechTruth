@@ -169,8 +169,8 @@
         {
           "id": "X07",
           "title": "ECU module discovery, DTC and freeze-frame detail",
-          "status": "PLANNED",
-          "delivery": "ROUTE_OR_SUBVIEW_TBD"
+          "status": "MOCK_IMPLEMENTED_UNVERIFIED",
+          "delivery": "SUBVIEW:A09;ENTRY:A08"
         },
         {
           "id": "X08",
@@ -4766,8 +4766,8 @@
     {
       "id": "X07",
       "title": "ECU module discovery, DTC and freeze-frame detail",
-      "status": "PLANNED",
-      "delivery": "ROUTE_OR_SUBVIEW_TBD",
+      "status": "MOCK_IMPLEMENTED_UNVERIFIED",
+      "delivery": "SUBVIEW:A09;ENTRY:A08",
       "requirements": [
         "FR-2"
       ],
