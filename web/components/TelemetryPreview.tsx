@@ -2,7 +2,8 @@
 import {useState} from "react";
 import {useDemo,createBookingId} from "../lib/demo";
 import type {InspectionArchitecture} from "../lib/inspection-matrix";
-import {canDiscover,parseScan} from "../lib/ecu-discovery";
+import {parseScan} from "../lib/ecu-discovery";
+import {diagnosticAllowed} from "../lib/diagnostic-access";
 import {availableTrends,activePreview,buildSnapshot,readSnapshots,segments,Trend} from "../lib/telemetry-preview";
 import {Button,Card,Field,Label,Note,Row} from "./ui";
 function TrendChart({trend}:{trend:Trend}){
@@ -24,7 +25,7 @@ function TrendChart({trend}:{trend:Trend}){
 export function TelemetryPreview({bookingId,era,locked}:{bookingId:string;era:InspectionArchitecture;locked:boolean}){
  const {state:s,set}=useDemo(),prefix=bookingId+":";
  const scan=parseScan(s.flags[prefix+"ecu:scan"]||"",era);
- const device=s.flags[prefix+"device"]||"NOT_STARTED",allowed=canDiscover(era,device,locked);
+ const allowed=!locked&&diagnosticAllowed(s.flags,prefix,era);
  const trends=availableTrends(scan),history=readSnapshots(s.flags[prefix+"telemetry:history"]||"",era);
  const [selected,setSelected]=useState(""),[moduleId,setModuleId]=useState(""),[preview,setPreview]=useState(false);
  const trend=trends.find(x=>x.id===selected)||trends[0],module=scan?.modules.find(m=>m.id===moduleId)||scan?.modules[0];
@@ -33,7 +34,7 @@ export function TelemetryPreview({bookingId,era,locked}:{bookingId:string;era:In
   if(!scan||!trend||!allowed||duplicate)return;
   const record=buildSnapshot(scan,trend.id,createBookingId(),new Date().toISOString());if(!record)return;
   set(current=>{
-   if(!canDiscover(era,current.flags[prefix+"device"]||"",["REVIEW_PENDING","APPROVED"].includes(current.flags[prefix+"report"]))||current.flags[prefix+"ecu:scan"]!==JSON.stringify(scan))return {};
+   if(!diagnosticAllowed(current.flags,prefix,era)||current.flags[prefix+"ecu:scan"]!==JSON.stringify(scan))return {};
    const old=readSnapshots(current.flags[prefix+"telemetry:history"]||"",era);
    if(old.some(h=>h.scanId===record.scanId&&h.trend.id===record.trend.id))return {};
    return {flags:{...current.flags,[prefix+"telemetry:history"]:JSON.stringify([...old,record])}};

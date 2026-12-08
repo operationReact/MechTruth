@@ -181,8 +181,8 @@
         {
           "id": "X09",
           "title": "OEM gateway authorization and unsupported-device state",
-          "status": "PLANNED",
-          "delivery": "ROUTE_OR_SUBVIEW_TBD"
+          "status": "MOCK_IMPLEMENTED_UNVERIFIED",
+          "delivery": "SUBVIEW:A08;GATES:A09;CREDENTIAL:D10"
         },
         {
           "id": "X10",
@@ -4806,8 +4806,8 @@
     {
       "id": "X09",
       "title": "OEM gateway authorization and unsupported-device state",
-      "status": "PLANNED",
-      "delivery": "ROUTE_OR_SUBVIEW_TBD",
+      "status": "MOCK_IMPLEMENTED_UNVERIFIED",
+      "delivery": "SUBVIEW:A08;GATES:A09;CREDENTIAL:D10",
       "requirements": [
         "FR-2"
       ],
