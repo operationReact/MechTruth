@@ -31,7 +31,8 @@ export function QuoteDocumentEditor(){
  const input=useRef<HTMLInputElement>(null),pending=useRef<File|null>(null),mounted=useRef(true),lock=useRef(false);
  useEffect(()=>{mounted.current=true;return()=>{mounted.current=false}},[]);
  const replace=(next:QuoteDocument|null)=>{
-  set(current=>({...((current.draft.track==="audit"&&current.draft.bookingId===s.draft.bookingId&&current.draft.payment!=="success")?{draft:{...current.draft,quoteDocument:next,document:next?.name||"",issue:"Workshop quote audit",consent:false}}:{})}));
+  set(current=>(current.draft.track==="audit"&&current.draft.bookingId===s.draft.bookingId&&current.draft.payment!=="success")?{draft:{...current.draft,quoteDocument:next,document:next?.name||"",issue:"Workshop quote audit",consent:false}}:{});
+  if(doc?.source==="LOCAL"&&doc.id!==next?.id&&!s.bookings.some(b=>b.quoteDocument?.id===doc.id))void removeQuote(doc.id).catch(()=>{if(mounted.current)setError("Local file cleanup failed. Reset demo data to retry cleanup.")});
  };
  const choose=async(file:File)=>{
   if(lock.current||!ready||s.draft.payment==="success")return;
