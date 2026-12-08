@@ -49,7 +49,7 @@ export function VehicleProfileEditor({context,onSaved}:{context:"garage"|"intake
     <Field label="Model year"><input type="number" min="1900" max={new Date().getFullYear()+1} value={p.year} disabled={p.lookup==="loading"} onChange={e=>edit({year:e.target.value})} placeholder="2022"/></Field>
     <Field label="Variant"><input value={p.trim} maxLength={50} disabled={p.lookup==="loading"} onChange={e=>edit({trim:e.target.value})} placeholder="e.g. SX"/></Field>
    </div>
-   <Field label="Powertrain"><select value={p.powertrain} disabled={p.lookup==="loading"} onChange={e=>edit({powertrain:e.target.value as Powertrain})}><option value="">Choose powertrain</option>{powertrains.map(x=><option key={x}>{x}</option>)}</select></Field>
+   <Field label="Powertrain"><select aria-label="Powertrain" value={p.powertrain} disabled={p.lookup==="loading"} onChange={e=>edit({powertrain:e.target.value as Powertrain})}><option value="">Choose powertrain</option>{powertrains.map(x=><option key={x}>{x}</option>)}</select></Field>
    {profileValid(p)&&<Row title="Required diagnostic kit" sub={kitLabels[architecture(Number(p.year),p.powertrain)]}/>}
    {error&&<p role="alert">{error}</p>}
    <div className="button-row"><Button disabled={!ready||p.lookup==="loading"||!profileValid(p)} onClick={save}>Save vehicle profile</Button>{context==="intake"&&<Button kind="secondary" disabled={p.lookup==="loading"} onClick={()=>{setError("");update({open:false})}}>Use existing vehicle</Button>}</div>

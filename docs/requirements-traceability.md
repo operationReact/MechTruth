@@ -388,3 +388,5 @@ A mock acceptance record needs exact commit, test ID, run link, screenshots or l
 - X02: mock profiling subview in C04/C06/C07/C08. Lookup fixtures, timeout/not-found, persistent manual inputs, unverified profile creation and provisional kit routing. Runtime vehicle IDs use an exported route shell. No live registration lookup or verified catalogue/fitment.
 
 - X03: local quote document selection, PDF/PNG/JPEG signature and size checks, retry, preview, persisted metadata and bytes in IndexedDB, and booking-linked document display in C07/C11/C16/A14/D04. PDF preview opens the device viewer; no external upload, OCR, server-side validation or provider acceptance. Demo size cap: 5 MB.
+
+- X05: local WhatsApp-style three-track/urgency preview in W04, reachable from W01 and C01; same-device draft continuation, explicit replacement guard, and handoff to C06/C07/C08. Channel carried into the booking. No WhatsApp messages, provider webhook or cross-device handoff. All verification remains pending CI and evidence review.

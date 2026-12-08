@@ -9,7 +9,7 @@ test("FR-1-AC03-P/N: demo registration lookup populates profile and rejects unkn
  await expect(page.getByLabel("Model",{exact:true})).toHaveValue("Nexon EV");
  await expect(page.getByLabel("Model year")).toHaveValue("2024");
  await expect(page.getByLabel("Variant")).toHaveValue("Long range");
- await expect(page.getByLabel("Powertrain",{exact:true})).toHaveValue("Electric");
+ await expect(page.getByRole("combobox",{name:"Powertrain",exact:true})).toHaveValue("Electric");
  await expect(page.getByText("High-voltage BMS and thermal loop kit",{exact:true})).toBeVisible();
  await page.getByLabel("Demo registration").fill("DEMO-999");
  await page.getByRole("button",{name:"Simulate lookup",exact:true}).click();
@@ -30,7 +30,7 @@ test("FR-1-AC04-P/N: manual draft survives timeout and reload; new profile reach
  await page.getByLabel("Model",{exact:true}).fill("Classic");
  await page.getByLabel("Model year").fill("2005");
  await page.getByLabel("Variant").fill("Base");
- await page.getByLabel("Powertrain",{exact:true}).selectOption("Petrol");
+ await page.getByRole("combobox",{name:"Powertrain",exact:true}).selectOption("Petrol");
  await page.getByLabel("Demo registration").fill("DEMO-999");
  await page.getByRole("button",{name:"Simulate lookup timeout"}).click();
  await expect(page.getByText(/Lookup timed out/)).toBeVisible();

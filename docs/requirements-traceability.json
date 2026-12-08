@@ -63,8 +63,8 @@
         {
           "id": "X05",
           "title": "WhatsApp intake and handoff preview",
-          "status": "PLANNED",
-          "delivery": "ROUTE_OR_SUBVIEW_TBD"
+          "status": "MOCK_IMPLEMENTED_UNVERIFIED",
+          "delivery": "SUBVIEW:W04;ENTRY:W01,C01;HANDOFF:C06,C07,C08"
         }
       ],
       "baseline": "Existing booking draft, service selection and synthetic payment; fixture vehicles only.",
@@ -4726,8 +4726,8 @@
     {
       "id": "X05",
       "title": "WhatsApp intake and handoff preview",
-      "status": "PLANNED",
-      "delivery": "ROUTE_OR_SUBVIEW_TBD",
+      "status": "MOCK_IMPLEMENTED_UNVERIFIED",
+      "delivery": "SUBVIEW:W04;ENTRY:W01,C01;HANDOFF:C06,C07,C08",
       "requirements": [
         "FR-1"
       ],
