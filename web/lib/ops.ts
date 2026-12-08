@@ -1,4 +1,5 @@
 import type {Booking} from "./demo";
+import {kitTags} from "./vehicle-profile";
 export const staffRoles=["Administrator","Dispatcher","Reviewer","Data steward","Finance","Support"] as const;
 export type StaffRole=typeof staffRoles[number];
 const allowed:Record<StaffRole,string[]>={
@@ -19,7 +20,7 @@ export const reportFor=(bookingId:string)=>Object.keys(reportCases).find(k=>repo
 export function slotParts(s:string){const m=s.match(/^(\d{2} Dec) · (\d{2}):(\d{2}) (AM|PM)$/);if(!m)return null;return {day:m[1],start:(Number(m[2])%12+(m[4]==="PM"?12:0))*60+Number(m[3])}}
 export function candidates(b:Booking,bookings:Booking[],era:string,flags:Record<string,string>){
  const target=slotParts(b.slot);
- const required=b.track==="ppi"?["PAINT",era==="Electric"?"BMS":"OBD"]:b.track==="audit"?["PROXY"]: [era==="Electric"?"BMS":"OBD"];
+ const required=b.track==="ppi"?["PAINT",...kitTags(era)]:b.track==="audit"?["PROXY"]:kitTags(era);
  return advisors.map(a=>{
  const others=bookings.filter(x=>x.id!==b.id&&x.advisor===a.name&&x.status!=="REPORT_DELIVERED"&&x.status!=="CANCELLED");
  const visits=others.filter(x=>x.mode==="ONSITE"&&slotParts(x.slot)?.day===target?.day);

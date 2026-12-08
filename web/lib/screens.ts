@@ -580,7 +580,7 @@ export const inventory = [
   {"id":"E02","phase":"P8","title":"Corporate login","pattern":"/fleet/login"}
 ] as const;
 export type Screen = typeof inventory[number];
-const samples: Record<string,string[]> = {vehicleId:["car-01","car-02","car-03"],bookingId:["MT-2401","MT-2402","MT-2403","MT-DEMO"],reportId:["report-01","ppi-01","report-02","report-demo"],findingId:["finding-01","finding-02"],quoteId:["quote-01"],documentId:["doc-01"],advisorId:["advisor-01","advisor-02"],auditId:["audit-01","audit-02","audit-03","audit-04"],track:["fault","audit","ppi"],document:["privacy","terms"]};
+const samples: Record<string,string[]> = {vehicleId:["car-01","car-02","car-03","car-runtime"],bookingId:["MT-2401","MT-2402","MT-2403","MT-DEMO"],reportId:["report-01","ppi-01","report-02","report-demo"],findingId:["finding-01","finding-02"],quoteId:["quote-01"],documentId:["doc-01"],advisorId:["advisor-01","advisor-02"],auditId:["audit-01","audit-02","audit-03","audit-04"],track:["fault","audit","ppi"],document:["privacy","terms"]};
 export const implemented = inventory.filter(s=>["C","W","A","D","F","E"].includes(s.id[0]));
 export function pathsFor(s:Screen):string[] {
   let paths=[s.pattern as string];
@@ -592,9 +592,11 @@ export function url(id:string, overrides:Record<string,string>={}):string {
   if(!s)throw Error("Unknown screen "+id);
   // Runtime booking IDs use a pre-exported shell, including in the Android preview.
   const runtimeBooking=s.pattern.includes(":bookingId")&&overrides.bookingId&&!samples.bookingId.includes(overrides.bookingId)?overrides.bookingId:undefined;
-  const params=runtimeBooking?{...overrides,bookingId:"MT-DEMO"}:overrides;
+  const runtimeVehicle=s.id!=="F03"&&s.pattern.includes(":vehicleId")&&overrides.vehicleId&&!samples.vehicleId.includes(overrides.vehicleId)?overrides.vehicleId:undefined;
+  const params:Record<string,string>={...overrides,...(runtimeBooking?{bookingId:"MT-DEMO"}:{}),...(runtimeVehicle?{vehicleId:"car-runtime"}:{})};
   const path=s.pattern.replace(/:([A-Za-z]+)/g,(_,k)=>params[k]??(s.id==="F03"&&k==="vehicleId"?"fleet-car-01":samples[k]?.[0])??"demo").replace(/\/$/,"")+"/";
-  return runtimeBooking?path+"?bookingId="+encodeURIComponent(runtimeBooking):path;
+  const query=[runtimeBooking?"bookingId="+encodeURIComponent(runtimeBooking):"",runtimeVehicle?"vehicleId="+encodeURIComponent(runtimeVehicle):""].filter(Boolean).join("&");
+  return query?path+"?"+query:path;
 }
 export function resolve(path:string) {
   const cleaned=path.replace(/\/$/,"")||"/";

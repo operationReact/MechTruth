@@ -39,32 +39,32 @@
         {
           "id": "X01",
           "title": "Urgency and service-mode selection",
-          "status": "PLANNED",
-          "delivery": "ROUTE_OR_SUBVIEW_TBD"
+          "status": "MOCK_IMPLEMENTED_UNVERIFIED",
+          "delivery": "SUBVIEW:C06,C07,C08"
         },
         {
           "id": "X02",
           "title": "Manual vehicle selector (make/model/year/variant/powertrain)",
-          "status": "PLANNED",
-          "delivery": "ROUTE_OR_SUBVIEW_TBD"
+          "status": "MOCK_IMPLEMENTED_UNVERIFIED",
+          "delivery": "SUBVIEW:C04,C06,C07,C08"
         },
         {
           "id": "X03",
           "title": "Quote document selection, preview and retry",
-          "status": "PLANNED",
-          "delivery": "ROUTE_OR_SUBVIEW_TBD"
+          "status": "MOCK_IMPLEMENTED_UNVERIFIED",
+          "delivery": "SUBVIEW:C07,C11,C16,A14,D04"
         },
         {
           "id": "X04",
           "title": "PPI seller details, location and consent",
-          "status": "PLANNED",
-          "delivery": "ROUTE_OR_SUBVIEW_TBD"
+          "status": "MOCK_IMPLEMENTED_UNVERIFIED",
+          "delivery": "SUBVIEW:C08"
         },
         {
           "id": "X05",
           "title": "WhatsApp intake and handoff preview",
-          "status": "PLANNED",
-          "delivery": "ROUTE_OR_SUBVIEW_TBD"
+          "status": "MOCK_IMPLEMENTED_UNVERIFIED",
+          "delivery": "SUBVIEW:W04;ENTRY:W01,C01;HANDOFF:C06,C07,C08"
         }
       ],
       "baseline": "Existing booking draft, service selection and synthetic payment; fixture vehicles only.",
@@ -4646,8 +4646,8 @@
     {
       "id": "X01",
       "title": "Urgency and service-mode selection",
-      "status": "PLANNED",
-      "delivery": "ROUTE_OR_SUBVIEW_TBD",
+      "status": "MOCK_IMPLEMENTED_UNVERIFIED",
+      "delivery": "SUBVIEW:C06,C07,C08",
       "requirements": [
         "FR-1"
       ],
@@ -4666,8 +4666,8 @@
     {
       "id": "X02",
       "title": "Manual vehicle selector (make/model/year/variant/powertrain)",
-      "status": "PLANNED",
-      "delivery": "ROUTE_OR_SUBVIEW_TBD",
+      "status": "MOCK_IMPLEMENTED_UNVERIFIED",
+      "delivery": "SUBVIEW:C04,C06,C07,C08",
       "requirements": [
         "FR-1"
       ],
@@ -4686,8 +4686,8 @@
     {
       "id": "X03",
       "title": "Quote document selection, preview and retry",
-      "status": "PLANNED",
-      "delivery": "ROUTE_OR_SUBVIEW_TBD",
+      "status": "MOCK_IMPLEMENTED_UNVERIFIED",
+      "delivery": "SUBVIEW:C07,C11,C16,A14,D04",
       "requirements": [
         "FR-1"
       ],
@@ -4706,8 +4706,8 @@
     {
       "id": "X04",
       "title": "PPI seller details, location and consent",
-      "status": "PLANNED",
-      "delivery": "ROUTE_OR_SUBVIEW_TBD",
+      "status": "MOCK_IMPLEMENTED_UNVERIFIED",
+      "delivery": "SUBVIEW:C08",
       "requirements": [
         "FR-1"
       ],
@@ -4726,8 +4726,8 @@
     {
       "id": "X05",
       "title": "WhatsApp intake and handoff preview",
-      "status": "PLANNED",
-      "delivery": "ROUTE_OR_SUBVIEW_TBD",
+      "status": "MOCK_IMPLEMENTED_UNVERIFIED",
+      "delivery": "SUBVIEW:W04;ENTRY:W01,C01;HANDOFF:C06,C07,C08",
       "requirements": [
         "FR-1"
       ],
