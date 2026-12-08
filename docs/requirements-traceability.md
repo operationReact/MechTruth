@@ -384,3 +384,5 @@ A mock acceptance record needs exact commit, test ID, run link, screenshots or l
 - X01: mock subview in C06/C07/C08; track-specific urgency and mode, with express availability explicitly unverified.
 - X04: mock subview in C08; seller name, location and permission separate from customer payment consent.
 - Implementation status only. Evidence and acceptance remain unverified until CI and visual checks; no production integration.
+
+- X02: mock profiling subview in C04/C06/C07/C08. Lookup fixtures, timeout/not-found, persistent manual inputs, unverified profile creation and provisional kit routing. Runtime vehicle IDs use an exported route shell. No live registration lookup or verified catalogue/fitment.

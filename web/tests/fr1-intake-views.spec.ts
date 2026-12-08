@@ -3,21 +3,21 @@ import {url} from "../lib/screens";
 test("FR-1-AC02-P/N: track modes and urgency are isolated, with no invalid remote PPI or diagnostic mode",async({page})=>{
  await page.goto("/app/");
  await page.getByRole("link",{name:/Diagnose a car problem/}).click();
- await expect(page.getByLabel("Service mode")).toHaveValue("DOORSTEP");
- await expect(page.getByLabel("Service mode").locator("option")).toHaveCount(2);
- await page.getByLabel("Service mode").selectOption("WORKSHOP");
- await page.getByLabel("Urgency").selectOption("EXPRESS");
+ await expect(page.getByRole("combobox",{name:"Service mode",exact:true})).toHaveValue("DOORSTEP");
+ await expect(page.getByRole("combobox",{name:"Service mode",exact:true}).locator("option")).toHaveCount(2);
+ await page.getByRole("combobox",{name:"Service mode",exact:true}).selectOption("WORKSHOP");
+ await page.getByRole("combobox",{name:"Urgency",exact:true}).selectOption("EXPRESS");
  await page.getByRole("button",{name:"AC not cooling"}).click();
  await page.reload();
- await expect(page.getByLabel("Urgency")).toHaveValue("EXPRESS");
- await expect(page.getByLabel("Service mode")).toHaveValue("WORKSHOP");
+ await expect(page.getByRole("combobox",{name:"Urgency",exact:true})).toHaveValue("EXPRESS");
+ await expect(page.getByRole("combobox",{name:"Service mode",exact:true})).toHaveValue("WORKSHOP");
  await page.goto(url("C07"));
- await expect(page.getByLabel("Service mode")).toHaveValue("REMOTE");
- await expect(page.getByLabel("Urgency")).toHaveValue("STANDARD");
- await expect(page.getByLabel("Service mode").locator("option")).toHaveCount(2);
+ await expect(page.getByRole("combobox",{name:"Service mode",exact:true})).toHaveValue("REMOTE");
+ await expect(page.getByRole("combobox",{name:"Urgency",exact:true})).toHaveValue("STANDARD");
+ await expect(page.getByRole("combobox",{name:"Service mode",exact:true}).locator("option")).toHaveCount(2);
  await page.goto(url("C08"));
- await expect(page.getByLabel("Service mode")).toHaveValue("SELLER");
- await expect(page.getByLabel("Service mode").locator("option")).toHaveCount(1);
+ await expect(page.getByRole("combobox",{name:"Service mode",exact:true})).toHaveValue("SELLER");
+ await expect(page.getByRole("combobox",{name:"Service mode",exact:true}).locator("option")).toHaveCount(1);
 });
 test("X04: seller details and permission are required separately from booking consent",async({page})=>{
  await page.goto("/app/");
@@ -47,7 +47,7 @@ test("X04: seller details and permission are required separately from booking co
 test("X01/X04: capture subview states in both themes and device sizes",async({page})=>{
  for(const [width,height] of [[390,844],[1440,900]]){
   await page.setViewportSize({width,height});await page.goto(url("C08"));
-  await expect(page.getByLabel("Service mode")).toHaveValue("SELLER");
+  await expect(page.getByRole("combobox",{name:"Service mode",exact:true})).toHaveValue("SELLER");
   for(const theme of ["light","dark"]){
    await page.getByRole("banner").getByLabel("Appearance").selectOption(theme);
    await expect(page.locator("html")).toHaveAttribute("data-theme",theme);

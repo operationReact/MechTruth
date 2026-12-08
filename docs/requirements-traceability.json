@@ -45,8 +45,8 @@
         {
           "id": "X02",
           "title": "Manual vehicle selector (make/model/year/variant/powertrain)",
-          "status": "PLANNED",
-          "delivery": "ROUTE_OR_SUBVIEW_TBD"
+          "status": "MOCK_IMPLEMENTED_UNVERIFIED",
+          "delivery": "SUBVIEW:C04,C06,C07,C08"
         },
         {
           "id": "X03",
@@ -4666,8 +4666,8 @@
     {
       "id": "X02",
       "title": "Manual vehicle selector (make/model/year/variant/powertrain)",
-      "status": "PLANNED",
-      "delivery": "ROUTE_OR_SUBVIEW_TBD",
+      "status": "MOCK_IMPLEMENTED_UNVERIFIED",
+      "delivery": "SUBVIEW:C04,C06,C07,C08",
       "requirements": [
         "FR-1"
       ],
