@@ -590,7 +590,11 @@ export function pathsFor(s:Screen):string[] {
 export function url(id:string, overrides:Record<string,string>={}):string {
   const s=inventory.find(s=>s.id===id);
   if(!s)throw Error("Unknown screen "+id);
-  return s.pattern.replace(/:([A-Za-z]+)/g,(_,k)=>overrides[k]??(s.id==="F03"&&k==="vehicleId"?"fleet-car-01":samples[k]?.[0])??"demo").replace(/\/$/,"")+"/";
+  // Runtime booking IDs use a pre-exported shell, including in the Android preview.
+  const runtimeBooking=s.pattern.includes(":bookingId")&&overrides.bookingId&&!samples.bookingId.includes(overrides.bookingId)?overrides.bookingId:undefined;
+  const params=runtimeBooking?{...overrides,bookingId:"MT-DEMO"}:overrides;
+  const path=s.pattern.replace(/:([A-Za-z]+)/g,(_,k)=>params[k]??(s.id==="F03"&&k==="vehicleId"?"fleet-car-01":samples[k]?.[0])??"demo").replace(/\/$/,"")+"/";
+  return runtimeBooking?path+"?bookingId="+encodeURIComponent(runtimeBooking):path;
 }
 export function resolve(path:string) {
   const cleaned=path.replace(/\/$/,"")||"/";
