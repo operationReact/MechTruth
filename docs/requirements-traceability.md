@@ -378,3 +378,9 @@ Each row has a planned positive case (demonstrate the criterion) and a negative/
 - [installed Android](https://github.com/operationReact/MechTruth/actions/runs/47792311754): **FAIL** — Test harness failure; not full navigation acceptance.
 
 A mock acceptance record needs exact commit, test ID, run link, screenshots or logs and actual result; production acceptance additionally needs API/device/provider/security/SLA evidence. Failed checks remain open. Client sign-off or written waiver is mandatory for unresolved decisions. Never claim a screen or feature is production-ready based on mock fixtures. Do not close master #24 until every in-scope criterion and view is verified or explicitly waived with reason and approver. Keep original client docs and real vehicle/PII data out of this public repository.
+
+### FR-1 intake increment (ticket #25)
+
+- X01: mock subview in C06/C07/C08; track-specific urgency and mode, with express availability explicitly unverified.
+- X04: mock subview in C08; seller name, location and permission separate from customer payment consent.
+- Implementation status only. Evidence and acceptance remain unverified until CI and visual checks; no production integration.

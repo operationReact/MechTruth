@@ -39,8 +39,8 @@
         {
           "id": "X01",
           "title": "Urgency and service-mode selection",
-          "status": "PLANNED",
-          "delivery": "ROUTE_OR_SUBVIEW_TBD"
+          "status": "MOCK_IMPLEMENTED_UNVERIFIED",
+          "delivery": "SUBVIEW:C06,C07,C08"
         },
         {
           "id": "X02",
@@ -57,8 +57,8 @@
         {
           "id": "X04",
           "title": "PPI seller details, location and consent",
-          "status": "PLANNED",
-          "delivery": "ROUTE_OR_SUBVIEW_TBD"
+          "status": "MOCK_IMPLEMENTED_UNVERIFIED",
+          "delivery": "SUBVIEW:C08"
         },
         {
           "id": "X05",
@@ -4646,8 +4646,8 @@
     {
       "id": "X01",
       "title": "Urgency and service-mode selection",
-      "status": "PLANNED",
-      "delivery": "ROUTE_OR_SUBVIEW_TBD",
+      "status": "MOCK_IMPLEMENTED_UNVERIFIED",
+      "delivery": "SUBVIEW:C06,C07,C08",
       "requirements": [
         "FR-1"
       ],
@@ -4706,8 +4706,8 @@
     {
       "id": "X04",
       "title": "PPI seller details, location and consent",
-      "status": "PLANNED",
-      "delivery": "ROUTE_OR_SUBVIEW_TBD",
+      "status": "MOCK_IMPLEMENTED_UNVERIFIED",
+      "delivery": "SUBVIEW:C08",
       "requirements": [
         "FR-1"
       ],
