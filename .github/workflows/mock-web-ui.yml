@@ -1,0 +1,37 @@
+name: Mock web UI
+on:
+  push:
+    branches: [feat/mock-web-ui]
+    paths: ['web/**', '.github/workflows/mock-web-ui.yml']
+  pull_request:
+    paths: ['web/**', '.github/workflows/mock-web-ui.yml']
+permissions:
+  contents: read
+jobs:
+  mock-ui:
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-audit --no-fund
+      - run: npm run build
+      - run: npm run typecheck
+      - run: npx playwright install --with-deps chromium
+      - run: npm test
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mechtruth-ui-test-frames
+          path: web/test-results/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mechtruth-mock-web
+          path: |
+            web/out/
+            web/package-lock.json
+          if-no-files-found: error

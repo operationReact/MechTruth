@@ -1,0 +1,9 @@
+.gradle/
+**/build/
+local.properties
+app/src/main/assets/site/
+
+app/src/main/assets/site.bundle
+app/src/main/res/mipmap-*/ic_mechtruth.png
+app/src/main/res/mipmap-anydpi-v26/ic_mechtruth.xml
+app/src/main/res/drawable-nodpi/ic_mechtruth_foreground.png

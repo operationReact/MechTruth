@@ -1,0 +1,5689 @@
+{
+  "version": 1,
+  "baselineCommit": "3f20685c502a71824cac3f90b9f9a1027d484733",
+  "masterIssue": 24,
+  "sourceVersions": [
+    "PRD v1.8",
+    "BRD v1.1",
+    "TRD v1.1",
+    "Product Requirement & Architecture Deck"
+  ],
+  "statusNote": "Planned, partial and template-existing do not mean accepted. Mock and production evidence separate. X IDs are proposed views/subviews, not implemented or agreed distinct routes.",
+  "requirements": [
+    {
+      "id": "FR-1",
+      "issue": 25,
+      "url": "https://github.com/operationReact/MechTruth/issues/25",
+      "title": "Intake and three-track booking",
+      "source": "PRD §§7, 8, 10; BRD §§3.3, 4.1; TRD §5.",
+      "businessLinks": [
+        "BR-09"
+      ],
+      "screenIds": [
+        "C01",
+        "C04",
+        "C05",
+        "C06",
+        "C07",
+        "C08",
+        "C09",
+        "C11",
+        "C13",
+        "C14",
+        "C15",
+        "W01",
+        "W02",
+        "W04"
+      ],
+      "plannedViews": [
+        {
+          "id": "X01",
+          "title": "Urgency and service-mode selection",
+          "status": "MOCK_IMPLEMENTED_UNVERIFIED",
+          "delivery": "SUBVIEW:C06,C07,C08"
+        },
+        {
+          "id": "X02",
+          "title": "Manual vehicle selector (make/model/year/variant/powertrain)",
+          "status": "MOCK_IMPLEMENTED_UNVERIFIED",
+          "delivery": "SUBVIEW:C04,C06,C07,C08"
+        },
+        {
+          "id": "X03",
+          "title": "Quote document selection, preview and retry",
+          "status": "MOCK_IMPLEMENTED_UNVERIFIED",
+          "delivery": "SUBVIEW:C07,C11,C16,A14,D04"
+        },
+        {
+          "id": "X04",
+          "title": "PPI seller details, location and consent",
+          "status": "MOCK_IMPLEMENTED_UNVERIFIED",
+          "delivery": "SUBVIEW:C08"
+        },
+        {
+          "id": "X05",
+          "title": "WhatsApp intake and handoff preview",
+          "status": "MOCK_IMPLEMENTED_UNVERIFIED",
+          "delivery": "SUBVIEW:W04;ENTRY:W01,C01;HANDOFF:C06,C07,C08"
+        }
+      ],
+      "baseline": "Existing booking draft, service selection and synthetic payment; fixture vehicles only.",
+      "criteria": [
+        {
+          "id": "FR-1-AC01",
+          "criterion": "Guest selects A/B/C before sign-in",
+          "positiveTest": "FR-1-AC01-P",
+          "negativeTest": "FR-1-AC01-N",
+          "mockStatus": "NOT_VERIFIED",
+          "productionStatus": "NOT_VERIFIED",
+          "evidence": []
+        },
+        {
+          "id": "FR-1-AC02",
+          "criterion": "standard/express and doorstep/workshop/remote modes are valid per track",
+          "positiveTest": "FR-1-AC02-P",
+          "negativeTest": "FR-1-AC02-N",
+          "mockStatus": "NOT_VERIFIED",
+          "productionStatus": "NOT_VERIFIED",
+          "evidence": []
+        },
+        {
+          "id": "FR-1-AC03",
+          "criterion": "registration lookup fills complete profile and kit requirement",
+          "positiveTest": "FR-1-AC03-P",
+          "negativeTest": "FR-1-AC03-N",
+          "mockStatus": "NOT_VERIFIED",
+          "productionStatus": "NOT_VERIFIED",
+          "evidence": []
+        },
+        {
+          "id": "FR-1-AC04",
+          "criterion": "manual fallback preserves input",
+          "positiveTest": "FR-1-AC04-P",
+          "negativeTest": "FR-1-AC04-N",
+          "mockStatus": "NOT_VERIFIED",
+          "productionStatus": "NOT_VERIFIED",
+          "evidence": []
+        },
+        {
+          "id": "FR-1-AC05",
+          "criterion": "validate required fields, quote image/PDF, seller permission, fee and payment outcomes",
+          "positiveTest": "FR-1-AC05-P",
+          "negativeTest": "FR-1-AC05-N",
+          "mockStatus": "NOT_VERIFIED",
+          "productionStatus": "NOT_VERIFIED",
+          "evidence": []
+        },
+        {
+          "id": "FR-1-AC06",
+          "criterion": "success creates distinct booking ID, failure/cancel/retry does not duplicate",
+          "positiveTest": "FR-1-AC06-P",
+          "negativeTest": "FR-1-AC06-N",
+          "mockStatus": "NOT_VERIFIED",
+          "productionStatus": "NOT_VERIFIED",
+          "evidence": []
+        },
+        {
+          "id": "FR-1-AC07",
+          "criterion": "web/app/WhatsApp handoff preserves intent.",
+          "positiveTest": "FR-1-AC07-P",
+          "negativeTest": "FR-1-AC07-N",
+          "mockStatus": "NOT_VERIFIED",
+          "productionStatus": "NOT_VERIFIED",
+          "evidence": []
+        }
+      ],
+      "testDesign": "- [ ] Simulate lookup success/timeout, manual profile, each track and payment outcomes; test back/resume, invalid/missing fields, duplicate submit and track switching.\n- [ ] Run positive/negative cases with synthetic data and verify persisted cross-actor state, route, light/dark and mobile/desktop behavior where applicable.\n- [ ] Record exact test IDs, run URL, commit, screenshots and failure/retest evidence; no closure from mock screen count.",
+      "productionGate": "- [ ] Vahan, WhatsApp webhooks, actual uploads and payment integration; verify server contracts, idempotency and access.\n- [ ] Separate mock acceptance from live integration and client acceptance.",
+      "mockStatus": "OPEN",
+      "productionStatus": "OPEN"
+    },
+    {
+      "id": "FR-2",
+      "issue": 26,
+      "url": "https://github.com/operationReact/MechTruth/issues/26",
+      "title": "Mixed-fleet adaptive inspection",
+      "source": "PRD §§2–4, 6.2–6.3; TRD §§2–3.",
+      "businessLinks": [
+        "BR-04"
+      ],
+      "screenIds": [
+        "A04",
+        "A06",
+        "A07",
+        "A08",
+        "A09",
+        "A10",
+        "A13",
+        "A24",
+        "D17",
+        "D19"
+      ],
+      "plannedViews": [
+        {
+          "id": "X06",
+          "title": "Architecture and subsystem-specific inspection matrix",
+          "status": "PLANNED",
+          "delivery": "ROUTE_OR_SUBVIEW_TBD"
+        },
+        {
+          "id": "X07",
+          "title": "ECU module discovery, DTC and freeze-frame detail",
+          "status": "PLANNED",
+          "delivery": "ROUTE_OR_SUBVIEW_TBD"
+        },
+        {
+          "id": "X08",
+          "title": "Telemetry trend and supported active-test preview",
+          "status": "PLANNED",
+          "delivery": "ROUTE_OR_SUBVIEW_TBD"
+        },
+        {
+          "id": "X09",
+          "title": "OEM gateway authorization and unsupported-device state",
+          "status": "PLANNED",
+          "delivery": "ROUTE_OR_SUBVIEW_TBD"
+        },
+        {
+          "id": "X10",
+          "title": "Hybrid/EV battery and thermal detail",
+          "status": "PLANNED",
+          "delivery": "ROUTE_OR_SUBVIEW_TBD"
+        },
+        {
+          "id": "X11",
+          "title": "Analog measurement history and units",
+          "status": "PLANNED",
+          "delivery": "ROUTE_OR_SUBVIEW_TBD"
+        }
+      ],
+      "baseline": "Six broad checklist variants; device/readings simulated. Checklist state currently indexed by position.",
+      "criteria": [
+        {
+          "id": "FR-2-AC01",
+          "criterion": "Cover mechanical, EFI, BS4/BS6 petrol/diesel, CNG, hybrid and BEV",
+          "positiveTest": "FR-2-AC01-P",
+          "negativeTest": "FR-2-AC01-N",
+          "mockStatus": "NOT_VERIFIED",
+          "productionStatus": "NOT_VERIFIED",
+          "evidence": []
+        },
+        {
+          "id": "FR-2-AC02",
+          "criterion": "cover powertrain, transmission, HVAC, steering/brakes/safety, electrical and body systems where applicable",
+          "positiveTest": "FR-2-AC02-P",
+          "negativeTest": "FR-2-AC02-N",
+          "mockStatus": "NOT_VERIFIED",
+          "productionStatus": "NOT_VERIFIED",
+          "evidence": []
+        },
+        {
+          "id": "FR-2-AC03",
+          "criterion": "distinguish supported/unavailable/not tested",
+          "positiveTest": "FR-2-AC03-P",
+          "negativeTest": "FR-2-AC03-N",
+          "mockStatus": "NOT_VERIFIED",
+          "productionStatus": "NOT_VERIFIED",
+          "evidence": []
+        },
+        {
+          "id": "FR-2-AC04",
+          "criterion": "record units, reference provenance, timestamp and evidence",
+          "positiveTest": "FR-2-AC04-P",
+          "negativeTest": "FR-2-AC04-N",
+          "mockStatus": "NOT_VERIFIED",
+          "productionStatus": "NOT_VERIFIED",
+          "evidence": []
+        },
+        {
+          "id": "FR-2-AC05",
+          "criterion": "isolate component vs assembly only from sufficient evidence",
+          "positiveTest": "FR-2-AC05-P",
+          "negativeTest": "FR-2-AC05-N",
+          "mockStatus": "NOT_VERIFIED",
+          "productionStatus": "NOT_VERIFIED",
+          "evidence": []
+        },
+        {
+          "id": "FR-2-AC06",
+          "criterion": "architecture change cannot reuse unrelated results",
+          "positiveTest": "FR-2-AC06-P",
+          "negativeTest": "FR-2-AC06-N",
+          "mockStatus": "NOT_VERIFIED",
+          "productionStatus": "NOT_VERIFIED",
+          "evidence": []
+        },
+        {
+          "id": "FR-2-AC07",
+          "criterion": "licensed authorization for supported diagnostics only.",
+          "positiveTest": "FR-2-AC07-P",
+          "negativeTest": "FR-2-AC07-N",
+          "mockStatus": "NOT_VERIFIED",
+          "productionStatus": "NOT_VERIFIED",
+          "evidence": []
+        }
+      ],
+      "testDesign": "- [ ] Test every architecture/subsystem, unsupported/expired hardware permission, invalid readings, architecture switch, missing evidence and inconclusive results.\n- [ ] Run positive/negative cases with synthetic data and verify persisted cross-actor state, route, light/dark and mobile/desktop behavior where applicable.\n- [ ] Record exact test IDs, run URL, commit, screenshots and failure/retest evidence; no closure from mock screen count.",
+      "productionGate": "- [ ] Native BLE/USB bridges, licensed OEM gateway and approved VCI protocols, real telemetry, verified reference data and safe testing policy.\n- [ ] Separate mock acceptance from live integration and client acceptance.",
+      "mockStatus": "OPEN",
+      "productionStatus": "OPEN"
+    },
+    {
+      "id": "FR-3",
+      "issue": 27,
+      "url": "https://github.com/operationReact/MechTruth/issues/27",
+      "title": "Evidence integrity and capture",
+      "source": "PRD §4.2; TRD §§2.2, 4, 6.2.",
+      "businessLinks": [
+        "BR-03",
+        "BR-05"
+      ],
+      "screenIds": [
+        "A05",
+        "A06",
+        "A11",
+        "A12",
+        "A13",
+        "A23",
+        "A22",
+        "D13",
+        "D14",
+        "C18"
+      ],
+      "plannedViews": [
+        {
+          "id": "X12",
+          "title": "Evidence detail, provenance and attachment-to-finding editor",
+          "status": "PLANNED",
+          "delivery": "ROUTE_OR_SUBVIEW_TBD"
+        },
+        {
+          "id": "X13",
+          "title": "Offline queue, conflict and retry detail",
+          "status": "PLANNED",
+          "delivery": "ROUTE_OR_SUBVIEW_TBD"
+        }
+      ],
+      "baseline": "Bundled placeholder assets; case-level simulated verification.",
+      "criteria": [
+        {
+          "id": "FR-3-AC01",
+          "criterion": "Each Critical and Monitor finding has its own timestamped image/video/graph/gauge/paint evidence",
+          "positiveTest": "FR-3-AC01-P",
+          "negativeTest": "FR-3-AC01-N",
+          "mockStatus": "NOT_VERIFIED",
+          "productionStatus": "NOT_VERIFIED",
+          "evidence": []
+        },
+        {
+          "id": "FR-3-AC02",
+          "criterion": "preserve source metadata and case/vehicle linkage",
+          "positiveTest": "FR-3-AC02-P",
+          "negativeTest": "FR-3-AC02-N",
+          "mockStatus": "NOT_VERIFIED",
+          "productionStatus": "NOT_VERIFIED",
+          "evidence": []
+        },
+        {
+          "id": "FR-3-AC03",
+          "criterion": "offline queued/uploading/verified/failed states",
+          "positiveTest": "FR-3-AC03-P",
+          "negativeTest": "FR-3-AC03-N",
+          "mockStatus": "NOT_VERIFIED",
+          "productionStatus": "NOT_VERIFIED",
+          "evidence": []
+        },
+        {
+          "id": "FR-3-AC04",
+          "criterion": "reviewer cannot approve missing, unrelated or unverified evidence",
+          "positiveTest": "FR-3-AC04-P",
+          "negativeTest": "FR-3-AC04-N",
+          "mockStatus": "NOT_VERIFIED",
+          "productionStatus": "NOT_VERIFIED",
+          "evidence": []
+        },
+        {
+          "id": "FR-3-AC05",
+          "criterion": "append-only audit trail and signed hashes",
+          "positiveTest": "FR-3-AC05-P",
+          "negativeTest": "FR-3-AC05-N",
+          "mockStatus": "NOT_VERIFIED",
+          "productionStatus": "NOT_VERIFIED",
+          "evidence": []
+        },
+        {
+          "id": "FR-3-AC06",
+          "criterion": "access and retention controls.",
+          "positiveTest": "FR-3-AC06-P",
+          "negativeTest": "FR-3-AC06-N",
+          "mockStatus": "NOT_VERIFIED",
+          "productionStatus": "NOT_VERIFIED",
+          "evidence": []
+        }
+      ],
+      "testDesign": "- [ ] Create two findings with separate evidence; missing, invalid, mismatched and tampered attachments block review; simulate offline retry and duplicate uploads; test cross-case denial.\n- [ ] Run positive/negative cases with synthetic data and verify persisted cross-actor state, route, light/dark and mobile/desktop behavior where applicable.\n- [ ] Record exact test IDs, run URL, commit, screenshots and failure/retest evidence; no closure from mock screen count.",
+      "productionGate": "- [ ] Encrypted local store, presigned multipart uploads, idempotent sync, EXIF/GPS/time and hash verification, object lock and retention decision.\n- [ ] Separate mock acceptance from live integration and client acceptance.",
+      "mockStatus": "OPEN",
+      "productionStatus": "OPEN"
+    },
+    {
+      "id": "FR-4",
+      "issue": 28,
+      "url": "https://github.com/operationReact/MechTruth/issues/28",
+      "title": "Visual Truth Report and publication",
+      "source": "PRD §§4.2, 6.3, 10; TRD §§3–4.",
+      "businessLinks": [
+        "BR-05"
+      ],
+      "screenIds": [
+        "C16",
+        "C17",
+        "C18",
+        "C21",
+        "C22",
+        "C23",
+        "A13",
+        "A22",
+        "D13",
+        "D14",
+        "D26"
+      ],
+      "plannedViews": [
+        {
+          "id": "X14",
+          "title": "Report revision, review feedback and publication history",
+          "status": "PLANNED",
+          "delivery": "ROUTE_OR_SUBVIEW_TBD"
+        },
+        {
+          "id": "X15",
+          "title": "Customer report export and delivery failure state",
+          "status": "PLANNED",
+          "delivery": "ROUTE_OR_SUBVIEW_TBD"
+        }
+      ],
+      "baseline": "Fixed customer report fixtures; advocate submission/reviewer approval partial, not connected to publication.",
+      "criteria": [
+        {
+          "id": "FR-4-AC01",
+          "criterion": "Plain-language report with vehicle, booking, verified evidence, severity and explanation",
+          "positiveTest": "FR-4-AC01-P",
+          "negativeTest": "FR-4-AC01-N",
+          "mockStatus": "NOT_VERIFIED",
+          "productionStatus": "NOT_VERIFIED",
+          "evidence": []
+        },
+        {
+          "id": "FR-4-AC02",
+          "criterion": "red Critical, amber Monitor, green Unnecessary/Clear",
+          "positiveTest": "FR-4-AC02-P",
+          "negativeTest": "FR-4-AC02-N",
+          "mockStatus": "NOT_VERIFIED",
+          "productionStatus": "NOT_VERIFIED",
+          "evidence": []
+        },
+        {
+          "id": "FR-4-AC03",
+          "criterion": "explicit unknown/not tested (proposed distinction, not a verified healthy result)",
+          "positiveTest": "FR-4-AC03-P",
+          "negativeTest": "FR-4-AC03-N",
+          "mockStatus": "NOT_VERIFIED",
+          "productionStatus": "NOT_VERIFIED",
+          "evidence": []
+        },
+        {
+          "id": "FR-4-AC04",
+          "criterion": "versioned draft→review→return→approve→publish, only approved report reaches correct owner/VIN",
+          "positiveTest": "FR-4-AC04-P",
+          "negativeTest": "FR-4-AC04-N",
+          "mockStatus": "NOT_VERIFIED",
+          "productionStatus": "NOT_VERIFIED",
+          "evidence": []
+        },
+        {
+          "id": "FR-4-AC05",
+          "criterion": "notification and export",
+          "positiveTest": "FR-4-AC05-P",
+          "negativeTest": "FR-4-AC05-N",
+          "mockStatus": "NOT_VERIFIED",
+          "productionStatus": "NOT_VERIFIED",
+          "evidence": []
+        },
+        {
+          "id": "FR-4-AC06",
+          "criterion": "no fabricated health or savings.",
+          "positiveTest": "FR-4-AC06-P",
+          "negativeTest": "FR-4-AC06-N",
+          "mockStatus": "NOT_VERIFIED",
+          "productionStatus": "NOT_VERIFIED",
+          "evidence": []
+        }
+      ],
+      "testDesign": "- [ ] End-to-end booking→finding→review→return/revise→publish→customer view and locker; reject unsupported severity, wrong owner, stale revision and duplicate publication; verify mobile readability and both themes.\n- [ ] Run positive/negative cases with synthetic data and verify persisted cross-actor state, route, light/dark and mobile/desktop behavior where applicable.\n- [ ] Record exact test IDs, run URL, commit, screenshots and failure/retest evidence; no closure from mock screen count.",
+      "productionGate": "- [ ] Server-side authorization, immutable report revision/hash, real PDF/report delivery and SLA measurement.\n- [ ] Separate mock acceptance from live integration and client acceptance.",
+      "mockStatus": "OPEN",
+      "productionStatus": "OPEN"
+    },
+    {
+      "id": "FR-5",
+      "issue": 29,
+      "url": "https://github.com/operationReact/MechTruth/issues/29",
+      "title": "OCR and verified OEM quote auditing",
+      "source": "PRD §§4, 5, 9; TRD §3, §5.1.",
+      "businessLinks": [
+        "BR-06"
+      ],
+      "screenIds": [
+        "C07",
+        "C19",
+        "C20",
+        "C23",
+        "A14",
+        "A15",
+        "A16",
+        "A18",
+        "D15",
+        "D16",
+        "D17",
+        "D18",
+        "F04",
+        "F05",
+        "F06"
+      ],
+      "plannedViews": [
+        {
+          "id": "X16",
+          "title": "OCR extraction corrections and confidence detail",
+          "status": "PLANNED",
+          "delivery": "ROUTE_OR_SUBVIEW_TBD"
+        },
+        {
+          "id": "X17",
+          "title": "OEM reference source, part fitment and labour evidence",
+          "status": "PLANNED",
+          "delivery": "ROUTE_OR_SUBVIEW_TBD"
+        },
+        {
+          "id": "X18",
+          "title": "Quote revision and line-by-line negotiation comparison",
+          "status": "PLANNED",
+          "delivery": "ROUTE_OR_SUBVIEW_TBD"
+        }
+      ],
+      "baseline": "Fixed sample quotes and unmatched benchmarks; no real OCR or verified pricing.",
+      "criteria": [
+        {
+          "id": "FR-5-AC01",
+          "criterion": "Preserve source PDF/image",
+          "positiveTest": "FR-5-AC01-P",
+          "negativeTest": "FR-5-AC01-N",
+          "mockStatus": "NOT_VERIFIED",
+          "productionStatus": "NOT_VERIFIED",
+          "evidence": []
+        },
+        {
+          "id": "FR-5-AC02",
+          "criterion": "extract part number/description, quantity, unit price, labor code/hours and tax",
+          "positiveTest": "FR-5-AC02-P",
+          "negativeTest": "FR-5-AC02-N",
+          "mockStatus": "NOT_VERIFIED",
+          "productionStatus": "NOT_VERIFIED",
+          "evidence": []
+        },
+        {
+          "id": "FR-5-AC03",
+          "criterion": "correct uncertain extraction",
+          "positiveTest": "FR-5-AC03-P",
+          "negativeTest": "FR-5-AC03-N",
+          "mockStatus": "NOT_VERIFIED",
+          "productionStatus": "NOT_VERIFIED",
+          "evidence": []
+        },
+        {
+          "id": "FR-5-AC04",
+          "criterion": "use VIN-specific versioned genuine MRP, FRT and maintenance sources",
+          "positiveTest": "FR-5-AC04-P",
+          "negativeTest": "FR-5-AC04-N",
+          "mockStatus": "NOT_VERIFIED",
+          "productionStatus": "NOT_VERIFIED",
+          "evidence": []
+        },
+        {
+          "id": "FR-5-AC05",
+          "criterion": "flag markup, overlap and unsupported add-ons",
+          "positiveTest": "FR-5-AC05-P",
+          "negativeTest": "FR-5-AC05-N",
+          "mockStatus": "NOT_VERIFIED",
+          "productionStatus": "NOT_VERIFIED",
+          "evidence": []
+        },
+        {
+          "id": "FR-5-AC06",
+          "criterion": "unknown prices stay unknown",
+          "positiveTest": "FR-5-AC06-P",
+          "negativeTest": "FR-5-AC06-N",
+          "mockStatus": "NOT_VERIFIED",
+          "productionStatus": "NOT_VERIFIED",
+          "evidence": []
+        },
+        {
+          "id": "FR-5-AC07",
+          "criterion": "comparable totals and savings only",
+          "positiveTest": "FR-5-AC07-P",
+          "negativeTest": "FR-5-AC07-N",
+          "mockStatus": "NOT_VERIFIED",
+          "productionStatus": "NOT_VERIFIED",
+          "evidence": []
+        },
+        {
+          "id": "FR-5-AC08",
+          "criterion": "immutable revision and scope approval",
+          "positiveTest": "FR-5-AC08-P",
+          "negativeTest": "FR-5-AC08-N",
+          "mockStatus": "NOT_VERIFIED",
+          "productionStatus": "NOT_VERIFIED",
+          "evidence": []
+        },
+        {
+          "id": "FR-5-AC09",
+          "criterion": "corporate invoices use same audit logic.",
+          "positiveTest": "FR-5-AC09-P",
+          "negativeTest": "FR-5-AC09-N",
+          "mockStatus": "NOT_VERIFIED",
+          "productionStatus": "NOT_VERIFIED",
+          "evidence": []
+        }
+      ],
+      "testDesign": "- [ ] Test image/PDF, bad scan, duplicate/overlapping labor, tax/quantity, ambiguous/unmatched fitment, stale revision, unknown totals and exact sample arithmetic.\n- [ ] Run positive/negative cases with synthetic data and verify persisted cross-actor state, route, light/dark and mobile/desktop behavior where applicable.\n- [ ] Record exact test IDs, run URL, commit, screenshots and failure/retest evidence; no closure from mock screen count.",
+      "productionGate": "- [ ] OCR extraction, licensed OEM sources and fitment verification (catalogue issue #2), audited matching service and integration tests.\n- [ ] Separate mock acceptance from live integration and client acceptance.",
+      "mockStatus": "OPEN",
+      "productionStatus": "OPEN"
+    },
+    {
+      "id": "FR-6",
+      "issue": 30,
+      "url": "https://github.com/operationReact/MechTruth/issues/30",
+      "title": "Proxy mandate and service-centre advocacy",
+      "source": "PRD §5, §8.2, §10; BRD §4.3; TRD §5.",
+      "businessLinks": [
+        "BR-02",
+        "BR-07"
+      ],
+      "screenIds": [
+        "C09",
+        "C12",
+        "C19",
+        "C20",
+        "C16",
+        "A04",
+        "A05",
+        "A06",
+        "A17",
+        "A18",
+        "A19",
+        "A20",
+        "A22",
+        "D04",
+        "D14",
+        "D15"
+      ],
+      "plannedViews": [
+        {
+          "id": "X19",
+          "title": "Baseline walkaround, recall/TSB/warranty review",
+          "status": "PLANNED",
+          "delivery": "ROUTE_OR_SUBVIEW_TBD"
+        },
+        {
+          "id": "X20",
+          "title": "Customer additional-work request and decision",
+          "status": "PLANNED",
+          "delivery": "ROUTE_OR_SUBVIEW_TBD"
+        },
+        {
+          "id": "X21",
+          "title": "Revised job-card and post-repair sign-off",
+          "status": "PLANNED",
+          "delivery": "ROUTE_OR_SUBVIEW_TBD"
+        }
+      ],
+      "baseline": "Proxy checkbox, sample negotiation, changes and verification; additional-work approval not connected end to end.",
+      "criteria": [
+        {
+          "id": "FR-6-AC01",
+          "criterion": "Customer chooses workshop",
+          "positiveTest": "FR-6-AC01-P",
+          "negativeTest": "FR-6-AC01-N",
+          "mockStatus": "NOT_VERIFIED",
+          "productionStatus": "NOT_VERIFIED",
+          "evidence": []
+        },
+        {
+          "id": "FR-6-AC02",
+          "criterion": "mandate optional and scope-bound",
+          "positiveTest": "FR-6-AC02-P",
+          "negativeTest": "FR-6-AC02-N",
+          "mockStatus": "NOT_VERIFIED",
+          "productionStatus": "NOT_VERIFIED",
+          "evidence": []
+        },
+        {
+          "id": "FR-6-AC03",
+          "criterion": "timestamped baseline symptoms, odometer, fuel, lights and photos",
+          "positiveTest": "FR-6-AC03-P",
+          "negativeTest": "FR-6-AC03-N",
+          "mockStatus": "NOT_VERIFIED",
+          "productionStatus": "NOT_VERIFIED",
+          "evidence": []
+        },
+        {
+          "id": "FR-6-AC04",
+          "criterion": "recall/warranty/TSB checked or unknown",
+          "positiveTest": "FR-6-AC04-P",
+          "negativeTest": "FR-6-AC04-N",
+          "mockStatus": "NOT_VERIFIED",
+          "productionStatus": "NOT_VERIFIED",
+          "evidence": []
+        },
+        {
+          "id": "FR-6-AC05",
+          "criterion": "demand evidence, negotiate and record outcome",
+          "positiveTest": "FR-6-AC05-P",
+          "negativeTest": "FR-6-AC05-N",
+          "mockStatus": "NOT_VERIFIED",
+          "productionStatus": "NOT_VERIFIED",
+          "evidence": []
+        },
+        {
+          "id": "FR-6-AC06",
+          "criterion": "only current approved quote scope can proceed",
+          "positiveTest": "FR-6-AC06-P",
+          "negativeTest": "FR-6-AC06-N",
+          "mockStatus": "NOT_VERIFIED",
+          "productionStatus": "NOT_VERIFIED",
+          "evidence": []
+        },
+        {
+          "id": "FR-6-AC07",
+          "criterion": "new work blocked pending documented owner decision",
+          "positiveTest": "FR-6-AC07-P",
+          "negativeTest": "FR-6-AC07-N",
+          "mockStatus": "NOT_VERIFIED",
+          "productionStatus": "NOT_VERIFIED",
+          "evidence": []
+        },
+        {
+          "id": "FR-6-AC08",
+          "criterion": "inspect returned parts and compare post-scan, then deliver report",
+          "positiveTest": "FR-6-AC08-P",
+          "negativeTest": "FR-6-AC08-N",
+          "mockStatus": "NOT_VERIFIED",
+          "productionStatus": "NOT_VERIFIED",
+          "evidence": []
+        },
+        {
+          "id": "FR-6-AC09",
+          "criterion": "no repair execution or custody implied.",
+          "positiveTest": "FR-6-AC09-P",
+          "negativeTest": "FR-6-AC09-N",
+          "mockStatus": "NOT_VERIFIED",
+          "productionStatus": "NOT_VERIFIED",
+          "evidence": []
+        }
+      ],
+      "testDesign": "- [ ] Test declined/expired/revoked mandate, workshop denial, approved vs refused changes, stale revision, remaining fault and no evidence; verify state propagates to customer and reviewer.\n- [ ] Run positive/negative cases with synthetic data and verify persisted cross-actor state, route, light/dark and mobile/desktop behavior where applicable.\n- [ ] Record exact test IDs, run URL, commit, screenshots and failure/retest evidence; no closure from mock screen count.",
+      "productionGate": "- [ ] OTP-backed e-sign/PDF, real workshop engagement and evidence chain, authorization enforcement; review legacy repair/handover model before reuse (PR #22).\n- [ ] Separate mock acceptance from live integration and client acceptance.",
+      "mockStatus": "OPEN",
+      "productionStatus": "OPEN"
+    },
+    {
+      "id": "FR-7",
+      "issue": 31,
+      "url": "https://github.com/operationReact/MechTruth/issues/31",
+      "title": "Pre-purchase inspection and buyer dossier",
+      "source": "PRD §§6–7; BRD §§3.2, 4.1.",
+      "businessLinks": [
+        "BR-08"
+      ],
+      "screenIds": [
+        "C08",
+        "C10",
+        "C21",
+        "C17",
+        "C18",
+        "A07",
+        "A09",
+        "A10",
+        "A11",
+        "A13",
+        "A21",
+        "A22",
+        "D14"
+      ],
+      "plannedViews": [
+        {
+          "id": "X22",
+          "title": "PPI document and identity verification",
+          "status": "PLANNED",
+          "delivery": "ROUTE_OR_SUBVIEW_TBD"
+        },
+        {
+          "id": "X23",
+          "title": "Panel-level paint depth, structure and flood map",
+          "status": "PLANNED",
+          "delivery": "ROUTE_OR_SUBVIEW_TBD"
+        },
+        {
+          "id": "X24",
+          "title": "Road test, tyres, steering, brakes and NVH",
+          "status": "PLANNED",
+          "delivery": "ROUTE_OR_SUBVIEW_TBD"
+        },
+        {
+          "id": "X25",
+          "title": "Hidden-fault/odometer history and era-specific PPI checks",
+          "status": "PLANNED",
+          "delivery": "ROUTE_OR_SUBVIEW_TBD"
+        },
+        {
+          "id": "X26",
+          "title": "Buyer health score, deal-breakers and OEM deductions",
+          "status": "PLANNED",
+          "delivery": "ROUTE_OR_SUBVIEW_TBD"
+        }
+      ],
+      "baseline": "Generic PPI checklist and incomplete sample dossier.",
+      "criteria": [
+        {
+          "id": "FR-7-AC01",
+          "criterion": "Cover VIN/RC, engine, loan/insurance/challans",
+          "positiveTest": "FR-7-AC01-P",
+          "negativeTest": "FR-7-AC01-N",
+          "mockStatus": "NOT_VERIFIED",
+          "productionStatus": "NOT_VERIFIED",
+          "evidence": []
+        },
+        {
+          "id": "FR-7-AC02",
+          "criterion": "panel paint, welds, glass, flood, suspension, brakes, tires and road test",
+          "positiveTest": "FR-7-AC02-P",
+          "negativeTest": "FR-7-AC02-N",
+          "mockStatus": "NOT_VERIFIED",
+          "productionStatus": "NOT_VERIFIED",
+          "evidence": []
+        },
+        {
+          "id": "FR-7-AC03",
+          "criterion": "cold start",
+          "positiveTest": "FR-7-AC03-P",
+          "negativeTest": "FR-7-AC03-N",
+          "mockStatus": "NOT_VERIFIED",
+          "productionStatus": "NOT_VERIFIED",
+          "evidence": []
+        },
+        {
+          "id": "FR-7-AC04",
+          "criterion": "ECU/readiness/cleared codes and odometer consistency",
+          "positiveTest": "FR-7-AC04-P",
+          "negativeTest": "FR-7-AC04-N",
+          "mockStatus": "NOT_VERIFIED",
+          "productionStatus": "NOT_VERIFIED",
+          "evidence": []
+        },
+        {
+          "id": "FR-7-AC05",
+          "criterion": "era-specific mechanical/ICE/hybrid/EV checks",
+          "positiveTest": "FR-7-AC05-P",
+          "negativeTest": "FR-7-AC05-N",
+          "mockStatus": "NOT_VERIFIED",
+          "productionStatus": "NOT_VERIFIED",
+          "evidence": []
+        },
+        {
+          "id": "FR-7-AC06",
+          "criterion": "score only on approved methodology and observed data",
+          "positiveTest": "FR-7-AC06-P",
+          "negativeTest": "FR-7-AC06-N",
+          "mockStatus": "NOT_VERIFIED",
+          "productionStatus": "NOT_VERIFIED",
+          "evidence": []
+        },
+        {
+          "id": "FR-7-AC07",
+          "criterion": "itemized verified deductions and healthy/unknown systems",
+          "positiveTest": "FR-7-AC07-P",
+          "negativeTest": "FR-7-AC07-N",
+          "mockStatus": "NOT_VERIFIED",
+          "productionStatus": "NOT_VERIFIED",
+          "evidence": []
+        },
+        {
+          "id": "FR-7-AC08",
+          "criterion": "buyer consent and ownership transition.",
+          "positiveTest": "FR-7-AC08-P",
+          "negativeTest": "FR-7-AC08-N",
+          "mockStatus": "NOT_VERIFIED",
+          "productionStatus": "NOT_VERIFIED",
+          "evidence": []
+        }
+      ],
+      "testDesign": "- [ ] Test each architecture, missing documentation, flood/structural red flags, cleared-code/odometer scenario, incomplete coverage (no misleading score), unknown benchmark and report sharing.\n- [ ] Run positive/negative cases with synthetic data and verify persisted cross-actor state, route, light/dark and mobile/desktop behavior where applicable.\n- [ ] Record exact test IDs, run URL, commit, screenshots and failure/retest evidence; no closure from mock screen count.",
+      "productionGate": "- [ ] Approved scoring methodology and authoritative references; real inspection equipment, data access, verified OEM pricing.\n- [ ] Separate mock acceptance from live integration and client acceptance.",
+      "mockStatus": "OPEN",
+      "productionStatus": "OPEN"
+    },
+    {
+      "id": "FR-8",
+      "issue": 32,
+      "url": "https://github.com/operationReact/MechTruth/issues/32",
+      "title": "Physics-aware scheduling and escalation capacity",
+      "source": "PRD §7.2; BRD §4.2; TRD §6.1.",
+      "businessLinks": [
+        "BR-11"
+      ],
+      "screenIds": [
+        "C06",
+        "C08",
+        "C09",
+        "C10",
+        "C11",
+        "C14",
+        "C16",
+        "A25",
+        "D03",
+        "D04",
+        "D05",
+        "D07",
+        "D23"
+      ],
+      "plannedViews": [
+        {
+          "id": "X27",
+          "title": "Express escalation request and reserve availability",
+          "status": "PLANNED",
+          "delivery": "ROUTE_OR_SUBVIEW_TBD"
+        },
+        {
+          "id": "X28",
+          "title": "Slot conflict, reschedule and cancellation flow",
+          "status": "PLANNED",
+          "delivery": "ROUTE_OR_SUBVIEW_TBD"
+        }
+      ],
+      "baseline": "Static sample slots with suggested time; limited allocation rules.",
+      "criteria": [
+        {
+          "id": "FR-8-AC01",
+          "criterion": "Cold-start 08–10:30 for symptoms/PPI",
+          "positiveTest": "FR-8-AC01-P",
+          "negativeTest": "FR-8-AC01-N",
+          "mockStatus": "NOT_VERIFIED",
+          "productionStatus": "NOT_VERIFIED",
+          "evidence": []
+        },
+        {
+          "id": "FR-8-AC02",
+          "criterion": "peak-heat 11:30–15:30 for AC/thermal",
+          "positiveTest": "FR-8-AC02-P",
+          "negativeTest": "FR-8-AC02-N",
+          "mockStatus": "NOT_VERIFIED",
+          "productionStatus": "NOT_VERIFIED",
+          "evidence": []
+        },
+        {
+          "id": "FR-8-AC03",
+          "criterion": "later 16–19 for audit/post-scan",
+          "positiveTest": "FR-8-AC03-P",
+          "negativeTest": "FR-8-AC03-N",
+          "mockStatus": "NOT_VERIFIED",
+          "productionStatus": "NOT_VERIFIED",
+          "evidence": []
+        },
+        {
+          "id": "FR-8-AC04",
+          "criterion": "5 km micro-zone, 60+30 min allocation, protect 20% reserve, express T−3h window",
+          "positiveTest": "FR-8-AC04-P",
+          "negativeTest": "FR-8-AC04-N",
+          "mockStatus": "NOT_VERIFIED",
+          "productionStatus": "NOT_VERIFIED",
+          "evidence": []
+        },
+        {
+          "id": "FR-8-AC05",
+          "criterion": "show no eligible slot and alternate choices",
+          "positiveTest": "FR-8-AC05-P",
+          "negativeTest": "FR-8-AC05-N",
+          "mockStatus": "NOT_VERIFIED",
+          "productionStatus": "NOT_VERIFIED",
+          "evidence": []
+        },
+        {
+          "id": "FR-8-AC06",
+          "criterion": "T−2h reminders",
+          "positiveTest": "FR-8-AC06-P",
+          "negativeTest": "FR-8-AC06-N",
+          "mockStatus": "NOT_VERIFIED",
+          "productionStatus": "NOT_VERIFIED",
+          "evidence": []
+        },
+        {
+          "id": "FR-8-AC07",
+          "criterion": "cancel/reschedule reclaims capacity without duplication.",
+          "positiveTest": "FR-8-AC07-P",
+          "negativeTest": "FR-8-AC07-N",
+          "mockStatus": "NOT_VERIFIED",
+          "productionStatus": "NOT_VERIFIED",
+          "evidence": []
+        }
+      ],
+      "testDesign": "- [ ] Test symptom-specific suggestion, unavailable slot, overlap, reserve protection, express eligibility, boundary time, reschedule, canceled and repeated booking.\n- [ ] Run positive/negative cases with synthetic data and verify persisted cross-actor state, route, light/dark and mobile/desktop behavior where applicable.\n- [ ] Record exact test IDs, run URL, commit, screenshots and failure/retest evidence; no closure from mock screen count.",
+      "productionGate": "- [ ] PostGIS/H3 zones, atomic capacity, server clocks and notification delivery; test realistic loads.\n- [ ] Separate mock acceptance from live integration and client acceptance.",
+      "mockStatus": "OPEN",
+      "productionStatus": "OPEN"
+    },
+    {
+      "id": "FR-9",
+      "issue": 33,
+      "url": "https://github.com/operationReact/MechTruth/issues/33",
+      "title": "Frictionless onboarding and immutable VIN locker",
+      "source": "PRD §8, §10; TRD §§4–5.",
+      "businessLinks": [
+        "BR-03",
+        "BR-10"
+      ],
+      "screenIds": [
+        "E01",
+        "C02",
+        "C03",
+        "C04",
+        "C05",
+        "C12",
+        "C22",
+        "C23",
+        "C24",
+        "C28",
+        "C29",
+        "C30",
+        "C32",
+        "D11",
+        "D12",
+        "W03"
+      ],
+      "plannedViews": [
+        {
+          "id": "X29",
+          "title": "Guest session resume, OTP resend/expiry/error preview",
+          "status": "PLANNED",
+          "delivery": "ROUTE_OR_SUBVIEW_TBD"
+        },
+        {
+          "id": "X30",
+          "title": "VIN ownership, prospect-to-owned conversion and multi-car management",
+          "status": "PLANNED",
+          "delivery": "ROUTE_OR_SUBVIEW_TBD"
+        },
+        {
+          "id": "X31",
+          "title": "Vehicle-scoped consent, buyer share and revoke",
+          "status": "PLANNED",
+          "delivery": "ROUTE_OR_SUBVIEW_TBD"
+        },
+        {
+          "id": "X32",
+          "title": "VIN chronology and verified resale dossier",
+          "status": "PLANNED",
+          "delivery": "ROUTE_OR_SUBVIEW_TBD"
+        }
+      ],
+      "baseline": "Mock sign-in bypass authorized for demo only; fixed garage and static locker/share.",
+      "criteria": [
+        {
+          "id": "FR-9-AC01",
+          "criterion": "Intent-first guest flow, optional mock OTP UI, real production OTP with no upfront password",
+          "positiveTest": "FR-9-AC01-P",
+          "negativeTest": "FR-9-AC01-N",
+          "mockStatus": "NOT_VERIFIED",
+          "productionStatus": "NOT_VERIFIED",
+          "evidence": []
+        },
+        {
+          "id": "FR-9-AC02",
+          "criterion": "120s timed journey",
+          "positiveTest": "FR-9-AC02-P",
+          "negativeTest": "FR-9-AC02-N",
+          "mockStatus": "NOT_VERIFIED",
+          "productionStatus": "NOT_VERIFIED",
+          "evidence": []
+        },
+        {
+          "id": "FR-9-AC03",
+          "criterion": "lookup/manual fallback",
+          "positiveTest": "FR-9-AC03-P",
+          "negativeTest": "FR-9-AC03-N",
+          "mockStatus": "NOT_VERIFIED",
+          "productionStatus": "NOT_VERIFIED",
+          "evidence": []
+        },
+        {
+          "id": "FR-9-AC04",
+          "criterion": "separate owner vs buyer, distinct vehicles",
+          "positiveTest": "FR-9-AC04-P",
+          "negativeTest": "FR-9-AC04-N",
+          "mockStatus": "NOT_VERIFIED",
+          "productionStatus": "NOT_VERIFIED",
+          "evidence": []
+        },
+        {
+          "id": "FR-9-AC05",
+          "criterion": "optional mandate",
+          "positiveTest": "FR-9-AC05-P",
+          "negativeTest": "FR-9-AC05-N",
+          "mockStatus": "NOT_VERIFIED",
+          "productionStatus": "NOT_VERIFIED",
+          "evidence": []
+        },
+        {
+          "id": "FR-9-AC06",
+          "criterion": "immutable chronology linked to VIN with original/revised records, scans and photos",
+          "positiveTest": "FR-9-AC06-P",
+          "negativeTest": "FR-9-AC06-N",
+          "mockStatus": "NOT_VERIFIED",
+          "productionStatus": "NOT_VERIFIED",
+          "evidence": []
+        },
+        {
+          "id": "FR-9-AC07",
+          "criterion": "authorized expiring share/revocation and maintenance reminders.",
+          "positiveTest": "FR-9-AC07-P",
+          "negativeTest": "FR-9-AC07-N",
+          "mockStatus": "NOT_VERIFIED",
+          "productionStatus": "NOT_VERIFIED",
+          "evidence": []
+        }
+      ],
+      "testDesign": "- [ ] Blank/arbitrary demo login works only in demo; test guest resume, manual fallback, multiple vehicles, wrong owner/tenant, share expiry/revoke and prospect transition; production OTP invalid/expired/abuse negative cases.\n- [ ] Run positive/negative cases with synthetic data and verify persisted cross-actor state, route, light/dark and mobile/desktop behavior where applicable.\n- [ ] Record exact test IDs, run URL, commit, screenshots and failure/retest evidence; no closure from mock screen count.",
+      "productionGate": "- [ ] Identity/OAuth/OTP, Vahan, immutable storage, retention and privacy agreement, server-side owner/buyer access.\n- [ ] Separate mock acceptance from live integration and client acceptance.",
+      "mockStatus": "OPEN",
+      "productionStatus": "OPEN"
+    },
+    {
+      "id": "FR-10",
+      "issue": 34,
+      "url": "https://github.com/operationReact/MechTruth/issues/34",
+      "title": "Ownership Shield, billing and corporate entitlements",
+      "source": "PRD §9; BRD §5; TRD §§5–6.",
+      "businessLinks": [
+        "BR-13"
+      ],
+      "screenIds": [
+        "C25",
+        "C26",
+        "C27",
+        "C28",
+        "C29",
+        "C21",
+        "D20",
+        "D21",
+        "D26",
+        "D27",
+        "E02",
+        "F01",
+        "F02",
+        "F03",
+        "F04",
+        "F05",
+        "F06",
+        "F07",
+        "F08"
+      ],
+      "plannedViews": [
+        {
+          "id": "X33",
+          "title": "Plan benefit and credit usage ledger",
+          "status": "PLANNED",
+          "delivery": "ROUTE_OR_SUBVIEW_TBD"
+        },
+        {
+          "id": "X34",
+          "title": "PPI purchase and upgrade-credit redemption",
+          "status": "PLANNED",
+          "delivery": "ROUTE_OR_SUBVIEW_TBD"
+        },
+        {
+          "id": "X35",
+          "title": "Renewal, failed payment and entitlement expiry",
+          "status": "PLANNED",
+          "delivery": "ROUTE_OR_SUBVIEW_TBD"
+        },
+        {
+          "id": "X36",
+          "title": "Fleet onboarding and VIN enrollment",
+          "status": "PLANNED",
+          "delivery": "ROUTE_OR_SUBVIEW_TBD"
+        },
+        {
+          "id": "X37",
+          "title": "Corporate invoice review and reimbursement detail",
+          "status": "PLANNED",
+          "delivery": "ROUTE_OR_SUBVIEW_TBD"
+        },
+        {
+          "id": "X38",
+          "title": "Fleet monthly billing and VIN health history",
+          "status": "PLANNED",
+          "delivery": "ROUTE_OR_SUBVIEW_TBD"
+        }
+      ],
+      "baseline": "Plan prices and major allowances represented; no real entitlement consumption, corporate billing or OCR.",
+      "criteria": [
+        {
+          "id": "FR-10-AC01",
+          "criterion": "Implement all Basic/Shield/Pro/Household benefits, limits, visit/PPI discounts, proxy allowances, priority SLA, checklist/locker access",
+          "positiveTest": "FR-10-AC01-P",
+          "negativeTest": "FR-10-AC01-N",
+          "mockStatus": "NOT_VERIFIED",
+          "productionStatus": "NOT_VERIFIED",
+          "evidence": []
+        },
+        {
+          "id": "FR-10-AC02",
+          "criterion": "credit eligibility and expiry, renewal/cancellation/payment outcomes",
+          "positiveTest": "FR-10-AC02-P",
+          "negativeTest": "FR-10-AC02-N",
+          "mockStatus": "NOT_VERIFIED",
+          "productionStatus": "NOT_VERIFIED",
+          "evidence": []
+        },
+        {
+          "id": "FR-10-AC03",
+          "criterion": "savings-based upgrade and year-3 warranty outreach",
+          "positiveTest": "FR-10-AC03-P",
+          "negativeTest": "FR-10-AC03-N",
+          "mockStatus": "NOT_VERIFIED",
+          "productionStatus": "NOT_VERIFIED",
+          "evidence": []
+        },
+        {
+          "id": "FR-10-AC04",
+          "criterion": "per-VIN corporate fees, organization isolation, submit→audit→reimburse and health history",
+          "positiveTest": "FR-10-AC04-P",
+          "negativeTest": "FR-10-AC04-N",
+          "mockStatus": "NOT_VERIFIED",
+          "productionStatus": "NOT_VERIFIED",
+          "evidence": []
+        },
+        {
+          "id": "FR-10-AC05",
+          "criterion": "no vendor/workshop revenue.",
+          "positiveTest": "FR-10-AC05-P",
+          "negativeTest": "FR-10-AC05-N",
+          "mockStatus": "NOT_VERIFIED",
+          "productionStatus": "NOT_VERIFIED",
+          "evidence": []
+        }
+      ],
+      "testDesign": "- [ ] Test plan limits, concurrent consumption, expired credit, failed payment, renewal, household cap, tenant isolation, unauthorized approval, unmatched amounts and duplicated invoices.\n- [ ] Run positive/negative cases with synthetic data and verify persisted cross-actor state, route, light/dark and mobile/desktop behavior where applicable.\n- [ ] Record exact test IDs, run URL, commit, screenshots and failure/retest evidence; no closure from mock screen count.",
+      "productionGate": "- [ ] Payment gateway and webhook reconciliation; authoritative entitlements, enterprise billing, ledger and conversion triggers; pricing and tax approval.\n- [ ] Separate mock acceptance from live integration and client acceptance.",
+      "mockStatus": "OPEN",
+      "productionStatus": "OPEN"
+    },
+    {
+      "id": "FR-11",
+      "issue": 35,
+      "url": "https://github.com/operationReact/MechTruth/issues/35",
+      "title": "Booking-triggered advisor matching and watchdog",
+      "source": "PRD §7.3; BRD §4.2; TRD §6.1.",
+      "businessLinks": [
+        "BR-12"
+      ],
+      "screenIds": [
+        "C14",
+        "C15",
+        "C16",
+        "C29",
+        "A02",
+        "A03",
+        "A04",
+        "A05",
+        "A24",
+        "A25",
+        "D03",
+        "D04",
+        "D05",
+        "D06",
+        "D07",
+        "D08",
+        "D09",
+        "D10",
+        "D23"
+      ],
+      "plannedViews": [
+        {
+          "id": "X39",
+          "title": "Match candidate explanation and no-qualified-advisor state",
+          "status": "PLANNED",
+          "delivery": "ROUTE_OR_SUBVIEW_TBD"
+        },
+        {
+          "id": "X40",
+          "title": "Watchdog reassignment and customer/advocate handoff timeline",
+          "status": "PLANNED",
+          "delivery": "ROUTE_OR_SUBVIEW_TBD"
+        }
+      ],
+      "baseline": "Local candidate scoring partially implemented; fixed proximity and limited tags.",
+      "criteria": [
+        {
+          "id": "FR-11-AC01",
+          "criterion": "Booking-created event extracts track, architecture, exact skill/kit/certification and priority",
+          "positiveTest": "FR-11-AC01-P",
+          "negativeTest": "FR-11-AC01-N",
+          "mockStatus": "NOT_VERIFIED",
+          "productionStatus": "NOT_VERIFIED",
+          "evidence": []
+        },
+        {
+          "id": "FR-11-AC02",
+          "criterion": "eligible active zone candidates only",
+          "positiveTest": "FR-11-AC02-P",
+          "negativeTest": "FR-11-AC02-N",
+          "mockStatus": "NOT_VERIFIED",
+          "productionStatus": "NOT_VERIFIED",
+          "evidence": []
+        },
+        {
+          "id": "FR-11-AC03",
+          "criterion": "90-min overlap protection, max 5/day, reserve",
+          "positiveTest": "FR-11-AC03-P",
+          "negativeTest": "FR-11-AC03-N",
+          "mockStatus": "NOT_VERIFIED",
+          "productionStatus": "NOT_VERIFIED",
+          "evidence": []
+        },
+        {
+          "id": "FR-11-AC04",
+          "criterion": "50/30/20 scoring",
+          "positiveTest": "FR-11-AC04-P",
+          "negativeTest": "FR-11-AC04-N",
+          "mockStatus": "NOT_VERIFIED",
+          "productionStatus": "NOT_VERIFIED",
+          "evidence": []
+        },
+        {
+          "id": "FR-11-AC05",
+          "criterion": "30s atomic slot lock",
+          "positiveTest": "FR-11-AC05-P",
+          "negativeTest": "FR-11-AC05-N",
+          "mockStatus": "NOT_VERIFIED",
+          "productionStatus": "NOT_VERIFIED",
+          "evidence": []
+        },
+        {
+          "id": "FR-11-AC06",
+          "criterion": "customer/advocate assignment payload",
+          "positiveTest": "FR-11-AC06-P",
+          "negativeTest": "FR-11-AC06-N",
+          "mockStatus": "NOT_VERIFIED",
+          "productionStatus": "NOT_VERIFIED",
+          "evidence": []
+        },
+        {
+          "id": "FR-11-AC07",
+          "criterion": "T−60 check and >15min overrun reassignment to next qualified adjacent-zone candidate",
+          "positiveTest": "FR-11-AC07-P",
+          "negativeTest": "FR-11-AC07-N",
+          "mockStatus": "NOT_VERIFIED",
+          "productionStatus": "NOT_VERIFIED",
+          "evidence": []
+        },
+        {
+          "id": "FR-11-AC08",
+          "criterion": "no match escalation and notifications.",
+          "positiveTest": "FR-11-AC08-P",
+          "negativeTest": "FR-11-AC08-N",
+          "mockStatus": "NOT_VERIFIED",
+          "productionStatus": "NOT_VERIFIED",
+          "evidence": []
+        }
+      ],
+      "testDesign": "- [ ] Test all kit profiles including SGW/BMS/analog/PPI/proxy, inactive/expired, overlap/capacity, deterministic score/ties, concurrent bookings, no match, watchdog and cancellation; check reassignment visibility.\n- [ ] Run positive/negative cases with synthetic data and verify persisted cross-actor state, route, light/dark and mobile/desktop behavior where applicable.\n- [ ] Record exact test IDs, run URL, commit, screenshots and failure/retest evidence; no closure from mock screen count.",
+      "productionGate": "- [ ] Event bus, PostGIS, Redis lock, live location, watchdog cron, durable audit and notification delivery; performance certification.\n- [ ] Separate mock acceptance from live integration and client acceptance.",
+      "mockStatus": "OPEN",
+      "productionStatus": "OPEN"
+    },
+    {
+      "id": "GOV",
+      "issue": 36,
+      "url": "https://github.com/operationReact/MechTruth/issues/36",
+      "title": "Commercial neutrality, liability and operational governance",
+      "source": "PRD §§1, 5, 10; BRD §§1–3, 6.",
+      "businessLinks": [
+        "BR-01",
+        "BR-02",
+        "BR-03"
+      ],
+      "screenIds": [
+        "W01",
+        "W02",
+        "W03",
+        "W04",
+        "C12",
+        "C19",
+        "C20",
+        "C31",
+        "D02",
+        "D21",
+        "D22",
+        "D24",
+        "D26"
+      ],
+      "plannedViews": [
+        {
+          "id": "X41",
+          "title": "Conflict-of-interest declaration, random quality audit and incident review",
+          "status": "PLANNED",
+          "delivery": "ROUTE_OR_SUBVIEW_TBD"
+        },
+        {
+          "id": "X42",
+          "title": "Workshop access-denial and dispute resolution",
+          "status": "PLANNED",
+          "delivery": "ROUTE_OR_SUBVIEW_TBD"
+        }
+      ],
+      "baseline": "Independent business model in UI; enforce in billing and operating policies; legacy repair/handover backend requires review.",
+      "criteria": [
+        {
+          "id": "GOV-AC01",
+          "criterion": "No parts sales, referral revenue, vendor rebates, vehicle brokerage or forced workshop",
+          "positiveTest": "GOV-AC01-P",
+          "negativeTest": "GOV-AC01-N",
+          "mockStatus": "NOT_VERIFIED",
+          "productionStatus": "NOT_VERIFIED",
+          "evidence": []
+        },
+        {
+          "id": "GOV-AC02",
+          "criterion": "customer retains choice",
+          "positiveTest": "GOV-AC02-P",
+          "negativeTest": "GOV-AC02-N",
+          "mockStatus": "NOT_VERIFIED",
+          "productionStatus": "NOT_VERIFIED",
+          "evidence": []
+        },
+        {
+          "id": "GOV-AC03",
+          "criterion": "report scope and limitations explicit",
+          "positiveTest": "GOV-AC03-P",
+          "negativeTest": "GOV-AC03-N",
+          "mockStatus": "NOT_VERIFIED",
+          "productionStatus": "NOT_VERIFIED",
+          "evidence": []
+        },
+        {
+          "id": "GOV-AC04",
+          "criterion": "audit complaints, random checks and suspected collusion",
+          "positiveTest": "GOV-AC04-P",
+          "negativeTest": "GOV-AC04-N",
+          "mockStatus": "NOT_VERIFIED",
+          "productionStatus": "NOT_VERIFIED",
+          "evidence": []
+        },
+        {
+          "id": "GOV-AC05",
+          "criterion": "define responsibilities and approval before reuse of old backend",
+          "positiveTest": "GOV-AC05-P",
+          "negativeTest": "GOV-AC05-N",
+          "mockStatus": "NOT_VERIFIED",
+          "productionStatus": "NOT_VERIFIED",
+          "evidence": []
+        },
+        {
+          "id": "GOV-AC06",
+          "criterion": "record unresolved policy decisions.",
+          "positiveTest": "GOV-AC06-P",
+          "negativeTest": "GOV-AC06-N",
+          "mockStatus": "NOT_VERIFIED",
+          "productionStatus": "NOT_VERIFIED",
+          "evidence": []
+        }
+      ],
+      "testDesign": "- [ ] Negative tests for prohibited revenue and workshop steering; simulate access denial, incident, complaint, reviewer separation and audit log.\n- [ ] Record criterion-level evidence with test ID, run URL, commit and screenshot or log.",
+      "productionGate": "- [ ] Approved business policies, role separation, contractual/legal review and audit evidence.",
+      "mockStatus": "OPEN",
+      "productionStatus": "OPEN"
+    },
+    {
+      "id": "ARCH",
+      "issue": 37,
+      "url": "https://github.com/operationReact/MechTruth/issues/37",
+      "title": "Client-aligned architecture and native apps",
+      "source": "TRD §§1–5; architecture deck.",
+      "businessLinks": [
+        "TRD-1",
+        "TRD-2",
+        "TRD-4",
+        "TRD-5"
+      ],
+      "screenIds": [
+        "E01",
+        "E02",
+        "A01",
+        "D01",
+        "C02",
+        "D25",
+        "A08",
+        "A23"
+      ],
+      "plannedViews": [],
+      "baseline": "Web Next.js/React/TS; Android is temporary WebView; Spring Boot legacy; native apps not implemented.",
+      "criteria": [
+        {
+          "id": "ARCH-AC01",
+          "criterion": "Record architecture decision for React Native Android/iOS + Swift/Kotlin bridges",
+          "positiveTest": "ARCH-AC01-P",
+          "negativeTest": "ARCH-AC01-N",
+          "mockStatus": "NOT_VERIFIED",
+          "productionStatus": "NOT_VERIFIED",
+          "evidence": []
+        },
+        {
+          "id": "ARCH-AC02",
+          "criterion": "Next.js React19/TS/Tailwind or obtain documented deviation",
+          "positiveTest": "ARCH-AC02-P",
+          "negativeTest": "ARCH-AC02-N",
+          "mockStatus": "NOT_VERIFIED",
+          "productionStatus": "NOT_VERIFIED",
+          "evidence": []
+        },
+        {
+          "id": "ARCH-AC03",
+          "criterion": "NestJS booking/dispatch and Python3.12 FastAPI OCR/telemetry or approved change",
+          "positiveTest": "ARCH-AC03-P",
+          "negativeTest": "ARCH-AC03-N",
+          "mockStatus": "NOT_VERIFIED",
+          "productionStatus": "NOT_VERIFIED",
+          "evidence": []
+        },
+        {
+          "id": "ARCH-AC04",
+          "criterion": "Postgres16/PostGIS, TimescaleDB, Redis7, Kafka/SQS, S3 Object Lock, CloudFront",
+          "positiveTest": "ARCH-AC04-P",
+          "negativeTest": "ARCH-AC04-N",
+          "mockStatus": "NOT_VERIFIED",
+          "productionStatus": "NOT_VERIFIED",
+          "evidence": []
+        },
+        {
+          "id": "ARCH-AC05",
+          "criterion": "migration/ADR for existing database",
+          "positiveTest": "ARCH-AC05-P",
+          "negativeTest": "ARCH-AC05-N",
+          "mockStatus": "NOT_VERIFIED",
+          "productionStatus": "NOT_VERIFIED",
+          "evidence": []
+        },
+        {
+          "id": "ARCH-AC06",
+          "criterion": "API Gateway/Kong, OAuth/JWT",
+          "positiveTest": "ARCH-AC06-P",
+          "negativeTest": "ARCH-AC06-N",
+          "mockStatus": "NOT_VERIFIED",
+          "productionStatus": "NOT_VERIFIED",
+          "evidence": []
+        },
+        {
+          "id": "ARCH-AC07",
+          "criterion": "define seven core TRD endpoint contracts (onboarding, bookings, reassign, proxy signing, ingest, quote audit, VIN locker)",
+          "positiveTest": "ARCH-AC07-P",
+          "negativeTest": "ARCH-AC07-N",
+          "mockStatus": "NOT_VERIFIED",
+          "productionStatus": "NOT_VERIFIED",
+          "evidence": []
+        },
+        {
+          "id": "ARCH-AC08",
+          "criterion": "preserve private boundaries and backwards compatibility.",
+          "positiveTest": "ARCH-AC08-P",
+          "negativeTest": "ARCH-AC08-N",
+          "mockStatus": "NOT_VERIFIED",
+          "productionStatus": "NOT_VERIFIED",
+          "evidence": []
+        }
+      ],
+      "testDesign": "- [ ] Validate builds on Android/iOS and web, API contract/auth scopes, schema migrations/rollback, queue idempotency, hardware capability/no-unsupported-action and offline sync.\n- [ ] Record criterion-level evidence with test ID, run URL, commit and screenshot or log.",
+      "productionGate": "- [ ] Architecture signoff and actual services, native bridges and infrastructure; no production mock bypass.",
+      "mockStatus": "OPEN",
+      "productionStatus": "OPEN"
+    },
+    {
+      "id": "SEC",
+      "issue": 38,
+      "url": "https://github.com/operationReact/MechTruth/issues/38",
+      "title": "Identity, data protection and evidence retention",
+      "source": "TRD §§2.2, 4, 5, 6.2; BRD §§3.1, 6.",
+      "businessLinks": [
+        "BR-03",
+        "TRD-SEC"
+      ],
+      "screenIds": [
+        "E01",
+        "E02",
+        "C02",
+        "C24",
+        "C30",
+        "C32",
+        "A01",
+        "A23",
+        "D01",
+        "D24",
+        "D25",
+        "F08",
+        "W03"
+      ],
+      "plannedViews": [
+        {
+          "id": "X43",
+          "title": "Privacy consent history, access/export and revocation",
+          "status": "PLANNED",
+          "delivery": "ROUTE_OR_SUBVIEW_TBD"
+        },
+        {
+          "id": "X44",
+          "title": "Security audit and incident detail",
+          "status": "PLANNED",
+          "delivery": "ROUTE_OR_SUBVIEW_TBD"
+        }
+      ],
+      "baseline": "Local role selection and local storage are not security; sample sharing is not scoped production access.",
+      "criteria": [
+        {
+          "id": "SEC-AC01",
+          "criterion": "Require production identity/role and object authorization, customer/advocate/ops/fleet separation",
+          "positiveTest": "SEC-AC01-P",
+          "negativeTest": "SEC-AC01-N",
+          "mockStatus": "NOT_VERIFIED",
+          "productionStatus": "NOT_VERIFIED",
+          "evidence": []
+        },
+        {
+          "id": "SEC-AC02",
+          "criterion": "OTP anti-abuse, encrypted SQLCipher offline store, TLS1.3/AES256, idempotent uploads, WORM evidence/hash chain, GPS/time integrity, share scopes/revocation and audit",
+          "positiveTest": "SEC-AC02-P",
+          "negativeTest": "SEC-AC02-N",
+          "mockStatus": "NOT_VERIFIED",
+          "productionStatus": "NOT_VERIFIED",
+          "evidence": []
+        },
+        {
+          "id": "SEC-AC03",
+          "criterion": "reconcile permanent VIN report history with seven-year telemetry retention",
+          "positiveTest": "SEC-AC03-P",
+          "negativeTest": "SEC-AC03-N",
+          "mockStatus": "NOT_VERIFIED",
+          "productionStatus": "NOT_VERIFIED",
+          "evidence": []
+        },
+        {
+          "id": "SEC-AC04",
+          "criterion": "legal DPDP review",
+          "positiveTest": "SEC-AC04-P",
+          "negativeTest": "SEC-AC04-N",
+          "mockStatus": "NOT_VERIFIED",
+          "productionStatus": "NOT_VERIFIED",
+          "evidence": []
+        },
+        {
+          "id": "SEC-AC05",
+          "criterion": "no real credentials in mock.",
+          "positiveTest": "SEC-AC05-P",
+          "negativeTest": "SEC-AC05-N",
+          "mockStatus": "NOT_VERIFIED",
+          "productionStatus": "NOT_VERIFIED",
+          "evidence": []
+        }
+      ],
+      "testDesign": "- [ ] Cross-tenant/owner/case denial, revoked/expired token/share, tampered media/hash, offline replay, unauthorized access, retention and recovery tests; verify demo auth unavailable in production.\n- [ ] Record criterion-level evidence with test ID, run URL, commit and screenshot or log.",
+      "productionGate": "- [ ] Independent security and privacy review, tested encryption/backup/restore, access log and retention approval.",
+      "mockStatus": "OPEN",
+      "productionStatus": "OPEN"
+    },
+    {
+      "id": "INT",
+      "issue": 39,
+      "url": "https://github.com/operationReact/MechTruth/issues/39",
+      "title": "Integration readiness and failure handling",
+      "source": "TRD §§2, 3, 5; PRD §§7–10.",
+      "businessLinks": [
+        "TRD-5",
+        "TRD-2"
+      ],
+      "screenIds": [
+        "C02",
+        "C04",
+        "C07",
+        "C13",
+        "C16",
+        "C29",
+        "A08",
+        "A14",
+        "A15",
+        "A23",
+        "D18",
+        "D23",
+        "D25",
+        "F04"
+      ],
+      "plannedViews": [
+        {
+          "id": "X45",
+          "title": "Integration failure/retry and operational incident detail",
+          "status": "PLANNED",
+          "delivery": "ROUTE_OR_SUBVIEW_TBD"
+        }
+      ],
+      "baseline": "External provider calls are deliberately disabled.",
+      "criteria": [
+        {
+          "id": "INT-AC01",
+          "criterion": "Maintain provider contracts for Vahan/manual fallback, WhatsApp/OTP, e-sign, Razorpay/Cashfree, map/GPS, OCR, approved OEM references, diagnostic VCI/SGW and object storage",
+          "positiveTest": "INT-AC01-P",
+          "negativeTest": "INT-AC01-N",
+          "mockStatus": "NOT_VERIFIED",
+          "productionStatus": "NOT_VERIFIED",
+          "evidence": []
+        },
+        {
+          "id": "INT-AC02",
+          "criterion": "simulate pending/timeout/retry/unsupported states",
+          "positiveTest": "INT-AC02-P",
+          "negativeTest": "INT-AC02-N",
+          "mockStatus": "NOT_VERIFIED",
+          "productionStatus": "NOT_VERIFIED",
+          "evidence": []
+        },
+        {
+          "id": "INT-AC03",
+          "criterion": "production authenticated webhooks, idempotency, dead-letter/reconciliation, provider health and privacy.",
+          "positiveTest": "INT-AC03-P",
+          "negativeTest": "INT-AC03-N",
+          "mockStatus": "NOT_VERIFIED",
+          "productionStatus": "NOT_VERIFIED",
+          "evidence": []
+        }
+      ],
+      "testDesign": "- [ ] Contract tests for each provider, invalid/duplicate webhook, timeout/retry, revoked permission, unavailable data and provider outage; no sensitive data in logs.\n- [ ] Record criterion-level evidence with test ID, run URL, commit and screenshot or log.",
+      "productionGate": "- [ ] Provider credentials and access approved; sandbox then live integration evidence; no unauthorised diagnostic operations.",
+      "mockStatus": "OPEN",
+      "productionStatus": "OPEN"
+    },
+    {
+      "id": "UX",
+      "issue": 40,
+      "url": "https://github.com/operationReact/MechTruth/issues/40",
+      "title": "All-screen inventory, branding, navigation and visual QA",
+      "source": "User-approved dual-theme/mock directive; PRD §8; TRD §1.",
+      "businessLinks": [
+        "UX"
+      ],
+      "screenIds": [
+        "E01",
+        "E02",
+        "C01",
+        "C02",
+        "C30",
+        "A01",
+        "A24",
+        "D01",
+        "D24",
+        "F08",
+        "W01",
+        "W03",
+        "W04"
+      ],
+      "plannedViews": [
+        {
+          "id": "X46",
+          "title": "Universal loading, empty, error, offline and forbidden states",
+          "status": "PLANNED",
+          "delivery": "ROUTE_OR_SUBVIEW_TBD"
+        },
+        {
+          "id": "X47",
+          "title": "Role switching, session exit and demo reset",
+          "status": "PLANNED",
+          "delivery": "ROUTE_OR_SUBVIEW_TBD"
+        }
+      ],
+      "baseline": "98 route templates; web regression passed; Android v0.1.2 test-script failure unresolved.",
+      "criteria": [
+        {
+          "id": "UX-AC01",
+          "criterion": "All existing and proposed screens linked to requirements",
+          "positiveTest": "UX-AC01-P",
+          "negativeTest": "UX-AC01-N",
+          "mockStatus": "NOT_VERIFIED",
+          "productionStatus": "NOT_VERIFIED",
+          "evidence": []
+        },
+        {
+          "id": "UX-AC02",
+          "criterion": "customer-first welcome, four login forms, optional OTP preview, arbitrary/blank mock login and actor switch",
+          "positiveTest": "UX-AC02-P",
+          "negativeTest": "UX-AC02-N",
+          "mockStatus": "NOT_VERIFIED",
+          "productionStatus": "NOT_VERIFIED",
+          "evidence": []
+        },
+        {
+          "id": "UX-AC03",
+          "criterion": "role-specific destinations",
+          "positiveTest": "UX-AC03-P",
+          "negativeTest": "UX-AC03-N",
+          "mockStatus": "NOT_VERIFIED",
+          "productionStatus": "NOT_VERIFIED",
+          "evidence": []
+        },
+        {
+          "id": "UX-AC04",
+          "criterion": "approved brand assets including launcher, compact mobile and responsive web, light/dark/system, accessible touch/focus/contrast, reduced motion",
+          "positiveTest": "UX-AC04-P",
+          "negativeTest": "UX-AC04-N",
+          "mockStatus": "NOT_VERIFIED",
+          "productionStatus": "NOT_VERIFIED",
+          "evidence": []
+        },
+        {
+          "id": "UX-AC05",
+          "criterion": "no dead ends or false claims",
+          "positiveTest": "UX-AC05-P",
+          "negativeTest": "UX-AC05-N",
+          "mockStatus": "NOT_VERIFIED",
+          "productionStatus": "NOT_VERIFIED",
+          "evidence": []
+        },
+        {
+          "id": "UX-AC06",
+          "criterion": "screen-by-screen screenshots and action inventory",
+          "positiveTest": "UX-AC06-P",
+          "negativeTest": "UX-AC06-N",
+          "mockStatus": "NOT_VERIFIED",
+          "productionStatus": "NOT_VERIFIED",
+          "evidence": []
+        },
+        {
+          "id": "UX-AC07",
+          "criterion": "all mock interactions use synthetic data.",
+          "positiveTest": "UX-AC07-P",
+          "negativeTest": "UX-AC07-N",
+          "mockStatus": "NOT_VERIFIED",
+          "productionStatus": "NOT_VERIFIED",
+          "evidence": []
+        }
+      ],
+      "testDesign": "- [ ] Every route/subview, every actionable control and role in both themes; widths 320/390/1440, overflow and contrast, keyboard, back/resume; compare actual installed Android and iOS renders to approved design; fix failed emulator harness without waiving gate.\n- [ ] Record criterion-level evidence with test ID, run URL, commit and screenshot or log.",
+      "productionGate": "- [ ] Client visual signoff, device matrix, all screens/action tests and no missing CSS/JS or branding.",
+      "mockStatus": "OPEN",
+      "productionStatus": "OPEN"
+    },
+    {
+      "id": "QA",
+      "issue": 41,
+      "url": "https://github.com/operationReact/MechTruth/issues/41",
+      "title": "End-to-end acceptance, SLAs and release controls",
+      "source": "PRD §10; BRD §§1.2, 6; TRD §6.2.",
+      "businessLinks": [
+        "TRD-6",
+        "BR-KPI"
+      ],
+      "screenIds": [
+        "D02",
+        "D13",
+        "D21",
+        "D25",
+        "D26",
+        "C15",
+        "C16",
+        "C17",
+        "A02",
+        "A22",
+        "F01",
+        "F07"
+      ],
+      "plannedViews": [
+        {
+          "id": "X48",
+          "title": "SLA breach, escalation and operational KPI drill-down",
+          "status": "PLANNED",
+          "delivery": "ROUTE_OR_SUBVIEW_TBD"
+        }
+      ],
+      "baseline": "Web/database/catalogue CI green; no production SLA or Android full navigation certification.",
+      "criteria": [
+        {
+          "id": "QA-AC01",
+          "criterion": "Trace 11 FR/13 BR and all TRD clauses",
+          "positiveTest": "QA-AC01-P",
+          "negativeTest": "QA-AC01-N",
+          "mockStatus": "NOT_VERIFIED",
+          "productionStatus": "NOT_VERIFIED",
+          "evidence": []
+        },
+        {
+          "id": "QA-AC02",
+          "criterion": "run all three tracks across actors including corporate",
+          "positiveTest": "QA-AC02-P",
+          "negativeTest": "QA-AC02-N",
+          "mockStatus": "NOT_VERIFIED",
+          "productionStatus": "NOT_VERIFIED",
+          "evidence": []
+        },
+        {
+          "id": "QA-AC03",
+          "criterion": "test report review, approval, rejection, duplicate, privacy and failure cases",
+          "positiveTest": "QA-AC03-P",
+          "negativeTest": "QA-AC03-N",
+          "mockStatus": "NOT_VERIFIED",
+          "productionStatus": "NOT_VERIFIED",
+          "evidence": []
+        },
+        {
+          "id": "QA-AC04",
+          "criterion": "exact evidence per criterion and screen",
+          "positiveTest": "QA-AC04-P",
+          "negativeTest": "QA-AC04-N",
+          "mockStatus": "NOT_VERIFIED",
+          "productionStatus": "NOT_VERIFIED",
+          "evidence": []
+        },
+        {
+          "id": "QA-AC05",
+          "criterion": "measure 120s onboarding, report 90m, audit standard 2h/pro45m, API p95<250ms, dispatch<800ms, peak availability 99.95%",
+          "positiveTest": "QA-AC05-P",
+          "negativeTest": "QA-AC05-N",
+          "mockStatus": "NOT_VERIFIED",
+          "productionStatus": "NOT_VERIFIED",
+          "evidence": []
+        },
+        {
+          "id": "QA-AC06",
+          "criterion": "track NPS≥75, verified savings, conversion/renewal and workload as business targets not guarantees",
+          "positiveTest": "QA-AC06-P",
+          "negativeTest": "QA-AC06-N",
+          "mockStatus": "NOT_VERIFIED",
+          "productionStatus": "NOT_VERIFIED",
+          "evidence": []
+        },
+        {
+          "id": "QA-AC07",
+          "criterion": "document client decisions/waivers",
+          "positiveTest": "QA-AC07-P",
+          "negativeTest": "QA-AC07-N",
+          "mockStatus": "NOT_VERIFIED",
+          "productionStatus": "NOT_VERIFIED",
+          "evidence": []
+        },
+        {
+          "id": "QA-AC08",
+          "criterion": "signed release with approved visual and security gates.",
+          "positiveTest": "QA-AC08-P",
+          "negativeTest": "QA-AC08-N",
+          "mockStatus": "NOT_VERIFIED",
+          "productionStatus": "NOT_VERIFIED",
+          "evidence": []
+        }
+      ],
+      "testDesign": "- [ ] Positive/negative journey matrix, automated API/integration/load/failover, accessibility and emulator/device tests; each accepted criterion has actual evidence artifact and commit; unresolved requirement blocks release.\n- [ ] Record criterion-level evidence with test ID, run URL, commit and screenshot or log.",
+      "productionGate": "- [ ] Client acceptance, production observability, recovery and performance tests, security sign-off; no synthetic metrics presented as real.",
+      "mockStatus": "OPEN",
+      "productionStatus": "OPEN"
+    }
+  ],
+  "businessRequirements": [
+    {
+      "id": "BR-01",
+      "tickets": [
+        36
+      ],
+      "status": "OPEN"
+    },
+    {
+      "id": "BR-02",
+      "tickets": [
+        30,
+        36
+      ],
+      "status": "OPEN"
+    },
+    {
+      "id": "BR-03",
+      "tickets": [
+        27,
+        33,
+        36,
+        38
+      ],
+      "status": "OPEN"
+    },
+    {
+      "id": "BR-04",
+      "tickets": [
+        26
+      ],
+      "status": "OPEN"
+    },
+    {
+      "id": "BR-05",
+      "tickets": [
+        27,
+        28
+      ],
+      "status": "OPEN"
+    },
+    {
+      "id": "BR-06",
+      "tickets": [
+        29
+      ],
+      "status": "OPEN"
+    },
+    {
+      "id": "BR-07",
+      "tickets": [
+        30
+      ],
+      "status": "OPEN"
+    },
+    {
+      "id": "BR-08",
+      "tickets": [
+        31
+      ],
+      "status": "OPEN"
+    },
+    {
+      "id": "BR-09",
+      "tickets": [
+        25
+      ],
+      "status": "OPEN"
+    },
+    {
+      "id": "BR-10",
+      "tickets": [
+        33
+      ],
+      "status": "OPEN"
+    },
+    {
+      "id": "BR-11",
+      "tickets": [
+        32
+      ],
+      "status": "OPEN"
+    },
+    {
+      "id": "BR-12",
+      "tickets": [
+        35
+      ],
+      "status": "OPEN"
+    },
+    {
+      "id": "BR-13",
+      "tickets": [
+        34
+      ],
+      "status": "OPEN"
+    }
+  ],
+  "technicalClauses": [
+    {
+      "id": "TRD-1.1",
+      "title": "Architecture topology and edge/cloud boundaries",
+      "tickets": [
+        37,
+        38,
+        39
+      ],
+      "status": "OPEN"
+    },
+    {
+      "id": "TRD-1.2",
+      "title": "Approved stack: web/mobile/backend/auth/storage/DB",
+      "tickets": [
+        37
+      ],
+      "status": "OPEN"
+    },
+    {
+      "id": "TRD-2.1",
+      "title": "Mixed-era diagnostic devices, protocols and OEM authorization",
+      "tickets": [
+        26,
+        31,
+        37,
+        39
+      ],
+      "status": "OPEN"
+    },
+    {
+      "id": "TRD-2.2",
+      "title": "Offline encrypted storage, idempotent sync and guided evidence gates",
+      "tickets": [
+        27,
+        37,
+        38
+      ],
+      "status": "OPEN"
+    },
+    {
+      "id": "TRD-3.1",
+      "title": "Multimodal diagnostic/OCR ingestion pipeline",
+      "tickets": [
+        26,
+        27,
+        29,
+        37
+      ],
+      "status": "OPEN"
+    },
+    {
+      "id": "TRD-3.2",
+      "title": "OCR fields, VIN OEM matching, fault isolation and triage",
+      "tickets": [
+        26,
+        28,
+        29
+      ],
+      "status": "OPEN"
+    },
+    {
+      "id": "TRD-4.1",
+      "title": "Relational/time-series model and entity relationships",
+      "tickets": [
+        37,
+        38
+      ],
+      "status": "OPEN"
+    },
+    {
+      "id": "TRD-4.2",
+      "title": "Vehicle/advocate/booking/report/telemetry definitions, indexes and retention",
+      "tickets": [
+        33,
+        35,
+        37,
+        38
+      ],
+      "status": "OPEN"
+    },
+    {
+      "id": "TRD-5.1-A",
+      "title": "POST /v1/onboarding/session",
+      "tickets": [
+        25,
+        33,
+        37,
+        38
+      ],
+      "status": "OPEN"
+    },
+    {
+      "id": "TRD-5.1-B",
+      "title": "POST /v1/bookings",
+      "tickets": [
+        25,
+        32,
+        35,
+        37
+      ],
+      "status": "OPEN"
+    },
+    {
+      "id": "TRD-5.1-C",
+      "title": "POST /v1/dispatch/{id}/reassign",
+      "tickets": [
+        35,
+        37
+      ],
+      "status": "OPEN"
+    },
+    {
+      "id": "TRD-5.1-D",
+      "title": "POST /v1/proxy-mandates/sign",
+      "tickets": [
+        30,
+        37,
+        38
+      ],
+      "status": "OPEN"
+    },
+    {
+      "id": "TRD-5.1-E",
+      "title": "POST /v1/diagnostics/{id}/ingest",
+      "tickets": [
+        26,
+        27,
+        37,
+        38
+      ],
+      "status": "OPEN"
+    },
+    {
+      "id": "TRD-5.1-F",
+      "title": "POST /v1/quotes/audit",
+      "tickets": [
+        29,
+        37
+      ],
+      "status": "OPEN"
+    },
+    {
+      "id": "TRD-5.1-G",
+      "title": "GET /v1/vins/{vin}/locker",
+      "tickets": [
+        33,
+        37,
+        38
+      ],
+      "status": "OPEN"
+    },
+    {
+      "id": "TRD-5.1-H",
+      "title": "Assignment event, payload and SLA guards",
+      "tickets": [
+        35,
+        37
+      ],
+      "status": "OPEN"
+    },
+    {
+      "id": "TRD-5.2-A",
+      "title": "Vahan registry and manual fallback",
+      "tickets": [
+        25,
+        33,
+        39
+      ],
+      "status": "OPEN"
+    },
+    {
+      "id": "TRD-5.2-B",
+      "title": "WhatsApp webhooks, intake, reminders and report delivery",
+      "tickets": [
+        25,
+        32,
+        35,
+        39
+      ],
+      "status": "OPEN"
+    },
+    {
+      "id": "TRD-5.2-C",
+      "title": "OTP-authenticated e-sign and PDF stamping",
+      "tickets": [
+        30,
+        33,
+        38,
+        39
+      ],
+      "status": "OPEN"
+    },
+    {
+      "id": "TRD-5.2-D",
+      "title": "Payment, credit, autopay and reconciliation",
+      "tickets": [
+        25,
+        34,
+        39
+      ],
+      "status": "OPEN"
+    },
+    {
+      "id": "TRD-6.1-A",
+      "title": "Skill/zone/priority extraction and hard constraints",
+      "tickets": [
+        26,
+        32,
+        35
+      ],
+      "status": "OPEN"
+    },
+    {
+      "id": "TRD-6.1-B",
+      "title": "Weighted scoring, atomic lock, reserve and capacity",
+      "tickets": [
+        32,
+        35,
+        37
+      ],
+      "status": "OPEN"
+    },
+    {
+      "id": "TRD-6.1-C",
+      "title": "Handoff, T-60 watchdog, overrun and reassignment",
+      "tickets": [
+        35,
+        39,
+        41
+      ],
+      "status": "OPEN"
+    },
+    {
+      "id": "TRD-6.2-A",
+      "title": "API and assignment latency targets",
+      "tickets": [
+        37,
+        41
+      ],
+      "status": "OPEN"
+    },
+    {
+      "id": "TRD-6.2-B",
+      "title": "Quote SLA and advocate review time",
+      "tickets": [
+        29,
+        34,
+        41
+      ],
+      "status": "OPEN"
+    },
+    {
+      "id": "TRD-6.2-C",
+      "title": "Peak availability and recovery",
+      "tickets": [
+        37,
+        38,
+        41
+      ],
+      "status": "OPEN"
+    },
+    {
+      "id": "TRD-6.2-D",
+      "title": "Data protection, encryption and consent",
+      "tickets": [
+        38,
+        41
+      ],
+      "status": "OPEN"
+    },
+    {
+      "id": "TRD-6.2-E",
+      "title": "Evidence integrity, anti-fraud and hash verification",
+      "tickets": [
+        27,
+        36,
+        38,
+        41
+      ],
+      "status": "OPEN"
+    }
+  ],
+  "existingScreens": [
+    {
+      "id": "C01",
+      "title": "Home",
+      "route": "/app",
+      "phase": "P1",
+      "status": "TEMPLATE_EXISTS_UNCERTIFIED",
+      "requirements": [
+        "FR-1",
+        "UX"
+      ],
+      "tickets": [
+        25,
+        40
+      ],
+      "testIds": [
+        "C01-NAV",
+        "C01-ACT",
+        "C01-STATE",
+        "C01-VIS",
+        "C01-A11Y"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "C02",
+      "title": "Phone/OTP",
+      "route": "/app/auth",
+      "phase": "P1",
+      "status": "TEMPLATE_EXISTS_UNCERTIFIED",
+      "requirements": [
+        "FR-9",
+        "ARCH",
+        "SEC",
+        "INT",
+        "UX"
+      ],
+      "tickets": [
+        33,
+        37,
+        38,
+        39,
+        40
+      ],
+      "testIds": [
+        "C02-NAV",
+        "C02-ACT",
+        "C02-STATE",
+        "C02-VIS",
+        "C02-A11Y"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "C03",
+      "title": "My Garage",
+      "route": "/app/garage",
+      "phase": "P1",
+      "status": "TEMPLATE_EXISTS_UNCERTIFIED",
+      "requirements": [
+        "FR-9"
+      ],
+      "tickets": [
+        33
+      ],
+      "testIds": [
+        "C03-NAV",
+        "C03-ACT",
+        "C03-STATE",
+        "C03-VIS",
+        "C03-A11Y"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "C04",
+      "title": "Add vehicle",
+      "route": "/app/garage/add",
+      "phase": "P1",
+      "status": "TEMPLATE_EXISTS_UNCERTIFIED",
+      "requirements": [
+        "FR-1",
+        "FR-9",
+        "INT"
+      ],
+      "tickets": [
+        25,
+        33,
+        39
+      ],
+      "testIds": [
+        "C04-NAV",
+        "C04-ACT",
+        "C04-STATE",
+        "C04-VIS",
+        "C04-A11Y"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "C05",
+      "title": "Vehicle profile",
+      "route": "/app/garage/:vehicleId",
+      "phase": "P1",
+      "status": "TEMPLATE_EXISTS_UNCERTIFIED",
+      "requirements": [
+        "FR-1",
+        "FR-9"
+      ],
+      "tickets": [
+        25,
+        33
+      ],
+      "testIds": [
+        "C05-NAV",
+        "C05-ACT",
+        "C05-STATE",
+        "C05-VIS",
+        "C05-A11Y"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "C06",
+      "title": "Fault Check",
+      "route": "/app/book/fault",
+      "phase": "P2",
+      "status": "TEMPLATE_EXISTS_UNCERTIFIED",
+      "requirements": [
+        "FR-1",
+        "FR-8"
+      ],
+      "tickets": [
+        25,
+        32
+      ],
+      "testIds": [
+        "C06-NAV",
+        "C06-ACT",
+        "C06-STATE",
+        "C06-VIS",
+        "C06-A11Y"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "C07",
+      "title": "Quote Audit",
+      "route": "/app/book/audit",
+      "phase": "P2",
+      "status": "TEMPLATE_EXISTS_UNCERTIFIED",
+      "requirements": [
+        "FR-1",
+        "FR-5",
+        "INT"
+      ],
+      "tickets": [
+        25,
+        29,
+        39
+      ],
+      "testIds": [
+        "C07-NAV",
+        "C07-ACT",
+        "C07-STATE",
+        "C07-VIS",
+        "C07-A11Y"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "C08",
+      "title": "Used-Car PPI",
+      "route": "/app/book/ppi",
+      "phase": "P2",
+      "status": "TEMPLATE_EXISTS_UNCERTIFIED",
+      "requirements": [
+        "FR-1",
+        "FR-7",
+        "FR-8"
+      ],
+      "tickets": [
+        25,
+        31,
+        32
+      ],
+      "testIds": [
+        "C08-NAV",
+        "C08-ACT",
+        "C08-STATE",
+        "C08-VIS",
+        "C08-A11Y"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "C09",
+      "title": "Service location",
+      "route": "/app/book/location",
+      "phase": "P2",
+      "status": "TEMPLATE_EXISTS_UNCERTIFIED",
+      "requirements": [
+        "FR-1",
+        "FR-6",
+        "FR-8"
+      ],
+      "tickets": [
+        25,
+        30,
+        32
+      ],
+      "testIds": [
+        "C09-NAV",
+        "C09-ACT",
+        "C09-STATE",
+        "C09-VIS",
+        "C09-A11Y"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "C10",
+      "title": "Smart scheduling",
+      "route": "/app/book/schedule",
+      "phase": "P2",
+      "status": "TEMPLATE_EXISTS_UNCERTIFIED",
+      "requirements": [
+        "FR-7",
+        "FR-8"
+      ],
+      "tickets": [
+        31,
+        32
+      ],
+      "testIds": [
+        "C10-NAV",
+        "C10-ACT",
+        "C10-STATE",
+        "C10-VIS",
+        "C10-A11Y"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "C11",
+      "title": "Booking review",
+      "route": "/app/book/review",
+      "phase": "P2",
+      "status": "TEMPLATE_EXISTS_UNCERTIFIED",
+      "requirements": [
+        "FR-1",
+        "FR-8"
+      ],
+      "tickets": [
+        25,
+        32
+      ],
+      "testIds": [
+        "C11-NAV",
+        "C11-ACT",
+        "C11-STATE",
+        "C11-VIS",
+        "C11-A11Y"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "C12",
+      "title": "Proxy mandate",
+      "route": "/app/book/proxy",
+      "phase": "P2",
+      "status": "TEMPLATE_EXISTS_UNCERTIFIED",
+      "requirements": [
+        "FR-6",
+        "FR-9",
+        "GOV"
+      ],
+      "tickets": [
+        30,
+        33,
+        36
+      ],
+      "testIds": [
+        "C12-NAV",
+        "C12-ACT",
+        "C12-STATE",
+        "C12-VIS",
+        "C12-A11Y"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "C13",
+      "title": "Payment",
+      "route": "/app/book/payment",
+      "phase": "P2",
+      "status": "TEMPLATE_EXISTS_UNCERTIFIED",
+      "requirements": [
+        "FR-1",
+        "INT"
+      ],
+      "tickets": [
+        25,
+        39
+      ],
+      "testIds": [
+        "C13-NAV",
+        "C13-ACT",
+        "C13-STATE",
+        "C13-VIS",
+        "C13-A11Y"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "C14",
+      "title": "Confirmation",
+      "route": "/app/book/confirmation/:bookingId",
+      "phase": "P2",
+      "status": "TEMPLATE_EXISTS_UNCERTIFIED",
+      "requirements": [
+        "FR-1",
+        "FR-8",
+        "FR-11"
+      ],
+      "tickets": [
+        25,
+        32,
+        35
+      ],
+      "testIds": [
+        "C14-NAV",
+        "C14-ACT",
+        "C14-STATE",
+        "C14-VIS",
+        "C14-A11Y"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "C15",
+      "title": "My bookings",
+      "route": "/app/activity",
+      "phase": "P2",
+      "status": "TEMPLATE_EXISTS_UNCERTIFIED",
+      "requirements": [
+        "FR-1",
+        "FR-11",
+        "QA"
+      ],
+      "tickets": [
+        25,
+        35,
+        41
+      ],
+      "testIds": [
+        "C15-NAV",
+        "C15-ACT",
+        "C15-STATE",
+        "C15-VIS",
+        "C15-A11Y"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "C16",
+      "title": "Live service tracking",
+      "route": "/app/activity/:bookingId",
+      "phase": "P2",
+      "status": "TEMPLATE_EXISTS_UNCERTIFIED",
+      "requirements": [
+        "FR-4",
+        "FR-6",
+        "FR-8",
+        "FR-11",
+        "INT",
+        "QA"
+      ],
+      "tickets": [
+        28,
+        30,
+        32,
+        35,
+        39,
+        41
+      ],
+      "testIds": [
+        "C16-NAV",
+        "C16-ACT",
+        "C16-STATE",
+        "C16-VIS",
+        "C16-A11Y"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "C17",
+      "title": "Visual Truth Report",
+      "route": "/app/reports/:reportId",
+      "phase": "P3",
+      "status": "TEMPLATE_EXISTS_UNCERTIFIED",
+      "requirements": [
+        "FR-4",
+        "FR-7",
+        "QA"
+      ],
+      "tickets": [
+        28,
+        31,
+        41
+      ],
+      "testIds": [
+        "C17-NAV",
+        "C17-ACT",
+        "C17-STATE",
+        "C17-VIS",
+        "C17-A11Y"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "C18",
+      "title": "Finding detail",
+      "route": "/app/reports/:reportId/findings/:findingId",
+      "phase": "P3",
+      "status": "TEMPLATE_EXISTS_UNCERTIFIED",
+      "requirements": [
+        "FR-3",
+        "FR-4",
+        "FR-7"
+      ],
+      "tickets": [
+        27,
+        28,
+        31
+      ],
+      "testIds": [
+        "C18-NAV",
+        "C18-ACT",
+        "C18-STATE",
+        "C18-VIS",
+        "C18-A11Y"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "C19",
+      "title": "Audited quotation",
+      "route": "/app/quotes/:quoteId",
+      "phase": "P3",
+      "status": "TEMPLATE_EXISTS_UNCERTIFIED",
+      "requirements": [
+        "FR-5",
+        "FR-6",
+        "GOV"
+      ],
+      "tickets": [
+        29,
+        30,
+        36
+      ],
+      "testIds": [
+        "C19-NAV",
+        "C19-ACT",
+        "C19-STATE",
+        "C19-VIS",
+        "C19-A11Y"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "C20",
+      "title": "Repair authorization",
+      "route": "/app/quotes/:quoteId/decision",
+      "phase": "P3",
+      "status": "TEMPLATE_EXISTS_UNCERTIFIED",
+      "requirements": [
+        "FR-5",
+        "FR-6",
+        "GOV"
+      ],
+      "tickets": [
+        29,
+        30,
+        36
+      ],
+      "testIds": [
+        "C20-NAV",
+        "C20-ACT",
+        "C20-STATE",
+        "C20-VIS",
+        "C20-A11Y"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "C21",
+      "title": "PPI dossier",
+      "route": "/app/ppi/:reportId",
+      "phase": "P3",
+      "status": "TEMPLATE_EXISTS_UNCERTIFIED",
+      "requirements": [
+        "FR-4",
+        "FR-7",
+        "FR-10"
+      ],
+      "tickets": [
+        28,
+        31,
+        34
+      ],
+      "testIds": [
+        "C21-NAV",
+        "C21-ACT",
+        "C21-STATE",
+        "C21-VIS",
+        "C21-A11Y"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "C22",
+      "title": "VIN Health Locker",
+      "route": "/app/garage/:vehicleId/locker",
+      "phase": "P3",
+      "status": "TEMPLATE_EXISTS_UNCERTIFIED",
+      "requirements": [
+        "FR-4",
+        "FR-9"
+      ],
+      "tickets": [
+        28,
+        33
+      ],
+      "testIds": [
+        "C22-NAV",
+        "C22-ACT",
+        "C22-STATE",
+        "C22-VIS",
+        "C22-A11Y"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "C23",
+      "title": "Document viewer",
+      "route": "/app/documents/:documentId",
+      "phase": "P3",
+      "status": "TEMPLATE_EXISTS_UNCERTIFIED",
+      "requirements": [
+        "FR-4",
+        "FR-5",
+        "FR-9"
+      ],
+      "tickets": [
+        28,
+        29,
+        33
+      ],
+      "testIds": [
+        "C23-NAV",
+        "C23-ACT",
+        "C23-STATE",
+        "C23-VIS",
+        "C23-A11Y"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "C24",
+      "title": "Share/export",
+      "route": "/app/garage/:vehicleId/share",
+      "phase": "P3",
+      "status": "TEMPLATE_EXISTS_UNCERTIFIED",
+      "requirements": [
+        "FR-9",
+        "SEC"
+      ],
+      "tickets": [
+        33,
+        38
+      ],
+      "testIds": [
+        "C24-NAV",
+        "C24-ACT",
+        "C24-STATE",
+        "C24-VIS",
+        "C24-A11Y"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "C25",
+      "title": "Ownership Shield plans",
+      "route": "/app/shield/plans",
+      "phase": "P4",
+      "status": "TEMPLATE_EXISTS_UNCERTIFIED",
+      "requirements": [
+        "FR-10"
+      ],
+      "tickets": [
+        34
+      ],
+      "testIds": [
+        "C25-NAV",
+        "C25-ACT",
+        "C25-STATE",
+        "C25-VIS",
+        "C25-A11Y"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "C26",
+      "title": "My membership",
+      "route": "/app/shield",
+      "phase": "P4",
+      "status": "TEMPLATE_EXISTS_UNCERTIFIED",
+      "requirements": [
+        "FR-10"
+      ],
+      "tickets": [
+        34
+      ],
+      "testIds": [
+        "C26-NAV",
+        "C26-ACT",
+        "C26-STATE",
+        "C26-VIS",
+        "C26-A11Y"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "C27",
+      "title": "Billing/renewals",
+      "route": "/app/shield/billing",
+      "phase": "P4",
+      "status": "TEMPLATE_EXISTS_UNCERTIFIED",
+      "requirements": [
+        "FR-10"
+      ],
+      "tickets": [
+        34
+      ],
+      "testIds": [
+        "C27-NAV",
+        "C27-ACT",
+        "C27-STATE",
+        "C27-VIS",
+        "C27-A11Y"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "C28",
+      "title": "Maintenance intelligence",
+      "route": "/app/garage/:vehicleId/maintenance",
+      "phase": "P4",
+      "status": "TEMPLATE_EXISTS_UNCERTIFIED",
+      "requirements": [
+        "FR-9",
+        "FR-10"
+      ],
+      "tickets": [
+        33,
+        34
+      ],
+      "testIds": [
+        "C28-NAV",
+        "C28-ACT",
+        "C28-STATE",
+        "C28-VIS",
+        "C28-A11Y"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "C29",
+      "title": "Notifications",
+      "route": "/app/notifications",
+      "phase": "P4",
+      "status": "TEMPLATE_EXISTS_UNCERTIFIED",
+      "requirements": [
+        "FR-9",
+        "FR-10",
+        "FR-11",
+        "INT"
+      ],
+      "tickets": [
+        33,
+        34,
+        35,
+        39
+      ],
+      "testIds": [
+        "C29-NAV",
+        "C29-ACT",
+        "C29-STATE",
+        "C29-VIS",
+        "C29-A11Y"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "C30",
+      "title": "Account",
+      "route": "/app/account",
+      "phase": "P4",
+      "status": "TEMPLATE_EXISTS_UNCERTIFIED",
+      "requirements": [
+        "FR-9",
+        "SEC",
+        "UX"
+      ],
+      "tickets": [
+        33,
+        38,
+        40
+      ],
+      "testIds": [
+        "C30-NAV",
+        "C30-ACT",
+        "C30-STATE",
+        "C30-VIS",
+        "C30-A11Y"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "C31",
+      "title": "Support",
+      "route": "/app/support",
+      "phase": "P4",
+      "status": "TEMPLATE_EXISTS_UNCERTIFIED",
+      "requirements": [
+        "GOV"
+      ],
+      "tickets": [
+        36
+      ],
+      "testIds": [
+        "C31-NAV",
+        "C31-ACT",
+        "C31-STATE",
+        "C31-VIS",
+        "C31-A11Y"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "C32",
+      "title": "Privacy/consent",
+      "route": "/app/account/privacy",
+      "phase": "P4",
+      "status": "TEMPLATE_EXISTS_UNCERTIFIED",
+      "requirements": [
+        "FR-9",
+        "SEC"
+      ],
+      "tickets": [
+        33,
+        38
+      ],
+      "testIds": [
+        "C32-NAV",
+        "C32-ACT",
+        "C32-STATE",
+        "C32-VIS",
+        "C32-A11Y"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "A01",
+      "title": "Advocate access",
+      "route": "/advocate/login",
+      "phase": "P5",
+      "status": "TEMPLATE_EXISTS_UNCERTIFIED",
+      "requirements": [
+        "ARCH",
+        "SEC",
+        "UX"
+      ],
+      "tickets": [
+        37,
+        38,
+        40
+      ],
+      "testIds": [
+        "A01-NAV",
+        "A01-ACT",
+        "A01-STATE",
+        "A01-VIS",
+        "A01-A11Y"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "A02",
+      "title": "Today",
+      "route": "/advocate",
+      "phase": "P5",
+      "status": "TEMPLATE_EXISTS_UNCERTIFIED",
+      "requirements": [
+        "FR-11",
+        "QA"
+      ],
+      "tickets": [
+        35,
+        41
+      ],
+      "testIds": [
+        "A02-NAV",
+        "A02-ACT",
+        "A02-STATE",
+        "A02-VIS",
+        "A02-A11Y"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "A03",
+      "title": "Assignments",
+      "route": "/advocate/jobs",
+      "phase": "P5",
+      "status": "TEMPLATE_EXISTS_UNCERTIFIED",
+      "requirements": [
+        "FR-11"
+      ],
+      "tickets": [
+        35
+      ],
+      "testIds": [
+        "A03-NAV",
+        "A03-ACT",
+        "A03-STATE",
+        "A03-VIS",
+        "A03-A11Y"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "A04",
+      "title": "Assignment detail",
+      "route": "/advocate/jobs/:bookingId",
+      "phase": "P5",
+      "status": "TEMPLATE_EXISTS_UNCERTIFIED",
+      "requirements": [
+        "FR-2",
+        "FR-6",
+        "FR-11"
+      ],
+      "tickets": [
+        26,
+        30,
+        35
+      ],
+      "testIds": [
+        "A04-NAV",
+        "A04-ACT",
+        "A04-STATE",
+        "A04-VIS",
+        "A04-A11Y"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "A05",
+      "title": "Navigation/check-in",
+      "route": "/advocate/jobs/:bookingId/check-in",
+      "phase": "P5",
+      "status": "TEMPLATE_EXISTS_UNCERTIFIED",
+      "requirements": [
+        "FR-3",
+        "FR-6",
+        "FR-11"
+      ],
+      "tickets": [
+        27,
+        30,
+        35
+      ],
+      "testIds": [
+        "A05-NAV",
+        "A05-ACT",
+        "A05-STATE",
+        "A05-VIS",
+        "A05-A11Y"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "A06",
+      "title": "Vehicle baseline",
+      "route": "/advocate/jobs/:bookingId/baseline",
+      "phase": "P5",
+      "status": "TEMPLATE_EXISTS_UNCERTIFIED",
+      "requirements": [
+        "FR-2",
+        "FR-3",
+        "FR-6"
+      ],
+      "tickets": [
+        26,
+        27,
+        30
+      ],
+      "testIds": [
+        "A06-NAV",
+        "A06-ACT",
+        "A06-STATE",
+        "A06-VIS",
+        "A06-A11Y"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "A07",
+      "title": "Inspection checklist",
+      "route": "/advocate/jobs/:bookingId/checklist",
+      "phase": "P5",
+      "status": "TEMPLATE_EXISTS_UNCERTIFIED",
+      "requirements": [
+        "FR-2",
+        "FR-7"
+      ],
+      "tickets": [
+        26,
+        31
+      ],
+      "testIds": [
+        "A07-NAV",
+        "A07-ACT",
+        "A07-STATE",
+        "A07-VIS",
+        "A07-A11Y"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "A08",
+      "title": "Diagnostic connection",
+      "route": "/advocate/jobs/:bookingId/device",
+      "phase": "P5",
+      "status": "TEMPLATE_EXISTS_UNCERTIFIED",
+      "requirements": [
+        "FR-2",
+        "ARCH",
+        "INT"
+      ],
+      "tickets": [
+        26,
+        37,
+        39
+      ],
+      "testIds": [
+        "A08-NAV",
+        "A08-ACT",
+        "A08-STATE",
+        "A08-VIS",
+        "A08-A11Y"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "A09",
+      "title": "Live telemetry",
+      "route": "/advocate/jobs/:bookingId/telemetry",
+      "phase": "P5",
+      "status": "TEMPLATE_EXISTS_UNCERTIFIED",
+      "requirements": [
+        "FR-2",
+        "FR-7"
+      ],
+      "tickets": [
+        26,
+        31
+      ],
+      "testIds": [
+        "A09-NAV",
+        "A09-ACT",
+        "A09-STATE",
+        "A09-VIS",
+        "A09-A11Y"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "A10",
+      "title": "Analog measurements",
+      "route": "/advocate/jobs/:bookingId/measurements",
+      "phase": "P5",
+      "status": "TEMPLATE_EXISTS_UNCERTIFIED",
+      "requirements": [
+        "FR-2",
+        "FR-7"
+      ],
+      "tickets": [
+        26,
+        31
+      ],
+      "testIds": [
+        "A10-NAV",
+        "A10-ACT",
+        "A10-STATE",
+        "A10-VIS",
+        "A10-A11Y"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "A11",
+      "title": "Evidence capture",
+      "route": "/advocate/jobs/:bookingId/capture",
+      "phase": "P5",
+      "status": "TEMPLATE_EXISTS_UNCERTIFIED",
+      "requirements": [
+        "FR-3",
+        "FR-7"
+      ],
+      "tickets": [
+        27,
+        31
+      ],
+      "testIds": [
+        "A11-NAV",
+        "A11-ACT",
+        "A11-STATE",
+        "A11-VIS",
+        "A11-A11Y"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "A12",
+      "title": "Evidence library",
+      "route": "/advocate/jobs/:bookingId/evidence",
+      "phase": "P5",
+      "status": "TEMPLATE_EXISTS_UNCERTIFIED",
+      "requirements": [
+        "FR-3"
+      ],
+      "tickets": [
+        27
+      ],
+      "testIds": [
+        "A12-NAV",
+        "A12-ACT",
+        "A12-STATE",
+        "A12-VIS",
+        "A12-A11Y"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "A13",
+      "title": "Finding editor",
+      "route": "/advocate/jobs/:bookingId/findings/:findingId",
+      "phase": "P5",
+      "status": "TEMPLATE_EXISTS_UNCERTIFIED",
+      "requirements": [
+        "FR-2",
+        "FR-3",
+        "FR-4",
+        "FR-7"
+      ],
+      "tickets": [
+        26,
+        27,
+        28,
+        31
+      ],
+      "testIds": [
+        "A13-NAV",
+        "A13-ACT",
+        "A13-STATE",
+        "A13-VIS",
+        "A13-A11Y"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "A14",
+      "title": "OCR review",
+      "route": "/advocate/jobs/:bookingId/ocr",
+      "phase": "P6",
+      "status": "TEMPLATE_EXISTS_UNCERTIFIED",
+      "requirements": [
+        "FR-5",
+        "INT"
+      ],
+      "tickets": [
+        29,
+        39
+      ],
+      "testIds": [
+        "A14-NAV",
+        "A14-ACT",
+        "A14-STATE",
+        "A14-VIS",
+        "A14-A11Y"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "A15",
+      "title": "OEM matching",
+      "route": "/advocate/jobs/:bookingId/benchmarks",
+      "phase": "P6",
+      "status": "TEMPLATE_EXISTS_UNCERTIFIED",
+      "requirements": [
+        "FR-5",
+        "INT"
+      ],
+      "tickets": [
+        29,
+        39
+      ],
+      "testIds": [
+        "A15-NAV",
+        "A15-ACT",
+        "A15-STATE",
+        "A15-VIS",
+        "A15-A11Y"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "A16",
+      "title": "Audit workspace",
+      "route": "/advocate/jobs/:bookingId/audit",
+      "phase": "P6",
+      "status": "TEMPLATE_EXISTS_UNCERTIFIED",
+      "requirements": [
+        "FR-5"
+      ],
+      "tickets": [
+        29
+      ],
+      "testIds": [
+        "A16-NAV",
+        "A16-ACT",
+        "A16-STATE",
+        "A16-VIS",
+        "A16-A11Y"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "A17",
+      "title": "Proxy verification",
+      "route": "/advocate/jobs/:bookingId/mandate",
+      "phase": "P6",
+      "status": "TEMPLATE_EXISTS_UNCERTIFIED",
+      "requirements": [
+        "FR-6"
+      ],
+      "tickets": [
+        30
+      ],
+      "testIds": [
+        "A17-NAV",
+        "A17-ACT",
+        "A17-STATE",
+        "A17-VIS",
+        "A17-A11Y"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "A18",
+      "title": "Negotiation",
+      "route": "/advocate/jobs/:bookingId/negotiation",
+      "phase": "P6",
+      "status": "TEMPLATE_EXISTS_UNCERTIFIED",
+      "requirements": [
+        "FR-5",
+        "FR-6"
+      ],
+      "tickets": [
+        29,
+        30
+      ],
+      "testIds": [
+        "A18-NAV",
+        "A18-ACT",
+        "A18-STATE",
+        "A18-VIS",
+        "A18-A11Y"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "A19",
+      "title": "Additional work",
+      "route": "/advocate/jobs/:bookingId/changes",
+      "phase": "P6",
+      "status": "TEMPLATE_EXISTS_UNCERTIFIED",
+      "requirements": [
+        "FR-6"
+      ],
+      "tickets": [
+        30
+      ],
+      "testIds": [
+        "A19-NAV",
+        "A19-ACT",
+        "A19-STATE",
+        "A19-VIS",
+        "A19-A11Y"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "A20",
+      "title": "Post-repair verification",
+      "route": "/advocate/jobs/:bookingId/verification",
+      "phase": "P6",
+      "status": "TEMPLATE_EXISTS_UNCERTIFIED",
+      "requirements": [
+        "FR-6"
+      ],
+      "tickets": [
+        30
+      ],
+      "testIds": [
+        "A20-NAV",
+        "A20-ACT",
+        "A20-STATE",
+        "A20-VIS",
+        "A20-A11Y"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "A21",
+      "title": "PPI workspace",
+      "route": "/advocate/jobs/:bookingId/ppi",
+      "phase": "P6",
+      "status": "TEMPLATE_EXISTS_UNCERTIFIED",
+      "requirements": [
+        "FR-7"
+      ],
+      "tickets": [
+        31
+      ],
+      "testIds": [
+        "A21-NAV",
+        "A21-ACT",
+        "A21-STATE",
+        "A21-VIS",
+        "A21-A11Y"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "A22",
+      "title": "Report builder",
+      "route": "/advocate/jobs/:bookingId/report",
+      "phase": "P6",
+      "status": "TEMPLATE_EXISTS_UNCERTIFIED",
+      "requirements": [
+        "FR-3",
+        "FR-4",
+        "FR-6",
+        "FR-7",
+        "QA"
+      ],
+      "tickets": [
+        27,
+        28,
+        30,
+        31,
+        41
+      ],
+      "testIds": [
+        "A22-NAV",
+        "A22-ACT",
+        "A22-STATE",
+        "A22-VIS",
+        "A22-A11Y"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "A23",
+      "title": "Offline sync",
+      "route": "/advocate/sync",
+      "phase": "P6",
+      "status": "TEMPLATE_EXISTS_UNCERTIFIED",
+      "requirements": [
+        "FR-3",
+        "ARCH",
+        "SEC",
+        "INT"
+      ],
+      "tickets": [
+        27,
+        37,
+        38,
+        39
+      ],
+      "testIds": [
+        "A23-NAV",
+        "A23-ACT",
+        "A23-STATE",
+        "A23-VIS",
+        "A23-A11Y"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "A24",
+      "title": "Professional profile",
+      "route": "/advocate/profile",
+      "phase": "P6",
+      "status": "TEMPLATE_EXISTS_UNCERTIFIED",
+      "requirements": [
+        "FR-2",
+        "FR-11",
+        "UX"
+      ],
+      "tickets": [
+        26,
+        35,
+        40
+      ],
+      "testIds": [
+        "A24-NAV",
+        "A24-ACT",
+        "A24-STATE",
+        "A24-VIS",
+        "A24-A11Y"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "A25",
+      "title": "Availability",
+      "route": "/advocate/availability",
+      "phase": "P6",
+      "status": "TEMPLATE_EXISTS_UNCERTIFIED",
+      "requirements": [
+        "FR-8",
+        "FR-11"
+      ],
+      "tickets": [
+        32,
+        35
+      ],
+      "testIds": [
+        "A25-NAV",
+        "A25-ACT",
+        "A25-STATE",
+        "A25-VIS",
+        "A25-A11Y"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "D01",
+      "title": "Staff access",
+      "route": "/ops/login",
+      "phase": "P7",
+      "status": "TEMPLATE_EXISTS_UNCERTIFIED",
+      "requirements": [
+        "ARCH",
+        "SEC",
+        "UX"
+      ],
+      "tickets": [
+        37,
+        38,
+        40
+      ],
+      "testIds": [
+        "D01-NAV",
+        "D01-ACT",
+        "D01-STATE",
+        "D01-VIS",
+        "D01-A11Y"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "D02",
+      "title": "Overview",
+      "route": "/ops",
+      "phase": "P7",
+      "status": "TEMPLATE_EXISTS_UNCERTIFIED",
+      "requirements": [
+        "GOV",
+        "QA"
+      ],
+      "tickets": [
+        36,
+        41
+      ],
+      "testIds": [
+        "D02-NAV",
+        "D02-ACT",
+        "D02-STATE",
+        "D02-VIS",
+        "D02-A11Y"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "D03",
+      "title": "Bookings",
+      "route": "/ops/bookings",
+      "phase": "P7",
+      "status": "TEMPLATE_EXISTS_UNCERTIFIED",
+      "requirements": [
+        "FR-8",
+        "FR-11"
+      ],
+      "tickets": [
+        32,
+        35
+      ],
+      "testIds": [
+        "D03-NAV",
+        "D03-ACT",
+        "D03-STATE",
+        "D03-VIS",
+        "D03-A11Y"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "D04",
+      "title": "Booking details",
+      "route": "/ops/bookings/:bookingId",
+      "phase": "P7",
+      "status": "TEMPLATE_EXISTS_UNCERTIFIED",
+      "requirements": [
+        "FR-6",
+        "FR-8",
+        "FR-11"
+      ],
+      "tickets": [
+        30,
+        32,
+        35
+      ],
+      "testIds": [
+        "D04-NAV",
+        "D04-ACT",
+        "D04-STATE",
+        "D04-VIS",
+        "D04-A11Y"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "D05",
+      "title": "Dispatch board",
+      "route": "/ops/dispatch",
+      "phase": "P7",
+      "status": "TEMPLATE_EXISTS_UNCERTIFIED",
+      "requirements": [
+        "FR-8",
+        "FR-11"
+      ],
+      "tickets": [
+        32,
+        35
+      ],
+      "testIds": [
+        "D05-NAV",
+        "D05-ACT",
+        "D05-STATE",
+        "D05-VIS",
+        "D05-A11Y"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "D06",
+      "title": "Matching/reassignment",
+      "route": "/ops/dispatch/:bookingId",
+      "phase": "P7",
+      "status": "TEMPLATE_EXISTS_UNCERTIFIED",
+      "requirements": [
+        "FR-11"
+      ],
+      "tickets": [
+        35
+      ],
+      "testIds": [
+        "D06-NAV",
+        "D06-ACT",
+        "D06-STATE",
+        "D06-VIS",
+        "D06-A11Y"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "D07",
+      "title": "Zone/capacity",
+      "route": "/ops/zones",
+      "phase": "P7",
+      "status": "TEMPLATE_EXISTS_UNCERTIFIED",
+      "requirements": [
+        "FR-8",
+        "FR-11"
+      ],
+      "tickets": [
+        32,
+        35
+      ],
+      "testIds": [
+        "D07-NAV",
+        "D07-ACT",
+        "D07-STATE",
+        "D07-VIS",
+        "D07-A11Y"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "D08",
+      "title": "Advocates",
+      "route": "/ops/advocates",
+      "phase": "P7",
+      "status": "TEMPLATE_EXISTS_UNCERTIFIED",
+      "requirements": [
+        "FR-11"
+      ],
+      "tickets": [
+        35
+      ],
+      "testIds": [
+        "D08-NAV",
+        "D08-ACT",
+        "D08-STATE",
+        "D08-VIS",
+        "D08-A11Y"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "D09",
+      "title": "Advocate detail",
+      "route": "/ops/advocates/:advisorId",
+      "phase": "P7",
+      "status": "TEMPLATE_EXISTS_UNCERTIFIED",
+      "requirements": [
+        "FR-11"
+      ],
+      "tickets": [
+        35
+      ],
+      "testIds": [
+        "D09-NAV",
+        "D09-ACT",
+        "D09-STATE",
+        "D09-VIS",
+        "D09-A11Y"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "D10",
+      "title": "Credentials/kits",
+      "route": "/ops/credentials",
+      "phase": "P7",
+      "status": "TEMPLATE_EXISTS_UNCERTIFIED",
+      "requirements": [
+        "FR-11"
+      ],
+      "tickets": [
+        35
+      ],
+      "testIds": [
+        "D10-NAV",
+        "D10-ACT",
+        "D10-STATE",
+        "D10-VIS",
+        "D10-A11Y"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "D11",
+      "title": "Customers",
+      "route": "/ops/customers",
+      "phase": "P7",
+      "status": "TEMPLATE_EXISTS_UNCERTIFIED",
+      "requirements": [
+        "FR-9"
+      ],
+      "tickets": [
+        33
+      ],
+      "testIds": [
+        "D11-NAV",
+        "D11-ACT",
+        "D11-STATE",
+        "D11-VIS",
+        "D11-A11Y"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "D12",
+      "title": "VIN records",
+      "route": "/ops/vehicles",
+      "phase": "P7",
+      "status": "TEMPLATE_EXISTS_UNCERTIFIED",
+      "requirements": [
+        "FR-9"
+      ],
+      "tickets": [
+        33
+      ],
+      "testIds": [
+        "D12-NAV",
+        "D12-ACT",
+        "D12-STATE",
+        "D12-VIS",
+        "D12-A11Y"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "D13",
+      "title": "Review queue",
+      "route": "/ops/reviews",
+      "phase": "P7",
+      "status": "TEMPLATE_EXISTS_UNCERTIFIED",
+      "requirements": [
+        "FR-3",
+        "FR-4",
+        "QA"
+      ],
+      "tickets": [
+        27,
+        28,
+        41
+      ],
+      "testIds": [
+        "D13-NAV",
+        "D13-ACT",
+        "D13-STATE",
+        "D13-VIS",
+        "D13-A11Y"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "D14",
+      "title": "Truth Report review",
+      "route": "/ops/reviews/:reportId",
+      "phase": "P7",
+      "status": "TEMPLATE_EXISTS_UNCERTIFIED",
+      "requirements": [
+        "FR-3",
+        "FR-4",
+        "FR-6",
+        "FR-7"
+      ],
+      "tickets": [
+        27,
+        28,
+        30,
+        31
+      ],
+      "testIds": [
+        "D14-NAV",
+        "D14-ACT",
+        "D14-STATE",
+        "D14-VIS",
+        "D14-A11Y"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "D15",
+      "title": "Quote audit review",
+      "route": "/ops/audits/:quoteId",
+      "phase": "P7",
+      "status": "TEMPLATE_EXISTS_UNCERTIFIED",
+      "requirements": [
+        "FR-5",
+        "FR-6"
+      ],
+      "tickets": [
+        29,
+        30
+      ],
+      "testIds": [
+        "D15-NAV",
+        "D15-ACT",
+        "D15-STATE",
+        "D15-VIS",
+        "D15-A11Y"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "D16",
+      "title": "Data Control Center",
+      "route": "/ops/intelligence",
+      "phase": "P7",
+      "status": "TEMPLATE_EXISTS_UNCERTIFIED",
+      "requirements": [
+        "FR-5"
+      ],
+      "tickets": [
+        29
+      ],
+      "testIds": [
+        "D16-NAV",
+        "D16-ACT",
+        "D16-STATE",
+        "D16-VIS",
+        "D16-A11Y"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "D17",
+      "title": "Vehicle/parts catalogue",
+      "route": "/ops/intelligence/catalogue",
+      "phase": "P7",
+      "status": "TEMPLATE_EXISTS_UNCERTIFIED",
+      "requirements": [
+        "FR-2",
+        "FR-5"
+      ],
+      "tickets": [
+        26,
+        29
+      ],
+      "testIds": [
+        "D17-NAV",
+        "D17-ACT",
+        "D17-STATE",
+        "D17-VIS",
+        "D17-A11Y"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "D18",
+      "title": "OEM benchmarks",
+      "route": "/ops/intelligence/benchmarks",
+      "phase": "P7",
+      "status": "TEMPLATE_EXISTS_UNCERTIFIED",
+      "requirements": [
+        "FR-5",
+        "INT"
+      ],
+      "tickets": [
+        29,
+        39
+      ],
+      "testIds": [
+        "D18-NAV",
+        "D18-ACT",
+        "D18-STATE",
+        "D18-VIS",
+        "D18-A11Y"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "D19",
+      "title": "Diagnostic templates/rules",
+      "route": "/ops/intelligence/templates",
+      "phase": "P7",
+      "status": "TEMPLATE_EXISTS_UNCERTIFIED",
+      "requirements": [
+        "FR-2"
+      ],
+      "tickets": [
+        26
+      ],
+      "testIds": [
+        "D19-NAV",
+        "D19-ACT",
+        "D19-STATE",
+        "D19-VIS",
+        "D19-A11Y"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "D20",
+      "title": "Subscriptions",
+      "route": "/ops/subscriptions",
+      "phase": "P7",
+      "status": "TEMPLATE_EXISTS_UNCERTIFIED",
+      "requirements": [
+        "FR-10"
+      ],
+      "tickets": [
+        34
+      ],
+      "testIds": [
+        "D20-NAV",
+        "D20-ACT",
+        "D20-STATE",
+        "D20-VIS",
+        "D20-A11Y"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "D21",
+      "title": "Finance",
+      "route": "/ops/finance",
+      "phase": "P7",
+      "status": "TEMPLATE_EXISTS_UNCERTIFIED",
+      "requirements": [
+        "FR-10",
+        "GOV",
+        "QA"
+      ],
+      "tickets": [
+        34,
+        36,
+        41
+      ],
+      "testIds": [
+        "D21-NAV",
+        "D21-ACT",
+        "D21-STATE",
+        "D21-VIS",
+        "D21-A11Y"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "D22",
+      "title": "Support/disputes",
+      "route": "/ops/support",
+      "phase": "P7",
+      "status": "TEMPLATE_EXISTS_UNCERTIFIED",
+      "requirements": [
+        "GOV"
+      ],
+      "tickets": [
+        36
+      ],
+      "testIds": [
+        "D22-NAV",
+        "D22-ACT",
+        "D22-STATE",
+        "D22-VIS",
+        "D22-A11Y"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "D23",
+      "title": "Notifications",
+      "route": "/ops/notifications",
+      "phase": "P7",
+      "status": "TEMPLATE_EXISTS_UNCERTIFIED",
+      "requirements": [
+        "FR-8",
+        "FR-11",
+        "INT"
+      ],
+      "tickets": [
+        32,
+        35,
+        39
+      ],
+      "testIds": [
+        "D23-NAV",
+        "D23-ACT",
+        "D23-STATE",
+        "D23-VIS",
+        "D23-A11Y"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "D24",
+      "title": "Permissions/audit",
+      "route": "/ops/security",
+      "phase": "P7",
+      "status": "TEMPLATE_EXISTS_UNCERTIFIED",
+      "requirements": [
+        "GOV",
+        "SEC",
+        "UX"
+      ],
+      "tickets": [
+        36,
+        38,
+        40
+      ],
+      "testIds": [
+        "D24-NAV",
+        "D24-ACT",
+        "D24-STATE",
+        "D24-VIS",
+        "D24-A11Y"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "D25",
+      "title": "Integration health",
+      "route": "/ops/integrations",
+      "phase": "P7",
+      "status": "TEMPLATE_EXISTS_UNCERTIFIED",
+      "requirements": [
+        "ARCH",
+        "SEC",
+        "INT",
+        "QA"
+      ],
+      "tickets": [
+        37,
+        38,
+        39,
+        41
+      ],
+      "testIds": [
+        "D25-NAV",
+        "D25-ACT",
+        "D25-STATE",
+        "D25-VIS",
+        "D25-A11Y"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "D26",
+      "title": "Analytics",
+      "route": "/ops/analytics",
+      "phase": "P7",
+      "status": "TEMPLATE_EXISTS_UNCERTIFIED",
+      "requirements": [
+        "FR-4",
+        "FR-10",
+        "GOV",
+        "QA"
+      ],
+      "tickets": [
+        28,
+        34,
+        36,
+        41
+      ],
+      "testIds": [
+        "D26-NAV",
+        "D26-ACT",
+        "D26-STATE",
+        "D26-VIS",
+        "D26-A11Y"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "D27",
+      "title": "Fleet organizations",
+      "route": "/ops/fleets",
+      "phase": "P7",
+      "status": "TEMPLATE_EXISTS_UNCERTIFIED",
+      "requirements": [
+        "FR-10"
+      ],
+      "tickets": [
+        34
+      ],
+      "testIds": [
+        "D27-NAV",
+        "D27-ACT",
+        "D27-STATE",
+        "D27-VIS",
+        "D27-A11Y"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "F01",
+      "title": "Overview",
+      "route": "/fleet",
+      "phase": "P8",
+      "status": "TEMPLATE_EXISTS_UNCERTIFIED",
+      "requirements": [
+        "FR-10",
+        "QA"
+      ],
+      "tickets": [
+        34,
+        41
+      ],
+      "testIds": [
+        "F01-NAV",
+        "F01-ACT",
+        "F01-STATE",
+        "F01-VIS",
+        "F01-A11Y"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "F02",
+      "title": "Vehicles",
+      "route": "/fleet/vehicles",
+      "phase": "P8",
+      "status": "TEMPLATE_EXISTS_UNCERTIFIED",
+      "requirements": [
+        "FR-10"
+      ],
+      "tickets": [
+        34
+      ],
+      "testIds": [
+        "F02-NAV",
+        "F02-ACT",
+        "F02-STATE",
+        "F02-VIS",
+        "F02-A11Y"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "F03",
+      "title": "Vehicle detail",
+      "route": "/fleet/vehicles/:vehicleId",
+      "phase": "P8",
+      "status": "TEMPLATE_EXISTS_UNCERTIFIED",
+      "requirements": [
+        "FR-10"
+      ],
+      "tickets": [
+        34
+      ],
+      "testIds": [
+        "F03-NAV",
+        "F03-ACT",
+        "F03-STATE",
+        "F03-VIS",
+        "F03-A11Y"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "F04",
+      "title": "Bulk invoice upload",
+      "route": "/fleet/upload",
+      "phase": "P8",
+      "status": "TEMPLATE_EXISTS_UNCERTIFIED",
+      "requirements": [
+        "FR-5",
+        "FR-10",
+        "INT"
+      ],
+      "tickets": [
+        29,
+        34,
+        39
+      ],
+      "testIds": [
+        "F04-NAV",
+        "F04-ACT",
+        "F04-STATE",
+        "F04-VIS",
+        "F04-A11Y"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "F05",
+      "title": "Audit queue",
+      "route": "/fleet/audits",
+      "phase": "P8",
+      "status": "TEMPLATE_EXISTS_UNCERTIFIED",
+      "requirements": [
+        "FR-5",
+        "FR-10"
+      ],
+      "tickets": [
+        29,
+        34
+      ],
+      "testIds": [
+        "F05-NAV",
+        "F05-ACT",
+        "F05-STATE",
+        "F05-VIS",
+        "F05-A11Y"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "F06",
+      "title": "Audit report",
+      "route": "/fleet/audits/:auditId",
+      "phase": "P8",
+      "status": "TEMPLATE_EXISTS_UNCERTIFIED",
+      "requirements": [
+        "FR-5",
+        "FR-10"
+      ],
+      "tickets": [
+        29,
+        34
+      ],
+      "testIds": [
+        "F06-NAV",
+        "F06-ACT",
+        "F06-STATE",
+        "F06-VIS",
+        "F06-A11Y"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "F07",
+      "title": "Reimbursement",
+      "route": "/fleet/reimbursements",
+      "phase": "P8",
+      "status": "TEMPLATE_EXISTS_UNCERTIFIED",
+      "requirements": [
+        "FR-10",
+        "QA"
+      ],
+      "tickets": [
+        34,
+        41
+      ],
+      "testIds": [
+        "F07-NAV",
+        "F07-ACT",
+        "F07-STATE",
+        "F07-VIS",
+        "F07-A11Y"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "F08",
+      "title": "Organization settings",
+      "route": "/fleet/settings",
+      "phase": "P8",
+      "status": "TEMPLATE_EXISTS_UNCERTIFIED",
+      "requirements": [
+        "FR-10",
+        "SEC",
+        "UX"
+      ],
+      "tickets": [
+        34,
+        38,
+        40
+      ],
+      "testIds": [
+        "F08-NAV",
+        "F08-ACT",
+        "F08-STATE",
+        "F08-VIS",
+        "F08-A11Y"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "W01",
+      "title": "Marketing homepage",
+      "route": "/",
+      "phase": "P1",
+      "status": "TEMPLATE_EXISTS_UNCERTIFIED",
+      "requirements": [
+        "FR-1",
+        "GOV",
+        "UX"
+      ],
+      "tickets": [
+        25,
+        36,
+        40
+      ],
+      "testIds": [
+        "W01-NAV",
+        "W01-ACT",
+        "W01-STATE",
+        "W01-VIS",
+        "W01-A11Y"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "W02",
+      "title": "Service detail template",
+      "route": "/services/:track",
+      "phase": "P1",
+      "status": "TEMPLATE_EXISTS_UNCERTIFIED",
+      "requirements": [
+        "FR-1",
+        "GOV"
+      ],
+      "tickets": [
+        25,
+        36
+      ],
+      "testIds": [
+        "W02-NAV",
+        "W02-ACT",
+        "W02-STATE",
+        "W02-VIS",
+        "W02-A11Y"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "W03",
+      "title": "Policy template",
+      "route": "/legal/:document",
+      "phase": "P1",
+      "status": "TEMPLATE_EXISTS_UNCERTIFIED",
+      "requirements": [
+        "FR-9",
+        "GOV",
+        "SEC",
+        "UX"
+      ],
+      "tickets": [
+        33,
+        36,
+        38,
+        40
+      ],
+      "testIds": [
+        "W03-NAV",
+        "W03-ACT",
+        "W03-STATE",
+        "W03-VIS",
+        "W03-A11Y"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "W04",
+      "title": "Contact/help",
+      "route": "/contact",
+      "phase": "P1",
+      "status": "TEMPLATE_EXISTS_UNCERTIFIED",
+      "requirements": [
+        "FR-1",
+        "GOV",
+        "UX"
+      ],
+      "tickets": [
+        25,
+        36,
+        40
+      ],
+      "testIds": [
+        "W04-NAV",
+        "W04-ACT",
+        "W04-STATE",
+        "W04-VIS",
+        "W04-A11Y"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "E01",
+      "title": "Application welcome",
+      "route": "/welcome",
+      "phase": "P1",
+      "status": "TEMPLATE_EXISTS_UNCERTIFIED",
+      "requirements": [
+        "FR-9",
+        "ARCH",
+        "SEC",
+        "UX"
+      ],
+      "tickets": [
+        33,
+        37,
+        38,
+        40
+      ],
+      "testIds": [
+        "E01-NAV",
+        "E01-ACT",
+        "E01-STATE",
+        "E01-VIS",
+        "E01-A11Y"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "E02",
+      "title": "Corporate login",
+      "route": "/fleet/login",
+      "phase": "P8",
+      "status": "TEMPLATE_EXISTS_UNCERTIFIED",
+      "requirements": [
+        "FR-10",
+        "ARCH",
+        "SEC",
+        "UX"
+      ],
+      "tickets": [
+        34,
+        37,
+        38,
+        40
+      ],
+      "testIds": [
+        "E02-NAV",
+        "E02-ACT",
+        "E02-STATE",
+        "E02-VIS",
+        "E02-A11Y"
+      ],
+      "evidence": []
+    }
+  ],
+  "proposedViews": [
+    {
+      "id": "X01",
+      "title": "Urgency and service-mode selection",
+      "status": "MOCK_IMPLEMENTED_UNVERIFIED",
+      "delivery": "SUBVIEW:C06,C07,C08",
+      "requirements": [
+        "FR-1"
+      ],
+      "tickets": [
+        25
+      ],
+      "testIds": [
+        "X01-NAV",
+        "X01-ACT",
+        "X01-STATE",
+        "X01-VIS",
+        "X01-A11Y"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "X02",
+      "title": "Manual vehicle selector (make/model/year/variant/powertrain)",
+      "status": "MOCK_IMPLEMENTED_UNVERIFIED",
+      "delivery": "SUBVIEW:C04,C06,C07,C08",
+      "requirements": [
+        "FR-1"
+      ],
+      "tickets": [
+        25
+      ],
+      "testIds": [
+        "X02-NAV",
+        "X02-ACT",
+        "X02-STATE",
+        "X02-VIS",
+        "X02-A11Y"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "X03",
+      "title": "Quote document selection, preview and retry",
+      "status": "MOCK_IMPLEMENTED_UNVERIFIED",
+      "delivery": "SUBVIEW:C07,C11,C16,A14,D04",
+      "requirements": [
+        "FR-1"
+      ],
+      "tickets": [
+        25
+      ],
+      "testIds": [
+        "X03-NAV",
+        "X03-ACT",
+        "X03-STATE",
+        "X03-VIS",
+        "X03-A11Y"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "X04",
+      "title": "PPI seller details, location and consent",
+      "status": "MOCK_IMPLEMENTED_UNVERIFIED",
+      "delivery": "SUBVIEW:C08",
+      "requirements": [
+        "FR-1"
+      ],
+      "tickets": [
+        25
+      ],
+      "testIds": [
+        "X04-NAV",
+        "X04-ACT",
+        "X04-STATE",
+        "X04-VIS",
+        "X04-A11Y"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "X05",
+      "title": "WhatsApp intake and handoff preview",
+      "status": "MOCK_IMPLEMENTED_UNVERIFIED",
+      "delivery": "SUBVIEW:W04;ENTRY:W01,C01;HANDOFF:C06,C07,C08",
+      "requirements": [
+        "FR-1"
+      ],
+      "tickets": [
+        25
+      ],
+      "testIds": [
+        "X05-NAV",
+        "X05-ACT",
+        "X05-STATE",
+        "X05-VIS",
+        "X05-A11Y"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "X06",
+      "title": "Architecture and subsystem-specific inspection matrix",
+      "status": "PLANNED",
+      "delivery": "ROUTE_OR_SUBVIEW_TBD",
+      "requirements": [
+        "FR-2"
+      ],
+      "tickets": [
+        26
+      ],
+      "testIds": [
+        "X06-NAV",
+        "X06-ACT",
+        "X06-STATE",
+        "X06-VIS",
+        "X06-A11Y"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "X07",
+      "title": "ECU module discovery, DTC and freeze-frame detail",
+      "status": "PLANNED",
+      "delivery": "ROUTE_OR_SUBVIEW_TBD",
+      "requirements": [
+        "FR-2"
+      ],
+      "tickets": [
+        26
+      ],
+      "testIds": [
+        "X07-NAV",
+        "X07-ACT",
+        "X07-STATE",
+        "X07-VIS",
+        "X07-A11Y"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "X08",
+      "title": "Telemetry trend and supported active-test preview",
+      "status": "PLANNED",
+      "delivery": "ROUTE_OR_SUBVIEW_TBD",
+      "requirements": [
+        "FR-2"
+      ],
+      "tickets": [
+        26
+      ],
+      "testIds": [
+        "X08-NAV",
+        "X08-ACT",
+        "X08-STATE",
+        "X08-VIS",
+        "X08-A11Y"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "X09",
+      "title": "OEM gateway authorization and unsupported-device state",
+      "status": "PLANNED",
+      "delivery": "ROUTE_OR_SUBVIEW_TBD",
+      "requirements": [
+        "FR-2"
+      ],
+      "tickets": [
+        26
+      ],
+      "testIds": [
+        "X09-NAV",
+        "X09-ACT",
+        "X09-STATE",
+        "X09-VIS",
+        "X09-A11Y"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "X10",
+      "title": "Hybrid/EV battery and thermal detail",
+      "status": "PLANNED",
+      "delivery": "ROUTE_OR_SUBVIEW_TBD",
+      "requirements": [
+        "FR-2"
+      ],
+      "tickets": [
+        26
+      ],
+      "testIds": [
+        "X10-NAV",
+        "X10-ACT",
+        "X10-STATE",
+        "X10-VIS",
+        "X10-A11Y"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "X11",
+      "title": "Analog measurement history and units",
+      "status": "PLANNED",
+      "delivery": "ROUTE_OR_SUBVIEW_TBD",
+      "requirements": [
+        "FR-2"
+      ],
+      "tickets": [
+        26
+      ],
+      "testIds": [
+        "X11-NAV",
+        "X11-ACT",
+        "X11-STATE",
+        "X11-VIS",
+        "X11-A11Y"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "X12",
+      "title": "Evidence detail, provenance and attachment-to-finding editor",
+      "status": "PLANNED",
+      "delivery": "ROUTE_OR_SUBVIEW_TBD",
+      "requirements": [
+        "FR-3"
+      ],
+      "tickets": [
+        27
+      ],
+      "testIds": [
+        "X12-NAV",
+        "X12-ACT",
+        "X12-STATE",
+        "X12-VIS",
+        "X12-A11Y"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "X13",
+      "title": "Offline queue, conflict and retry detail",
+      "status": "PLANNED",
+      "delivery": "ROUTE_OR_SUBVIEW_TBD",
+      "requirements": [
+        "FR-3"
+      ],
+      "tickets": [
+        27
+      ],
+      "testIds": [
+        "X13-NAV",
+        "X13-ACT",
+        "X13-STATE",
+        "X13-VIS",
+        "X13-A11Y"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "X14",
+      "title": "Report revision, review feedback and publication history",
+      "status": "PLANNED",
+      "delivery": "ROUTE_OR_SUBVIEW_TBD",
+      "requirements": [
+        "FR-4"
+      ],
+      "tickets": [
+        28
+      ],
+      "testIds": [
+        "X14-NAV",
+        "X14-ACT",
+        "X14-STATE",
+        "X14-VIS",
+        "X14-A11Y"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "X15",
+      "title": "Customer report export and delivery failure state",
+      "status": "PLANNED",
+      "delivery": "ROUTE_OR_SUBVIEW_TBD",
+      "requirements": [
+        "FR-4"
+      ],
+      "tickets": [
+        28
+      ],
+      "testIds": [
+        "X15-NAV",
+        "X15-ACT",
+        "X15-STATE",
+        "X15-VIS",
+        "X15-A11Y"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "X16",
+      "title": "OCR extraction corrections and confidence detail",
+      "status": "PLANNED",
+      "delivery": "ROUTE_OR_SUBVIEW_TBD",
+      "requirements": [
+        "FR-5"
+      ],
+      "tickets": [
+        29
+      ],
+      "testIds": [
+        "X16-NAV",
+        "X16-ACT",
+        "X16-STATE",
+        "X16-VIS",
+        "X16-A11Y"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "X17",
+      "title": "OEM reference source, part fitment and labour evidence",
+      "status": "PLANNED",
+      "delivery": "ROUTE_OR_SUBVIEW_TBD",
+      "requirements": [
+        "FR-5"
+      ],
+      "tickets": [
+        29
+      ],
+      "testIds": [
+        "X17-NAV",
+        "X17-ACT",
+        "X17-STATE",
+        "X17-VIS",
+        "X17-A11Y"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "X18",
+      "title": "Quote revision and line-by-line negotiation comparison",
+      "status": "PLANNED",
+      "delivery": "ROUTE_OR_SUBVIEW_TBD",
+      "requirements": [
+        "FR-5"
+      ],
+      "tickets": [
+        29
+      ],
+      "testIds": [
+        "X18-NAV",
+        "X18-ACT",
+        "X18-STATE",
+        "X18-VIS",
+        "X18-A11Y"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "X19",
+      "title": "Baseline walkaround, recall/TSB/warranty review",
+      "status": "PLANNED",
+      "delivery": "ROUTE_OR_SUBVIEW_TBD",
+      "requirements": [
+        "FR-6"
+      ],
+      "tickets": [
+        30
+      ],
+      "testIds": [
+        "X19-NAV",
+        "X19-ACT",
+        "X19-STATE",
+        "X19-VIS",
+        "X19-A11Y"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "X20",
+      "title": "Customer additional-work request and decision",
+      "status": "PLANNED",
+      "delivery": "ROUTE_OR_SUBVIEW_TBD",
+      "requirements": [
+        "FR-6"
+      ],
+      "tickets": [
+        30
+      ],
+      "testIds": [
+        "X20-NAV",
+        "X20-ACT",
+        "X20-STATE",
+        "X20-VIS",
+        "X20-A11Y"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "X21",
+      "title": "Revised job-card and post-repair sign-off",
+      "status": "PLANNED",
+      "delivery": "ROUTE_OR_SUBVIEW_TBD",
+      "requirements": [
+        "FR-6"
+      ],
+      "tickets": [
+        30
+      ],
+      "testIds": [
+        "X21-NAV",
+        "X21-ACT",
+        "X21-STATE",
+        "X21-VIS",
+        "X21-A11Y"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "X22",
+      "title": "PPI document and identity verification",
+      "status": "PLANNED",
+      "delivery": "ROUTE_OR_SUBVIEW_TBD",
+      "requirements": [
+        "FR-7"
+      ],
+      "tickets": [
+        31
+      ],
+      "testIds": [
+        "X22-NAV",
+        "X22-ACT",
+        "X22-STATE",
+        "X22-VIS",
+        "X22-A11Y"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "X23",
+      "title": "Panel-level paint depth, structure and flood map",
+      "status": "PLANNED",
+      "delivery": "ROUTE_OR_SUBVIEW_TBD",
+      "requirements": [
+        "FR-7"
+      ],
+      "tickets": [
+        31
+      ],
+      "testIds": [
+        "X23-NAV",
+        "X23-ACT",
+        "X23-STATE",
+        "X23-VIS",
+        "X23-A11Y"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "X24",
+      "title": "Road test, tyres, steering, brakes and NVH",
+      "status": "PLANNED",
+      "delivery": "ROUTE_OR_SUBVIEW_TBD",
+      "requirements": [
+        "FR-7"
+      ],
+      "tickets": [
+        31
+      ],
+      "testIds": [
+        "X24-NAV",
+        "X24-ACT",
+        "X24-STATE",
+        "X24-VIS",
+        "X24-A11Y"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "X25",
+      "title": "Hidden-fault/odometer history and era-specific PPI checks",
+      "status": "PLANNED",
+      "delivery": "ROUTE_OR_SUBVIEW_TBD",
+      "requirements": [
+        "FR-7"
+      ],
+      "tickets": [
+        31
+      ],
+      "testIds": [
+        "X25-NAV",
+        "X25-ACT",
+        "X25-STATE",
+        "X25-VIS",
+        "X25-A11Y"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "X26",
+      "title": "Buyer health score, deal-breakers and OEM deductions",
+      "status": "PLANNED",
+      "delivery": "ROUTE_OR_SUBVIEW_TBD",
+      "requirements": [
+        "FR-7"
+      ],
+      "tickets": [
+        31
+      ],
+      "testIds": [
+        "X26-NAV",
+        "X26-ACT",
+        "X26-STATE",
+        "X26-VIS",
+        "X26-A11Y"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "X27",
+      "title": "Express escalation request and reserve availability",
+      "status": "PLANNED",
+      "delivery": "ROUTE_OR_SUBVIEW_TBD",
+      "requirements": [
+        "FR-8"
+      ],
+      "tickets": [
+        32
+      ],
+      "testIds": [
+        "X27-NAV",
+        "X27-ACT",
+        "X27-STATE",
+        "X27-VIS",
+        "X27-A11Y"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "X28",
+      "title": "Slot conflict, reschedule and cancellation flow",
+      "status": "PLANNED",
+      "delivery": "ROUTE_OR_SUBVIEW_TBD",
+      "requirements": [
+        "FR-8"
+      ],
+      "tickets": [
+        32
+      ],
+      "testIds": [
+        "X28-NAV",
+        "X28-ACT",
+        "X28-STATE",
+        "X28-VIS",
+        "X28-A11Y"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "X29",
+      "title": "Guest session resume, OTP resend/expiry/error preview",
+      "status": "PLANNED",
+      "delivery": "ROUTE_OR_SUBVIEW_TBD",
+      "requirements": [
+        "FR-9"
+      ],
+      "tickets": [
+        33
+      ],
+      "testIds": [
+        "X29-NAV",
+        "X29-ACT",
+        "X29-STATE",
+        "X29-VIS",
+        "X29-A11Y"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "X30",
+      "title": "VIN ownership, prospect-to-owned conversion and multi-car management",
+      "status": "PLANNED",
+      "delivery": "ROUTE_OR_SUBVIEW_TBD",
+      "requirements": [
+        "FR-9"
+      ],
+      "tickets": [
+        33
+      ],
+      "testIds": [
+        "X30-NAV",
+        "X30-ACT",
+        "X30-STATE",
+        "X30-VIS",
+        "X30-A11Y"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "X31",
+      "title": "Vehicle-scoped consent, buyer share and revoke",
+      "status": "PLANNED",
+      "delivery": "ROUTE_OR_SUBVIEW_TBD",
+      "requirements": [
+        "FR-9"
+      ],
+      "tickets": [
+        33
+      ],
+      "testIds": [
+        "X31-NAV",
+        "X31-ACT",
+        "X31-STATE",
+        "X31-VIS",
+        "X31-A11Y"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "X32",
+      "title": "VIN chronology and verified resale dossier",
+      "status": "PLANNED",
+      "delivery": "ROUTE_OR_SUBVIEW_TBD",
+      "requirements": [
+        "FR-9"
+      ],
+      "tickets": [
+        33
+      ],
+      "testIds": [
+        "X32-NAV",
+        "X32-ACT",
+        "X32-STATE",
+        "X32-VIS",
+        "X32-A11Y"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "X33",
+      "title": "Plan benefit and credit usage ledger",
+      "status": "PLANNED",
+      "delivery": "ROUTE_OR_SUBVIEW_TBD",
+      "requirements": [
+        "FR-10"
+      ],
+      "tickets": [
+        34
+      ],
+      "testIds": [
+        "X33-NAV",
+        "X33-ACT",
+        "X33-STATE",
+        "X33-VIS",
+        "X33-A11Y"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "X34",
+      "title": "PPI purchase and upgrade-credit redemption",
+      "status": "PLANNED",
+      "delivery": "ROUTE_OR_SUBVIEW_TBD",
+      "requirements": [
+        "FR-10"
+      ],
+      "tickets": [
+        34
+      ],
+      "testIds": [
+        "X34-NAV",
+        "X34-ACT",
+        "X34-STATE",
+        "X34-VIS",
+        "X34-A11Y"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "X35",
+      "title": "Renewal, failed payment and entitlement expiry",
+      "status": "PLANNED",
+      "delivery": "ROUTE_OR_SUBVIEW_TBD",
+      "requirements": [
+        "FR-10"
+      ],
+      "tickets": [
+        34
+      ],
+      "testIds": [
+        "X35-NAV",
+        "X35-ACT",
+        "X35-STATE",
+        "X35-VIS",
+        "X35-A11Y"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "X36",
+      "title": "Fleet onboarding and VIN enrollment",
+      "status": "PLANNED",
+      "delivery": "ROUTE_OR_SUBVIEW_TBD",
+      "requirements": [
+        "FR-10"
+      ],
+      "tickets": [
+        34
+      ],
+      "testIds": [
+        "X36-NAV",
+        "X36-ACT",
+        "X36-STATE",
+        "X36-VIS",
+        "X36-A11Y"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "X37",
+      "title": "Corporate invoice review and reimbursement detail",
+      "status": "PLANNED",
+      "delivery": "ROUTE_OR_SUBVIEW_TBD",
+      "requirements": [
+        "FR-10"
+      ],
+      "tickets": [
+        34
+      ],
+      "testIds": [
+        "X37-NAV",
+        "X37-ACT",
+        "X37-STATE",
+        "X37-VIS",
+        "X37-A11Y"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "X38",
+      "title": "Fleet monthly billing and VIN health history",
+      "status": "PLANNED",
+      "delivery": "ROUTE_OR_SUBVIEW_TBD",
+      "requirements": [
+        "FR-10"
+      ],
+      "tickets": [
+        34
+      ],
+      "testIds": [
+        "X38-NAV",
+        "X38-ACT",
+        "X38-STATE",
+        "X38-VIS",
+        "X38-A11Y"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "X39",
+      "title": "Match candidate explanation and no-qualified-advisor state",
+      "status": "PLANNED",
+      "delivery": "ROUTE_OR_SUBVIEW_TBD",
+      "requirements": [
+        "FR-11"
+      ],
+      "tickets": [
+        35
+      ],
+      "testIds": [
+        "X39-NAV",
+        "X39-ACT",
+        "X39-STATE",
+        "X39-VIS",
+        "X39-A11Y"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "X40",
+      "title": "Watchdog reassignment and customer/advocate handoff timeline",
+      "status": "PLANNED",
+      "delivery": "ROUTE_OR_SUBVIEW_TBD",
+      "requirements": [
+        "FR-11"
+      ],
+      "tickets": [
+        35
+      ],
+      "testIds": [
+        "X40-NAV",
+        "X40-ACT",
+        "X40-STATE",
+        "X40-VIS",
+        "X40-A11Y"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "X41",
+      "title": "Conflict-of-interest declaration, random quality audit and incident review",
+      "status": "PLANNED",
+      "delivery": "ROUTE_OR_SUBVIEW_TBD",
+      "requirements": [
+        "GOV"
+      ],
+      "tickets": [
+        36
+      ],
+      "testIds": [
+        "X41-NAV",
+        "X41-ACT",
+        "X41-STATE",
+        "X41-VIS",
+        "X41-A11Y"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "X42",
+      "title": "Workshop access-denial and dispute resolution",
+      "status": "PLANNED",
+      "delivery": "ROUTE_OR_SUBVIEW_TBD",
+      "requirements": [
+        "GOV"
+      ],
+      "tickets": [
+        36
+      ],
+      "testIds": [
+        "X42-NAV",
+        "X42-ACT",
+        "X42-STATE",
+        "X42-VIS",
+        "X42-A11Y"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "X43",
+      "title": "Privacy consent history, access/export and revocation",
+      "status": "PLANNED",
+      "delivery": "ROUTE_OR_SUBVIEW_TBD",
+      "requirements": [
+        "SEC"
+      ],
+      "tickets": [
+        38
+      ],
+      "testIds": [
+        "X43-NAV",
+        "X43-ACT",
+        "X43-STATE",
+        "X43-VIS",
+        "X43-A11Y"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "X44",
+      "title": "Security audit and incident detail",
+      "status": "PLANNED",
+      "delivery": "ROUTE_OR_SUBVIEW_TBD",
+      "requirements": [
+        "SEC"
+      ],
+      "tickets": [
+        38
+      ],
+      "testIds": [
+        "X44-NAV",
+        "X44-ACT",
+        "X44-STATE",
+        "X44-VIS",
+        "X44-A11Y"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "X45",
+      "title": "Integration failure/retry and operational incident detail",
+      "status": "PLANNED",
+      "delivery": "ROUTE_OR_SUBVIEW_TBD",
+      "requirements": [
+        "INT"
+      ],
+      "tickets": [
+        39
+      ],
+      "testIds": [
+        "X45-NAV",
+        "X45-ACT",
+        "X45-STATE",
+        "X45-VIS",
+        "X45-A11Y"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "X46",
+      "title": "Universal loading, empty, error, offline and forbidden states",
+      "status": "PLANNED",
+      "delivery": "ROUTE_OR_SUBVIEW_TBD",
+      "requirements": [
+        "UX"
+      ],
+      "tickets": [
+        40
+      ],
+      "testIds": [
+        "X46-NAV",
+        "X46-ACT",
+        "X46-STATE",
+        "X46-VIS",
+        "X46-A11Y"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "X47",
+      "title": "Role switching, session exit and demo reset",
+      "status": "PLANNED",
+      "delivery": "ROUTE_OR_SUBVIEW_TBD",
+      "requirements": [
+        "UX"
+      ],
+      "tickets": [
+        40
+      ],
+      "testIds": [
+        "X47-NAV",
+        "X47-ACT",
+        "X47-STATE",
+        "X47-VIS",
+        "X47-A11Y"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "X48",
+      "title": "SLA breach, escalation and operational KPI drill-down",
+      "status": "PLANNED",
+      "delivery": "ROUTE_OR_SUBVIEW_TBD",
+      "requirements": [
+        "QA"
+      ],
+      "tickets": [
+        41
+      ],
+      "testIds": [
+        "X48-NAV",
+        "X48-ACT",
+        "X48-STATE",
+        "X48-VIS",
+        "X48-A11Y"
+      ],
+      "evidence": []
+    }
+  ],
+  "decisions": [
+    {
+      "key": "DEC-01",
+      "topic": "Permanent VIN report history vs seven-year raw telemetry retention; approve retention/privacy model",
+      "ticket": 38,
+      "status": "OPEN"
+    },
+    {
+      "key": "DEC-02",
+      "topic": "Utilization target vs reserved escalation capacity; clarify measurement",
+      "ticket": 32,
+      "status": "OPEN"
+    },
+    {
+      "key": "DEC-03",
+      "topic": "Shield marketing vs included proxy allowance; approve pricing/benefit and tax matrix",
+      "ticket": 34,
+      "status": "OPEN"
+    },
+    {
+      "key": "DEC-04",
+      "topic": "Workshop interaction only through advocate vs limited external portal",
+      "ticket": 36,
+      "status": "OPEN"
+    },
+    {
+      "key": "DEC-05",
+      "topic": "PPI health score method, weights, unknown coverage and validation",
+      "ticket": 31,
+      "status": "OPEN"
+    },
+    {
+      "key": "DEC-06",
+      "topic": "Confirm proposed staff role hierarchy and separation of duties",
+      "ticket": 38,
+      "status": "OPEN"
+    },
+    {
+      "key": "DEC-07",
+      "topic": "Approve client-prescribed stack or formally record deviation; retain/review legacy Spring Boot and repair/handover scope",
+      "ticket": 37,
+      "status": "OPEN"
+    },
+    {
+      "key": "DEC-08",
+      "topic": "Confirm diagnostic equipment/vendor access and authorised active test boundaries",
+      "ticket": 26,
+      "status": "OPEN"
+    },
+    {
+      "key": "DEC-09",
+      "topic": "Review all proposed views; classify distinct routes versus in-screen states after workflow design, without dropping coverage",
+      "ticket": 40,
+      "status": "OPEN"
+    }
+  ],
+  "baselineEvidence": [
+    {
+      "type": "web regression",
+      "url": "https://github.com/operationReact/MechTruth/actions/runs/47792326126",
+      "result": "PASS",
+      "scope": "Existing suite only; not every acceptance criterion"
+    },
+    {
+      "type": "database migrations",
+      "url": "https://github.com/operationReact/MechTruth/actions/runs/47792326268",
+      "result": "PASS",
+      "scope": "Existing schema tests"
+    },
+    {
+      "type": "catalogue API",
+      "url": "https://github.com/operationReact/MechTruth/actions/runs/47792326092",
+      "result": "PASS",
+      "scope": "Existing API suite"
+    },
+    {
+      "type": "installed Android",
+      "url": "https://github.com/operationReact/MechTruth/actions/runs/47792311754",
+      "result": "FAIL",
+      "scope": "Test harness failure; not full navigation acceptance"
+    }
+  ]
+}

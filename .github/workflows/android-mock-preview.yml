@@ -1,0 +1,89 @@
+name: Android mock preview
+on:
+  push:
+    branches: [feat/mock-web-ui]
+    paths: ['android-preview/**', 'web/**', '.github/workflows/android-mock-preview.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  preview:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Build bundled web
+        working-directory: web
+        run: |
+          npm install --no-audit --no-fund
+          npm run build
+          npm run typecheck
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v3
+        with:
+          packages: 'platform-tools platforms;android-35 build-tools;35.0.0'
+          log-accepted-android-sdk-licenses: 'false'
+      - name: Build offline Android preview
+        run: |
+          sdkmanager "platforms;android-35" "build-tools;35.0.0"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          python -m pip install pillow websocket-client
+          python android-preview/scripts/bundle.py
+          bash android-preview/scripts/assemble.sh
+      - name: Verify signed package and permission boundary
+        run: |
+          mkdir -p dist
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose dist/MechTruth-Mock-Preview.apk
+          "$ANDROID_HOME/build-tools/35.0.0/aapt" dump permissions dist/MechTruth-Mock-Preview.apk > dist/permissions.txt
+          ! grep -E 'android.permission.(INTERNET|CAMERA|ACCESS_FINE_LOCATION|ACCESS_COARSE_LOCATION|BLUETOOTH)' dist/permissions.txt
+          python android-preview/scripts/bundle.py verify
+          (cd dist && sha256sum MechTruth-Mock-Preview.apk > SHA256SUMS.txt)
+      - name: Save assembled package for diagnosis only
+        uses: actions/upload-artifact@v4
+        with:
+          name: unverified-android-candidate
+          path: dist/
+          if-no-files-found: error
+          retention-days: 7
+      - name: Enable Android emulator acceleration
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Test installed APK on Android
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          script: adb shell wm size 1080x2400 && adb shell wm density 420 && python android-preview/scripts/emulator_smoke.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MechTruth-Mock-Preview-APK
+          path: dist/
+          if-no-files-found: error
+          retention-days: 30
+      - name: Save emulator failure diagnostics
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-emulator-failure
+          path: |
+            dist/android-*.png
+            dist/android-logcat.txt
+          if-no-files-found: warn
+      - name: Publish verified APK as preview-only prerelease
+        if: github.ref == 'refs/heads/feat/mock-web-ui'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="mock-preview-${GITHUB_SHA:0:12}"
+          gh release create "$tag" dist/MechTruth-Mock-Preview.apk dist/SHA256SUMS.txt --target "$GITHUB_SHA" --prerelease --title "MechTruth offline mock UI preview" --notes "Debug-signed offline UI preview. Full bundled asset integrity and installed Android rendering/navigation tests required before publishing. All data synthetic. Not final React Native or production release."
