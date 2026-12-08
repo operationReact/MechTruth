@@ -390,3 +390,13 @@ A mock acceptance record needs exact commit, test ID, run link, screenshots or l
 - X03: local quote document selection, PDF/PNG/JPEG signature and size checks, retry, preview, persisted metadata and bytes in IndexedDB, and booking-linked document display in C07/C11/C16/A14/D04. PDF preview opens the device viewer; no external upload, OCR, server-side validation or provider acceptance. Demo size cap: 5 MB.
 
 - X05: local WhatsApp-style three-track/urgency preview in W04, reachable from W01 and C01; same-device draft continuation, explicit replacement guard, and handoff to C06/C07/C08. Channel carried into the booking. No WhatsApp messages, provider webhook or cross-device handoff. All verification remains pending CI and evidence review.
+
+### FR-2 diagnostic increment (ticket #26)
+
+- X06: six architecture-specific mock matrices organized by the PRD's six subsystems, stable architecture/item identifiers, distinct observation/limitation states, explanation gates and archive-on-architecture-change. A22 requires matrix completion for fault and PPI cases. Old positional checklist results are not reused. Review-pending/approved reports lock architecture and matrix editing. No OEM capability, measurements, active commands or actual safety clearance. Acceptance remains unverified.
+
+- X07: mock ECU module discovery in A09, gated by A08 sample adapter state and inspection architecture. Explicit readable/unavailable/not-tested statuses, synthetic DTC and freeze-frame records with units, source and timestamp, duplicate-save prevention, historical records and architecture-change archive. No actual module support, OEM permission, telemetry or diagnostic evidence. X08/X09 remain outstanding.
+
+- X08: A09 synthetic parameter trends with illustrative actual/target series, missing-value gaps, accessible tables, case-scoped snapshot history and architecture-change archival. Module/connection/review gates apply. Active-test requirements preview only; command execution permanently disabled. No real data, OEM targets, safety authorization or diagnostic evidence. CI pending.
+
+- X09: sample gateway state machine in A08 with pending/granted/denied/expired states, 15-minute fictional expiry, restricted SRS fixture read only, BMS remains unavailable, operations credential expiry blocks new reads and snapshots, architecture correction archives gateway state. No actual license, token, gateway bypass or hardware command. CI pending.
