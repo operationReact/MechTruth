@@ -175,8 +175,8 @@
         {
           "id": "X08",
           "title": "Telemetry trend and supported active-test preview",
-          "status": "PLANNED",
-          "delivery": "ROUTE_OR_SUBVIEW_TBD"
+          "status": "MOCK_IMPLEMENTED_UNVERIFIED",
+          "delivery": "SUBVIEW:A09;ENTRY:A08"
         },
         {
           "id": "X09",
@@ -4786,8 +4786,8 @@
     {
       "id": "X08",
       "title": "Telemetry trend and supported active-test preview",
-      "status": "PLANNED",
-      "delivery": "ROUTE_OR_SUBVIEW_TBD",
+      "status": "MOCK_IMPLEMENTED_UNVERIFIED",
+      "delivery": "SUBVIEW:A09;ENTRY:A08",
       "requirements": [
         "FR-2"
       ],

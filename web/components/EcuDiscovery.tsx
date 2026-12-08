@@ -43,6 +43,6 @@ export function EcuDiscovery({bookingId,era,locked}:{bookingId:string;era:Inspec
     </>}
    </>}
   </div>}
-  <h3>Saved fault records</h3>{history.length?history.map(r=><Card key={r.scanId+":"+r.moduleId+":"+r.fault.code}><Row title={r.moduleName+" · "+r.fault.code} sub={r.capturedAt}/><Row title="Record source" sub="Synthetic fixture · saved "+r.savedAt}/>{r.fault.frame.length?r.fault.frame.map(x=><Row key={x.label} title={x.label} end={x.value+" "+x.unit}/>):<Note>Freeze-frame unavailable.</Note>}</Card>):<p>No sample fault records saved.</p>}
+  <h3>Saved fault records</h3>{history.length?history.map(r=><Card key={r.scanId+":"+r.moduleId+":"+r.fault.code}><Row title={r.moduleName+" · "+r.fault.code} sub={r.capturedAt}/><Row title="Record source" sub={"Synthetic fixture · saved "+r.savedAt}/>{r.fault.frame.length?r.fault.frame.map(x=><Row key={x.label} title={x.label} end={x.value+" "+x.unit}/>):<Note>Freeze-frame unavailable.</Note>}</Card>):<p>No sample fault records saved.</p>}
  </section>
 }

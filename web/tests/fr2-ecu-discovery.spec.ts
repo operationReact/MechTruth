@@ -9,7 +9,7 @@ test("X07 / FR-2-AC03: distinguish readable, unavailable and untested modules; b
  await expect(p.getByRole("button",{name:"Discover sample ECU modules"})).toBeDisabled();
  await connect(page);await p.getByRole("button",{name:"Discover sample ECU modules"}).click();
  await expect(p.getByRole("combobox",{name:"Discovered module"})).toHaveValue("ecm");
- await expect(p.getByText("P0300",{exact:true}).last()).toBeVisible();
+ await expect(p.getByRole("combobox",{name:"Fault code"})).toHaveValue("P0300");
  await p.getByRole("combobox",{name:"Discovered module"}).selectOption("srs");
  await expect(p.getByText("Unavailable / unsupported",{exact:true})).toBeVisible();
  await expect(p.getByRole("combobox",{name:"Fault code"})).toHaveCount(0);
