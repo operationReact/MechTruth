@@ -1,5 +1,6 @@
 import {test,expect} from "@playwright/test";
 import {implemented,pathsFor,url} from "../lib/screens";
+import {inspectionItems} from "../lib/inspection-matrix";
 async function signIn(page:import("@playwright/test").Page){
  await page.goto(url("A01"));await page.getByRole("button",{name:"Enter advocate workspace"}).click();await expect(page.getByRole("heading",{name:"Today’s workspace"})).toBeVisible();
 }
@@ -27,7 +28,7 @@ test("assigned case, evidence proof gate and review draft",async({page})=>{
  await page.goto(url("A12"));await page.getByRole("button",{name:"Simulate verification"}).click();
  await page.goto(url("A13"));await expect(page.getByRole("button",{name:"Save finding for review"})).toBeEnabled();await page.getByRole("button",{name:"Save finding for review"}).click();
  await page.goto(url("A07"));
- for(const name of ["Visual and identity","Accessible ECU modules","Engine / fuel","Brakes and steering","HVAC / thermal"])await page.getByLabel(name,{exact:true}).selectOption("OBSERVED");
+ for(const item of inspectionItems("ICE"))await page.getByRole("combobox",{name:item.label,exact:true}).selectOption("OBSERVED");
  await page.goto(url("A22"));await expect(page.getByRole("button",{name:"Submit sample report"})).toBeEnabled();await page.getByRole("button",{name:"Submit sample report"}).click();await expect(page.getByText("REVIEW_PENDING",{exact:true})).toBeVisible();
  await page.goto(url("A17"));await expect(page.getByRole("button",{name:"Negotiation workspace"})).toBeDisabled();
 });

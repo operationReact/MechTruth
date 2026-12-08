@@ -163,8 +163,8 @@
         {
           "id": "X06",
           "title": "Architecture and subsystem-specific inspection matrix",
-          "status": "PLANNED",
-          "delivery": "ROUTE_OR_SUBVIEW_TBD"
+          "status": "MOCK_IMPLEMENTED_UNVERIFIED",
+          "delivery": "SUBVIEW:A06,A07;GATE:A22"
         },
         {
           "id": "X07",
@@ -4746,8 +4746,8 @@
     {
       "id": "X06",
       "title": "Architecture and subsystem-specific inspection matrix",
-      "status": "PLANNED",
-      "delivery": "ROUTE_OR_SUBVIEW_TBD",
+      "status": "MOCK_IMPLEMENTED_UNVERIFIED",
+      "delivery": "SUBVIEW:A06,A07;GATE:A22",
       "requirements": [
         "FR-2"
       ],
